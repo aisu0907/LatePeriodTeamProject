@@ -26,12 +26,7 @@ enum  class EItemEffectType:uint8
 	TrapGuard	UMETA(DisplayName = "TrapGuard"),
 	Slow		UMETA(DisplayName = "Slow"),
 };
-UENUM(BlueprintType)
-enum class EItemEffectTarget : uint8
-{
-	Self UMETA(DisplayName = "Self"),
-	Opponent UMETA(DisplayName = "Opponent"),
-};
+
 USTRUCT(BlueprintType)
 struct  FItemEffectEntry
 {
@@ -39,11 +34,6 @@ struct  FItemEffectEntry
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	EItemEffectType Type = EItemEffectType::MoveSpeed;
-
-	
-
-	UPROPERTY(EditAnywhere,BlueprintReadWrite)
-	EItemEffectTarget Target = EItemEffectTarget::Self;
 
 	// 1未満=デバフ、1より大きい=バフ(視界悪化では使わない)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite,
@@ -66,6 +56,10 @@ struct  FItemEffectEntry
 	UPROPERTY(EditAnywhere, BlueprintReadWrite,
 		meta = (ClampMin = "0.0", EditCondition = "Type == EItemEffectType::Vision", EditConditionHides))
 	float FadeOut = 1.0f;
+	
+	//ランダム選択の時の選ばれやすさ
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (ClampMin = "0.0"))float Weight = 1.f;
+	
 	// 効果時間(秒)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (ClampMin = "0.1"))
 	float Duration = 5.f;
@@ -73,6 +67,22 @@ struct  FItemEffectEntry
 	// この効果の間だけ出し続けるエフェクト(任意)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UNiagaraSystem* LoopEffect = nullptr;
+
+	//デバフかどうか
+	bool ISDebuff()const
+	{
+		switch (Type)
+		{
+		case EItemEffectType::Slow:
+		case EItemEffectType::Vision:
+			return true;
+		case EItemEffectType::MoveSpeed:
+		case EItemEffectType::JumpPower:
+			return Multiplier < 1.f;
+		default://シールドとか
+			return false;
+		}
+	}
 };
 
 UCLASS()
@@ -129,6 +139,15 @@ protected:
 	//効果リスト
 	UPROPERTY(EditAnywhere, Category = "Effects")
 	TArray<FItemEffectEntry>Effects;
+
+	//Onにすると、使ったと絹井ランダムに選出する
+	UPROPERTY(EditAnywhere, Category = "Effect|Random")
+	bool bRandomPick = false;
+
+	//ランダムに選ぶ個数
+	UPROPERTY(EditAnywhere, Category = "Effect|Random",
+		meta = (ClampMin = "1",EditCondition = "bRandomPick"))
+	int32 RandomPickCount = 1;
 
 	void ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntry& Entry);
 };
