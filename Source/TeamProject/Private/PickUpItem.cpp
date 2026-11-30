@@ -124,52 +124,11 @@ void APickUpItem::Use()
 			}
 		}
 
-		//ランダムにアイテム効果を決める
-		TArray<int32>Selected;
-		if (bRandomPick)
-		{
-			TArray<int32>Pool;
-			for (int32 i = 0; i < Effects.Num(); ++i) { Pool.Add(i); }
-
-			const int32 Count = FMath::Min(RandomPickCount, Pool.Num());
-			for(int32 n=0;n<Count;++n)
-			{
-				//重みの合計
-				float Total = 0.f;
-				for (int32 Idx : Pool) { Total += FMath::Max(Effects[Idx].Weight, 0.f); }
-
-				//抽選(全部の重みが0なら、均等に選ぶ)
-				int32 PickPos = Pool.Num() - 1;
-				if (Total > 0.f)
-				{
-					float R = FMath::FRandRange(0.f, Total);
-					for (int32 p = 0; p < Pool.Num(); ++p)
-					{
-						R -= FMath::Max(Effects[Pool[p]].Weight, 0.f);
-						if (R <= 0.f) { PickPos = p; break; }
-					}
-				}
-				else
-				{
-					PickPos = FMath::RandRange(0, Pool.Num() - 1);
-				}
-
-				Selected.Add(Pool[PickPos]);
-				Pool.RemoveAt(PickPos);//同じ効果は選ばない
-			}
-		}
-		else
-		{
-			for (int32 i = 0; i < Effects.Num(); ++i) { Selected.Add(i); }
-		}
-
 		//効果リストを全部適用
 		float MaxDuration = 0.1f;
-		for (int32 Idx:Selected)
+		for (const FItemEffectEntry& E : Effects)
 		{
-			const FItemEffectEntry& E = Effects[Idx];
-
-			if (!E.ISDebuff())
+			if (E.Target == EItemEffectTarget::Self)
 			{
 				ApplyEntry(Ch, E);
 				MaxDuration = FMath::Max(MaxDuration, E.Duration);

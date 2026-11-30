@@ -9,6 +9,9 @@
 class ATrapPlacementZone;
 class ATrapBase;
 class AAdventurerCharacter;
+class UMaterialInterface;
+
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnTrapSelectionChanged, int32 /*NewIndex*/);
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class TEAMPROJECT_API UTrapPlacementComponent : public UActorComponent
@@ -17,6 +20,8 @@ class TEAMPROJECT_API UTrapPlacementComponent : public UActorComponent
 	
 public:	
 
+	FOnTrapSelectionChanged OnSelectionChanged;
+
 	// Sets default values for this actor's properties
 	UTrapPlacementComponent();
 
@@ -24,17 +29,19 @@ public:
 	FActorComponentTickFunction* ThisTickFunction) override;
 
 
-	// 選択してるトラップの番号
-	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Trap")
-	int32 SelectedIndex = 0;
-
 	//選択中のインデックスを変更
 	UFUNCTION(BlueprintCallable, Category = "Trap")
-	void ChangeSelectTrapIndex(int32 NewIndex);
+	void ChangeSelectTrapIndex(int32 Delta);
 
 	// 入力アクションから呼ぶ
 	UFUNCTION(BlueprintCallable, Category = "Trap")
 	bool PlaceTrap();
+
+	// トラップリスト取得用
+	const TArray<TSubclassOf<ATrapBase>>& GetTrapList() const{ return TrapList; }
+
+	//選択中番号取得用
+	int32 GetSelectedIndex() const { return SelectedIndex; }
 
 	// 視線トレースの長さ(cm)
 	UPROPERTY(EditAnywhere, Category = "Trap")
@@ -52,10 +59,6 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Trap")
 	TArray<TSubclassOf<ATrapBase>> TrapList;
 
-	// トラップ画像
-	UPROPERTY()
-	TArray<TObjectPtr<UTextureRenderTarget2D>> TrapIcons;
-
 	UPROPERTY()
 	TObjectPtr<AAdventurerCharacter> PlayerChara;
 
@@ -69,6 +72,11 @@ private:
 	bool IsCellBlocked(const ATrapPlacementZone* Zone, const FVector& CellLocation) const;
 
 	bool bHasValidTarget = false;
+
+
+	// 選択してるトラップの番号
+	UPROPERTY(VisibleAnywhere, Category = "Trap")
+	int32 SelectedIndex = 0;
 
 	//設置位置
 	FVector TargetLocation = FVector::ZeroVector;

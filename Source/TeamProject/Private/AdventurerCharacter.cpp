@@ -5,6 +5,7 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
 #include "Components/CapsuleComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
@@ -16,7 +17,8 @@
 #include "GamePlayModeBase.h"
 #include "Goal.h"
 #include "TrapBase.h"
-
+#include "UI/MainHubWidget.h"
+#include "UI/TrapSelectorPresenter.h"
 // アニメーション
 #include"Animation/AnimSequence.h"
 
@@ -64,7 +66,7 @@ void AAdventurerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// GamePlayMode取得s
+	// GamePlayMode取得
 	GamePlayMode = GetWorld()->GetAuthGameMode<AGamePlayModeBase>();
 
 	// Overlapを登録
@@ -157,6 +159,33 @@ void AAdventurerCharacter::PossessedBy(AController* NewController)
 	}
 
 	UE_LOG(LogTemp, Warning, TEXT("PlayerIndex = %d"), PlayerIndex);
+}
+
+void AAdventurerCharacter::SetupHUD()
+{
+	if (MainHUD || !MainHUDClass) { return; }   // 二重生成を防ぐ
+
+	APlayerController* PC = GetController<APlayerController>();
+	if (!PC || !PC->IsLocalController()) { return; }
+
+	//UI生成
+	MainHUD = CreateWidget<UMainHUDWidget>(PC, MainHUDClass);
+	if (!MainHUD) { return; }
+	MainHUD->AddToPlayerScreen();   // 画面分割でも、そのプレイヤーの画面に出る
+
+	if (TrapPlacement)
+	{
+		TrapPresenter = NewObject<UTrapSelectorPresenter>(this);
+		TrapPresenter->Init(TrapPlacement, MainHUD->GetTrapSelector());
+	}
+}
+
+void AAdventurerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (TrapPresenter) { TrapPresenter->Shutdown(); }
+	if (MainHUD) { MainHUD->RemoveFromParent(); }
+
+	Super::EndPlay(EndPlayReason);
 }
 
 void AAdventurerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,

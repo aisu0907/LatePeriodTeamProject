@@ -17,6 +17,8 @@ class ATrapBase; //トラップベース
 class APickUpItem; //アイテム
 class UAnimSequence; //アニメーション
 class AGamePlayModeBase; 
+class UMainHUDWidget;
+class UTrapSelectorPresenter;
 
 //プレイヤーの状態管理用
 UENUM(BlueprintType)
@@ -63,7 +65,6 @@ public:
     UPROPERTY(EditAnywhere, Category = "Animation")
     TObjectPtr<UAnimSequence> WalkAnim;
 
-
     UPROPERTY(EditAnywhere, Category = "Animation")
     TObjectPtr<UAnimSequence> JumpAnim;
 
@@ -85,6 +86,8 @@ protected:
     // コントローラー接触時
     virtual void PossessedBy(AController* NewController) override;
 
+    virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+    
     // 接触時処理
     UFUNCTION()
     void OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
@@ -229,6 +232,15 @@ private:
     
 #pragma endregion CharacterSetting
 
+    UPROPERTY(EditDefaultsOnly, Category = "UI")
+    TSubclassOf<UMainHUDWidget> MainHUDClass;
+
+    UPROPERTY() 
+    TObjectPtr<UMainHUDWidget> MainHUD;
+
+    UPROPERTY() 
+    TObjectPtr<UTrapSelectorPresenter> TrapPresenter;
+    
     UPROPERTY(EditAnywhere)
     TObjectPtr<UTrapPlacementComponent> TrapPlacement;
 
@@ -242,4 +254,7 @@ private:
 
     UPROPERTY(VisibleAnywhere)
     int32 PlayerIndex = INDEX_NONE;
+
+    //UI初期化
+    void SetupHUD();
 };
