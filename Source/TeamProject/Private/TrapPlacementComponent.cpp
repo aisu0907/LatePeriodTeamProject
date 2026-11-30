@@ -7,7 +7,6 @@
 #include "GameFramework/Pawn.h"
 #include "Engine/World.h"
 #include "DrawDebugHelpers.h"
-#include "UI/ActorIconSubsystem.h"
 #include "AdventurerCharacter.h"
 #include "TrapBase.h"
 
@@ -23,43 +22,24 @@ void UTrapPlacementComponent::BeginPlay()
 {
     Super::BeginPlay();
 
-    // 全トラップのアイコンを先に撮影しておく
-    if (UWorld* World = GetWorld())
-    {
-        if (UActorIconSubsystem* Icons = World->GetSubsystem<UActorIconSubsystem>())
-        {
-            for (const TSubclassOf<ATrapBase>& TrapClass : TrapList)
-            {
-                TrapIcons.Add(Icons->GetIcon(TrapClass));
-            }
-        }
-    }
-
     //親クラスのAdventurerを取得
     PlayerChara = Cast<AAdventurerCharacter>(GetOwner());
-
-    //if (TrapList.Num() == 0)
-    //{
-    //    UClass* Loaded = LoadClass<ATrapBase>(
-    //        nullptr, TEXT("/Game/Asset/BluePrint/BP_SpikeTrap.BP_SpikeTrap_C"));
-    //    if (Loaded)
-    //    {
-    //        TrapList.Add(Loaded);
-    //    }
-    //    else
-    //    {
-    //        UE_LOG(LogTemp, Warning, TEXT("BP_SpikeTrap load failed"));
-    //    }
-    //}
 }
 
 //選択トラップ変更用
-void UTrapPlacementComponent::ChangeSelectTrapIndex(int32 NewIndex)
+void UTrapPlacementComponent::ChangeSelectTrapIndex(int32 Delta)
 {
-    if (TrapList.IsValidIndex(SelectedIndex + NewIndex))
-    {
-        SelectedIndex += NewIndex;
-    }
+    const int32 Num = TrapList.Num();
+
+    //トラップが1個しか入ってなかったら
+    if (Num == 0) { return; }
+
+    const int32 Next = ((SelectedIndex + Delta) % Num + Num) % Num;
+    if (Next == SelectedIndex) { return; }
+
+    // ループする(負の値でも正しく回る)
+    SelectedIndex = ((SelectedIndex + Delta) % Num + Num) % Num;
+    OnSelectionChanged.Broadcast(SelectedIndex);
 }
 
 
