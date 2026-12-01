@@ -52,10 +52,25 @@ void ALandmineTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 		//範囲外なら無視
 		if (FVector::Dist(Player->GetActorLocation(), GetActorLocation()) > ExplosionRadius)
 			continue;
-
+		//ガード
 		if (TryGuard(Player))
 			continue;
 
-		Player->RespawnAtStart();
+		//ノックバック
+		FVector Dir = Player->GetActorLocation() - GetActorLocation();
+		Dir.Z = 0.f;
+		Dir = Dir.GetSafeNormal();
+
+		//方向が出ない場合は向きを逆へ飛ばす
+		if (Dir.IsNearlyZero())
+		{
+			Dir = -Player->GetActorForwardVector();
+		}
+
+		const FVector LaunchVelocity = Dir * KnockbackStrength + FVector(0.f, 0.f, KnockbackUpStrength);
+
+		Player->LaunchCharacter(LaunchVelocity, true, true);
+
+	//	Player->RespawnAtStart();
 	}
 }

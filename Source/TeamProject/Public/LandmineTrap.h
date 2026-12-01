@@ -48,11 +48,22 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap|Effect")
 	FVector ExplosionEffectScale = FVector(1.f);
 
+	//ノックバックの強さ
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap|Knockback", meta = (ClampMin = "0.0"))
+	float KnockbackStrength = 1200.f;
+
+	//上方向
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap|Knockback", meta = (ClampMin = "0.0"))
+	float KnockbackUpStrength = 500.f;
+
 	//爆発の演出用(エフェクト・サウンドなどをBPで繋ぐ)
 	UFUNCTION(BlueprintImplementableEvent, Category = "Trap")
+
 	void OnExploded();
 public:	
 	// Called every frame
 	//virtual void Tick(float DeltaTime) override;
+	
+
 
 };
