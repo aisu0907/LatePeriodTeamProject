@@ -4,6 +4,8 @@
 #include "Components/MeshComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Engine/TextureRenderTarget2D.h"
+#include "Engine/DirectionalLight.h"
+#include "Components/DirectionalLightComponent.h"
 
 void UActorIconSubsystem::EnsureCapture()
 {
@@ -24,11 +26,26 @@ void UActorIconSubsystem::EnsureCapture()
     Capture = NewObject<USceneCaptureComponent2D>(CaptureHolder);
     Capture->SetupAttachment(Root);
     Capture->RegisterComponent();
+
     //カメラ設定
     Capture->bCaptureEveryFrame = false;
     Capture->bCaptureOnMovement = false;
     Capture->PrimitiveRenderMode = ESceneCapturePrimitiveRenderMode::PRM_UseShowOnlyList;
-    Capture->CaptureSource = ESceneCaptureSource::SCS_SceneColorHDR;
+    Capture->CaptureSource = ESceneCaptureSource::SCS_FinalColorLDR;
+    //背景に余計なものを映さない
+    Capture->ShowFlags.SetEyeAdaptation(false);
+    Capture->ShowFlags.SetAtmosphere(false);
+    Capture->ShowFlags.SetFog(false);
+    Capture->ShowFlags.SetCloud(false);
+
+    // 撮影用ライト
+    ADirectionalLight* Light = W->SpawnActor<ADirectionalLight>(
+        FVector(0, 0, 100000), FRotator(-45.f, 45.f, 0.f));
+    if (Light)
+    {
+        Light->GetLightComponent()->SetIntensity(5.f);
+    }
+
 }
 
 UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorClass)
@@ -54,14 +71,16 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     FBox Box(ForceInit);
     TArray<UMeshComponent*> Meshes;
     Preview->GetComponents<UMeshComponent>(Meshes);
-    for (const UMeshComponent* Mesh : Meshes)
+    for (UMeshComponent* Mesh : Meshes)
     {
         if (Mesh->IsVisible())
         {
             Box += Mesh->Bounds.GetBox();
         }
     }
+
     FVector Origin, Extent;
+
     if (Box.IsValid)
     {
         Box.GetCenterAndExtents(Origin, Extent);
@@ -71,20 +90,23 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
         // メッシュが1つも無いアクターは従来の方法にフォールバック
         Preview->GetActorBounds(false, Origin, Extent);
     }
-    const float Radius = Extent.Size();    const float Dist = Radius * 2.5f;
 
-    const FVector CamPos = Origin + FVector(-Dist, 0, Radius * 0.5f);
+    const float Radius = Extent.Size();    
+    UE_LOG(LogTemp, Warning, TEXT("Icon: %s Meshes=%d BoxValid=%d Radius=%.1f"),
+        *GetNameSafe(ActorClass), Meshes.Num(), Box.IsValid ? 1 : 0, Radius);
+    const float Dist = Radius * 1.8f;
+    const FVector CamPos = Origin + FVector(-Dist * 0.7f, 0, Radius * 0.7f);
     Capture->SetWorldLocationAndRotation(CamPos, (Origin - CamPos).Rotation());
 
     //写真を撮影
     UTextureRenderTarget2D* RT = NewObject<UTextureRenderTarget2D>(this);
-    RT->RenderTargetFormat = ETextureRenderTargetFormat::RTF_RGBA16f;
-    RT->InitAutoFormat(256, 256);
+    RT->ClearColor = FLinearColor(0, 0, 0, 1);
+    RT->InitCustomFormat(256, 256, PF_B8G8R8A8, false);
     Capture->TextureTarget = RT;
     Capture->ShowOnlyActors.Reset();
     Capture->ShowOnlyActors.Add(Preview);
     Capture->CaptureScene();
-
+    FlushRenderingCommands();
     Preview->Destroy();
     Cache.Add(ActorClass, RT);
     return RT;

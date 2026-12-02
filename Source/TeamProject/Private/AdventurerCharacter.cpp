@@ -50,9 +50,10 @@ AAdventurerCharacter::AAdventurerCharacter()
 	// カメラコンポーネント追加
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(GetCapsuleComponent());
-	FollowCamera->SetRelativeLocation(FVector(0.f, 0.f, 64.f)); //目の高さ
 	// カメラ設定
+	FollowCamera->SetRelativeLocation(FVector(0.f, 0.f, 64.f)); //目の高さ
 	FollowCamera->bUsePawnControlRotation = true;
+	FollowCamera->FieldOfView = 120.f; // 視野角
 
 	// 自分の全身メッシュはカメラに映さない
 	GetMesh()->SetOwnerNoSee(true);
@@ -159,18 +160,28 @@ void AAdventurerCharacter::PossessedBy(AController* NewController)
 	}
 
 	UE_LOG(LogTemp, Warning, TEXT("PlayerIndex = %d"), PlayerIndex);
+
+	SetupHUD();
 }
 
 void AAdventurerCharacter::SetupHUD()
 {
+	UE_LOG(LogTemp, Warning, TEXT("SetupHUD called. HUDClass=%s"),
+		MainHUDClass ? *MainHUDClass->GetName() : TEXT("NULL"));
+
 	if (MainHUD || !MainHUDClass) { return; }   // 二重生成を防ぐ
 
 	APlayerController* PC = GetController<APlayerController>();
+	UE_LOG(LogTemp, Warning, TEXT("PC=%s Local=%d"),
+		PC ? *PC->GetName() : TEXT("NULL"),
+		PC ? PC->IsLocalController() : 0);
+
 	if (!PC || !PC->IsLocalController()) { return; }
 
 	//UI生成
 	MainHUD = CreateWidget<UMainHUDWidget>(PC, MainHUDClass);
 	if (!MainHUD) { return; }
+
 	MainHUD->AddToPlayerScreen();   // 画面分割でも、そのプレイヤーの画面に出る
 
 	if (TrapPlacement)
@@ -289,7 +300,6 @@ void AAdventurerCharacter::PhaseSkip()
 {
 	if (GamePlayMode)
 	{
-
 		GamePlayMode->TrapPhaseEnd();
 	}
 }

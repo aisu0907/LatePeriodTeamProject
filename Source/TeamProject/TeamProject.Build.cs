@@ -18,8 +18,9 @@ public class TeamProject : ModuleRules
 			"Niagara",
             "SlateCore",   // ← 追加
 		    "Slate",       // ← Slateウィジェットも使うなら一緒に
-			"UMG"          // ← UMGを使っているなら
-		});
+			"UMG" ,        // ← UMGを使っているなら
+            "RenderCore",
+        });
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });
 
