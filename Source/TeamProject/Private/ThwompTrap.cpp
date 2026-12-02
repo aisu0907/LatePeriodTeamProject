@@ -3,6 +3,7 @@
 
 #include "ThwompTrap.h"
 #include "Components/BoxComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "GameFramework/Pawn.h"
 #include "TimerManager.h"
 #include "GamePlayModeBase.h"
@@ -10,6 +11,8 @@
 AThwompTrap::AThwompTrap()
 {
 	PrimaryActorTick.bCanEverTick = true;
+
+	TrapMesh->SetCollisionProfileName(TEXT("BlockAll"));
 
 	HitBox = CreateDefaultSubobject<UBoxComponent>(TEXT("HitBox"));
 	HitBox->SetBoxExtent(FVector(100.f));
@@ -21,7 +24,17 @@ void AThwompTrap::BeginPlay()
 {
 	Super::BeginPlay();
 
-	Home = GetActorLocation();
+	MeshHome = TrapMesh->GetRelativeLocation();
+	BoxHome = HitBox->GetRelativeLocation();
+
+	//
+	if (bAutoFallDistance)
+	{
+		const FBoxSphereBounds B = TrapMesh->Bounds;
+		const float BottomZ = B.Origin.Z - B.BoxExtent.Z;
+		FallDistance = FMath::Max(BottomZ - GetActorLocation().Z, 0.f);
+	}
+
 	HitBox->OnComponentBeginOverlap.AddDynamic(this, &AThwompTrap::OnHitBoxOverlap);
 	GetWorldTimerManager().SetTimer(Timer, this, &AThwompTrap::StartFall, Interval, true);
 }
@@ -41,23 +54,34 @@ void AThwompTrap::Tick(float DeltaTime)
 
 	if (Move == EMove::Falling)
 	{
-		Loc.Z = FallSpeed * DeltaTime;
-		const float GroundZ = Home.Z - FallDIstance;
+		DropAmount += FallSpeed * DeltaTime;
+		if (DropAmount >= FallDistance)
+		{
+			DropAmount = FallDistance;
+			Move = EMove::Rising;
+		}
+		else if (Move == EMove::Rising)
+		{
+			DropAmount -= RiseSpeed * DeltaTime;
+			if (DropAmount <= 0.f)
+			{
+				DropAmount = 0.f;
+				Move = EMove::Idle;
+			}
+			ApplyDrop();
+		}
 
-		if (Loc.Z <= GroundZ) { Loc.Z = GroundZ; Move = EMove::Rising; }
 	}
-	else if (Move == EMove::Rising)
-	{
-		Loc.Z += RiseSpeed * DeltaTime;
-		if (Loc.Z >= Home.Z) { Loc.Z = Home.Z; Move = EMove::Idle; }
-	}
-	else
-	{
-		return;
-	}
-
-	SetActorLocation(Loc);
 }
+
+void AThwompTrap::ApplyDrop()
+{
+	const FVector Offset(0.f, 0.f, DropAmount);
+	TrapMesh->SetRelativeLocation(MeshHome - Offset);
+	HitBox->SetRelativeLocation(BoxHome - Offset);
+}
+
+
 void AThwompTrap::OnHitBoxOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
 	bool bFromSweep, const FHitResult& SweepResult)

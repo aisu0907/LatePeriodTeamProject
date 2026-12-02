@@ -35,11 +35,14 @@ protected:
 	TObjectPtr<UBoxComponent>HitBox;
 
 	UPROPERTY(EditAnywhere, Category = "Thwomp")float Interval = 4.f;//—Ž‰º‚ÌŠÔŠu
-	UPROPERTY(EditAnywhere, Category = "Thwomp")float FallDIstance = 400.f;//—Ž‰º‹——£
+	UPROPERTY(EditAnywhere, Category = "Thwomp")bool bAutoFallDistance =true;//—Ž‰º‚ÌŠÔŠu
+	UPROPERTY(EditAnywhere, Category = "Thwomp")float FallDistance = 400.f;//—Ž‰º‹——£
 	UPROPERTY(EditAnywhere, Category = "Thwomp")float FallSpeed = 1500.f;//—Ž‰º‘¬“x
 	UPROPERTY(EditAnywhere, Category = "Thwomp")float RiseSpeed = 200.f;//
 
 private:
+	void ApplyDrop();
+
 	enum class EMove
 	{
 		Idle,
@@ -47,6 +50,8 @@ private:
 		Rising
 	};
 	EMove Move = EMove::Idle;
-	FVector Home;
+	FVector MeshHome=FVector::ZeroVector;
+	FVector BoxHome = FVector::ZeroVector;
+	float DropAmount = 0.f;
 	FTimerHandle Timer;
 };
