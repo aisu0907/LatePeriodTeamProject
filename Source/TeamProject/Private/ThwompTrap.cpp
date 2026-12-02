@@ -7,6 +7,7 @@
 #include "GameFramework/Pawn.h"
 #include "TimerManager.h"
 #include "GamePlayModeBase.h"
+#include "AdventurerCharacter.h"
 // Sets default values
 AThwompTrap::AThwompTrap()
 {
@@ -41,6 +42,7 @@ void AThwompTrap::BeginPlay()
 
 void AThwompTrap::StartFall()
 {
+	
 	if (TrapState == ETrapState::Disabled || Move != EMove::Idle) { return; }
 	Move = EMove::Falling;
 }
@@ -60,17 +62,17 @@ void AThwompTrap::Tick(float DeltaTime)
 			DropAmount = FallDistance;
 			Move = EMove::Rising;
 		}
-		else if (Move == EMove::Rising)
+		ApplyDrop();
+	}
+	else if (Move == EMove::Rising)
+	{
+		DropAmount -= RiseSpeed * DeltaTime;
+		if (DropAmount <= 0.f)
 		{
-			DropAmount -= RiseSpeed * DeltaTime;
-			if (DropAmount <= 0.f)
-			{
-				DropAmount = 0.f;
-				Move = EMove::Idle;
-			}
-			ApplyDrop();
+			DropAmount = 0.f;
+			Move = EMove::Idle;
 		}
-
+		ApplyDrop();
 	}
 }
 
@@ -79,6 +81,7 @@ void AThwompTrap::ApplyDrop()
 	const FVector Offset(0.f, 0.f, DropAmount);
 	TrapMesh->SetRelativeLocation(MeshHome - Offset);
 	HitBox->SetRelativeLocation(BoxHome - Offset);
+
 }
 
 
@@ -88,8 +91,12 @@ void AThwompTrap::OnHitBoxOverlap(UPrimitiveComponent* OverlappedComp, AActor* O
 {
 	if (Move != EMove::Falling) { return; }
 	if (!GamePlayMode || GamePlayMode->GetGamePhase() != EGamePhase::Play) { return; }
-	if (!Cast<APawn>(OtherActor)) { return; }
+	
+	AAdventurerCharacter* Player = Cast<AAdventurerCharacter>(OtherActor);
+	if (!Player) { return; }
 
 	if (TryGuard(OtherActor)) { return; }
-	SendToCheckpoint(OtherActor);
-}
+
+	// そのプレイヤー自身の初期位置へ戻す
+	Player->RespawnAtStart();
+	}
