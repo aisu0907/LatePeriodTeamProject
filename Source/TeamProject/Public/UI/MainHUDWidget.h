@@ -25,4 +25,7 @@ protected:
 
     //トラップの名前
     UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> TrapNameText;
+
+    //残り設置回数
+    UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> TrapPlaceCount;
 };
