@@ -6,6 +6,7 @@
 #include "Engine/TextureRenderTarget2D.h"
 #include "Engine/DirectionalLight.h"
 #include "Components/DirectionalLightComponent.h"
+#include "ShaderCompiler.h" 
 
 void UActorIconSubsystem::EnsureCapture()
 {
@@ -92,8 +93,6 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     }
 
     const float Radius = Extent.Size();    
-    UE_LOG(LogTemp, Warning, TEXT("Icon: %s Meshes=%d BoxValid=%d Radius=%.1f"),
-        *GetNameSafe(ActorClass), Meshes.Num(), Box.IsValid ? 1 : 0, Radius);
     const float Dist = Radius * 1.8f;
     const FVector CamPos = Origin + FVector(-Dist * 0.7f, 0, Radius * 0.7f);
     Capture->SetWorldLocationAndRotation(CamPos, (Origin - CamPos).Rotation());
@@ -102,12 +101,20 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     UTextureRenderTarget2D* RT = NewObject<UTextureRenderTarget2D>(this);
     RT->ClearColor = FLinearColor(0, 0, 0, 1);
     RT->InitCustomFormat(256, 256, PF_B8G8R8A8, false);
+    RT->UpdateResourceImmediate(true);
+
     Capture->TextureTarget = RT;
     Capture->ShowOnlyActors.Reset();
     Capture->ShowOnlyActors.Add(Preview);
+    
+    if (GShaderCompilingManager)
+    {
+        GShaderCompilingManager->FinishAllCompilation(); //マテリアルコンパイル完了まで待機
+    }
     Capture->CaptureScene();
+
     FlushRenderingCommands();
-    Preview->Destroy();
+    Preview->SetLifeSpan(0.5f);
     Cache.Add(ActorClass, RT);
     return RT;
 }

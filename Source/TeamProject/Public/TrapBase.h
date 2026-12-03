@@ -41,10 +41,6 @@ public:
 	// Sets default values for this actor's properties
 	ATrapBase();
 
-	//外部からのトラップON/OFF切り替え
-	UFUNCTION(BlueprintCallable, Category = "Trap")
-	void SetTrapEnabled(bool bEnabled);
-
 	UFUNCTION(BlueprintCallable, Category = "TrapModel")
 	// TrapBase.h
 	UStaticMeshComponent* GetTrapMesh() const { return TrapMesh; }
@@ -52,6 +48,13 @@ public:
 	//外部からのトラップの状態参照
 	UFUNCTION(BlueprintPure, Category = "Trap")
 	ETrapState GetTrapState() const { return TrapState; }
+
+	UFUNCTION(BlueprintPure, Category = "Trap")
+	FText GetTrapName() const { return TrapName; }
+
+	//外部からのトラップON/OFF切り替え
+	UFUNCTION(BlueprintCallable, Category = "Trap")
+	void SetTrapEnabled(bool bEnabled);
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap",
 		meta = (Bitmask, BitmaskEnum = "/Script/TeamProject.EPlaceableSurface"))
@@ -98,6 +101,7 @@ protected:
 	//トラップの状態をリセットする用
 	UFUNCTION(BlueprintNativeEvent, Category = "Trap")
 	void ResetTrap();
+
 	virtual void ResetTrap_Implementation();
 
 	//プレイヤーチェックポイント転送用
@@ -121,7 +125,6 @@ protected:
 	//
 	void ExecuteActivation(TWeakObjectPtr<AActor> WeakActor);
 	void FinishCooldown();
-protected:	
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<USceneComponent> Root;
@@ -133,6 +136,11 @@ protected:
 	//コリジョン
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UShapeComponent> TriggerVolume;
+
+	//一度きりのトラップ用 trueでもう発動しない
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap")
+	FText TrapName = FText::FromString(TEXT("Unnamed"));
+
 
 	//予兆演出用
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap", meta = (ClampMin = "0.0"))

@@ -4,16 +4,23 @@
 #include "TrapBase.h"
 #include "UI/Slot/SlotSelectorWidget.h"
 #include "UI/ActorIconSubsystem.h"
+#include "UI/MainHUDWidget.h"
 #include "Engine/TextureRenderTarget2D.h"
 
-void UTrapSelectorPresenter::Init(UTrapPlacementComponent* InPlacement, USlotSelectorWidget* InSelector)
+void UTrapSelectorPresenter::Init(UTrapPlacementComponent* InPlacement, 
+                                  USlotSelectorWidget* InSelector,
+                                  UMainHUDWidget* InHUD)
 {
     Placement = InPlacement;
     Selector = InSelector;
+    HUD = InHUD;
+
     if (!Placement || !Selector) { return; }
 
     // 全トラップのアイコンを先に撮影
     Icons.Reset();
+    Names.Reset();
+
     if (UWorld* World = Placement->GetWorld())
     {
         if (auto* Sub = World->GetSubsystem<UActorIconSubsystem>())
@@ -22,6 +29,10 @@ void UTrapSelectorPresenter::Init(UTrapPlacementComponent* InPlacement, USlotSel
             {
                 //アイコン撮影
                 Icons.Add(Sub->GetIcon(TrapClass));
+
+                // 名前(CDOから読むのでスポーン不要)
+                const ATrapBase* CDO = TrapClass ? GetDefault<ATrapBase>(TrapClass) : nullptr;
+                Names.Add(CDO ? CDO->GetTrapName() : FText::GetEmpty());
             }
         }
     }
@@ -42,6 +53,13 @@ void UTrapSelectorPresenter::Shutdown()
 void UTrapSelectorPresenter::Refresh(int32 SelectedIndex)
 {
     if (!Placement || !Selector) { return; }
+
+    //名前表示
+    if (HUD)
+    {
+        HUD->SetTrapName(Names.IsValidIndex(SelectedIndex) ? Names[SelectedIndex]
+            : FText::GetEmpty());
+    }
 
     const FSlotView Empty;
     const int32 Num = Placement->GetTrapList().Num();
@@ -65,6 +83,7 @@ void UTrapSelectorPresenter::Refresh(int32 SelectedIndex)
         bShowPrev ? MakeSlotView(Prev) : Empty,
         MakeSlotView(SelectedIndex),
         bShowNext ? MakeSlotView(Next) : Empty);
+    
 }
 
 FSlotView UTrapSelectorPresenter::MakeSlotView(int32 Index) const
