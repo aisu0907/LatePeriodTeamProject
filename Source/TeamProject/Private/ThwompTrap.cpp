@@ -18,6 +18,9 @@ AThwompTrap::AThwompTrap()
 	HitBox = CreateDefaultSubobject<UBoxComponent>(TEXT("HitBox"));
 	HitBox->SetBoxExtent(FVector(100.f));
 	SetupTriggerVolume(HitBox);
+
+	ActivationDelay = 0.f;
+	CooldownTime = 0.2f;
 }
 
 // Called when the game starts or when spawned
@@ -36,14 +39,34 @@ void AThwompTrap::BeginPlay()
 		FallDistance = FMath::Max(BottomZ - GetActorLocation().Z, 0.f);
 	}
 
-	HitBox->OnComponentBeginOverlap.AddDynamic(this, &AThwompTrap::OnHitBoxOverlap);
 	GetWorldTimerManager().SetTimer(Timer, this, &AThwompTrap::StartFall, Interval, true);
+}
+
+bool AThwompTrap::CanTrigger(AActor* TriggeringActor) const
+{
+	if (Move != EMove::Falling) { return false; }
+
+	return Super::CanTrigger(TriggeringActor);
+
+}
+
+void AThwompTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
+{
+	AAdventurerCharacter* Player = Cast<AAdventurerCharacter>(TriggeringActor);
+	if (!Player) { return; }
+
+	// シールドがあれば防ぐ
+	if (TryGuard(Player)) { return; }
+
+	// そのプレイヤー自身の初期位置へ戻す
+	Player->RespawnAtStart();
 }
 
 void AThwompTrap::StartFall()
 {
-	
 	if (TrapState == ETrapState::Disabled || Move != EMove::Idle) { return; }
+	if (!GamePlayMode || GamePlayMode->GetGamePhase() != EGamePhase::Play) { return; }
+
 	Move = EMove::Falling;
 }
 
@@ -51,8 +74,6 @@ void AThwompTrap::StartFall()
 void AThwompTrap::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
-	FVector Loc = GetActorLocation();
 
 	if (Move == EMove::Falling)
 	{
@@ -83,20 +104,3 @@ void AThwompTrap::ApplyDrop()
 	HitBox->SetRelativeLocation(BoxHome - Offset);
 
 }
-
-
-void AThwompTrap::OnHitBoxOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
-	bool bFromSweep, const FHitResult& SweepResult)
-{
-	if (Move != EMove::Falling) { return; }
-	if (!GamePlayMode || GamePlayMode->GetGamePhase() != EGamePhase::Play) { return; }
-	
-	AAdventurerCharacter* Player = Cast<AAdventurerCharacter>(OtherActor);
-	if (!Player) { return; }
-
-	if (TryGuard(OtherActor)) { return; }
-
-	// そのプレイヤー自身の初期位置へ戻す
-	Player->RespawnAtStart();
-	}
