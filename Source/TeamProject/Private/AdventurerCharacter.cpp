@@ -17,7 +17,7 @@
 #include "GamePlayModeBase.h"
 #include "Goal.h"
 #include "TrapBase.h"
-#include "UI/MainHubWidget.h"
+#include "UI/MainHUDWidget.h"
 #include "UI/TrapSelectorPresenter.h"
 // アニメーション
 #include"Animation/AnimSequence.h"
@@ -187,7 +187,7 @@ void AAdventurerCharacter::SetupHUD()
 	if (TrapPlacement)
 	{
 		TrapPresenter = NewObject<UTrapSelectorPresenter>(this);
-		TrapPresenter->Init(TrapPlacement, MainHUD->GetTrapSelector());
+		TrapPresenter->Init(TrapPlacement, MainHUD->GetTrapSelector(), MainHUD);
 	}
 }
 
