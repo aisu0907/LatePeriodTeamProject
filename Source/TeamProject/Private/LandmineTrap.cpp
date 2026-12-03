@@ -8,6 +8,9 @@
 #include "AdventurerCharacter.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
+
+#include "GamePlayModeBase.h"
+#include "TimerManager.h"
 // Sets default values
 ALandmineTrap::ALandmineTrap()
 {
@@ -38,6 +41,10 @@ void ALandmineTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 	//演出と地雷本体を消す
 	OnExploded();
 	TrapMesh->SetVisibility(false);
+
+	//フェーズが Play から変わったら復活させる(0.2秒ごとに確認)
+	GetWorldTimerManager().SetTimer(
+		RespawnWatchTimer, this, &ALandmineTrap::WatchForRespawn, 0.2f, true);
 
 	//爆発範囲内のプレイヤーを初期位置へ戻す
 	TArray<AActor*> Players;
@@ -73,4 +80,22 @@ void ALandmineTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 
 	//	Player->RespawnAtStart();
 	}
+}
+
+void ALandmineTrap::WatchForRespawn()
+{
+	//ゲームモードでないときに、またはゲームモード中なら復活しない
+	if (!GamePlayMode || GamePlayMode->GetGamePhase() == EGamePhase::Play)
+		return;
+
+	GetWorldTimerManager().ClearTimer(RespawnWatchTimer);
+	ResetLandMine();
+}
+void ALandmineTrap::ResetLandMine()
+{
+	//タイマー停止
+	SetTrapEnabled(true);
+
+	//見た目を復活
+	TrapMesh->SetVisibility(true);
 }

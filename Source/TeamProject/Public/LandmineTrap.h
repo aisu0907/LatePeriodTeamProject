@@ -30,16 +30,6 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap", meta = (ClampMin = "0.0"))
 	float ExplosionRadius = 300.f;
 
-	/*
-
-	//爆発のパーティクル(エディタで指定)
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap|Effect")
-	TObjectPtr<UNiagaraSystem> ExplosionEffect;
-	
-	//エフェクトの大きさ調整用
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap|Effect")
-	FVector ExplosionEffectScale = FVector(1.f);*/
-
 	//爆発のパーティクル(Cascade)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap|Effect")
 	TObjectPtr<UParticleSystem> ExplosionEffect;
@@ -58,12 +48,11 @@ protected:
 
 	//爆発の演出用(エフェクト・サウンドなどをBPで繋ぐ)
 	UFUNCTION(BlueprintImplementableEvent, Category = "Trap")
-
 	void OnExploded();
-public:	
-	// Called every frame
-	//virtual void Tick(float DeltaTime) override;
-	
-
+	//爆発後にフェーズを見張るタイマー
+	FTimerHandle RespawnWatchTimer;
+	//Play フェーズが終わったら地雷を元に戻す
+	void ResetLandMine();
+	void WatchForRespawn();
 
 };
