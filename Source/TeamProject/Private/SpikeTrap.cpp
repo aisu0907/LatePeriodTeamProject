@@ -7,6 +7,8 @@
 
 #include "Components/StaticMeshComponent.h"
 
+#include "Audio/AudioHelper.h"
+
 ASpikeTrap::ASpikeTrap()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -62,6 +64,7 @@ void ASpikeTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 	MoveSpikesTo(ReisedLocation);
 	OnSpikesRaised();
 
+
 	//予備動作宙に逃げた場合は当たらないように、発動時点で範囲内にいるPawnにダメージ
 	TArray<AActor*>Overlapping;
 	TriggerBox->GetOverlappingActors(Overlapping, APawn::StaticClass());
@@ -69,6 +72,8 @@ void ASpikeTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 	{
 		if (AAdventurerCharacter* Player=Cast<AAdventurerCharacter>(Actor))
 		{
+			Audio::PlaySEAtLocation(this, AudioTags::SE_Trap_Spike, GetActorLocation());
+
 			if (TryGuard(Player))
 				continue;
 

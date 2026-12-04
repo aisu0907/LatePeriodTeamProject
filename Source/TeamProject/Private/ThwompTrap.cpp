@@ -8,6 +8,8 @@
 #include "TimerManager.h"
 #include "GamePlayModeBase.h"
 #include "AdventurerCharacter.h"
+
+#include "Audio/AudioHelper.h"
 // Sets default values
 AThwompTrap::AThwompTrap()
 {
@@ -52,6 +54,9 @@ bool AThwompTrap::CanTrigger(AActor* TriggeringActor) const
 
 void AThwompTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 {
+	
+	Audio::PlaySEAtLocation(this, AudioTags::SE_Trap_Thwomp, GetActorLocation());
+
 	AAdventurerCharacter* Player = Cast<AAdventurerCharacter>(TriggeringActor);
 	if (!Player) { return; }
 
@@ -87,6 +92,8 @@ void AThwompTrap::Tick(float DeltaTime)
 	}
 	else if (Move == EMove::Rising)
 	{
+	
+
 		DropAmount -= RiseSpeed * DeltaTime;
 		if (DropAmount <= 0.f)
 		{

@@ -8,6 +8,7 @@
 #include "AdventurerCharacter.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
+#include "Audio/AudioHelper.h"
 
 #include "GamePlayModeBase.h"
 #include "TimerManager.h"
@@ -37,6 +38,8 @@ void ALandmineTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 			
 		);
 	}
+
+	Audio::PlaySEAtLocation(this, AudioTags::SE_Trap_Landmine,GetActorLocation());
 
 	//‰‰o‚Æ’n—‹–{‘Ì‚ğÁ‚·
 	OnExploded();

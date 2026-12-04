@@ -21,13 +21,20 @@ namespace AudioTags
 #pragma region SE
 
 #pragma region SE_Trap
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Trap_Landmine);
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Trap_Spike);
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Trap_Thwomp);
 #pragma endregion
 
 #pragma region SE_Player
 #pragma endregion
 
 #pragma region SE_Item
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Item_PickUp);
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Item_Buff);
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Item_Debuff);
 #pragma endregion
+
 
 #pragma region SE_UI
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_UI_Click);
