@@ -3,6 +3,7 @@
 
 #include "TrapPlacementZone.h"
 #include "Components/BoxComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 
 // Sets default values
 ATrapPlacementZone::ATrapPlacementZone()
@@ -33,6 +34,7 @@ ATrapPlacementZone::ATrapPlacementZone()
 	{
 		ZoneMesh->SetStaticMesh(CubeMesh.Object);
 	}
+
 }
 
 // Called when the game starts or when spawned
@@ -43,10 +45,18 @@ void ATrapPlacementZone::BeginPlay()
 	const FVector Extent = ZoneBox->GetUnscaledBoxExtent();
 	ZoneMesh->SetRelativeScale3D(Extent / 50.f);
 
-	//マテリアルを設定
 	if (ZoneMaterial)
 	{
-		ZoneMesh->SetMaterial(0, ZoneMaterial);
+		// 動的マテリアルを作ってマス数を渡す
+		ZoneMID = UMaterialInstanceDynamic::Create(ZoneMaterial, this);
+		ZoneMesh->SetMaterial(0, ZoneMID);
+
+		const float TilesX = (Extent.X * 2.f) / CellSize;
+		const float TilesY = (Extent.Y * 2.f) / CellSize;
+
+		// まずは R=X, G=Y で試す。縦横が逆に見えたら TilesY, TilesX に入れ替える
+		ZoneMID->SetVectorParameterValue(TEXT("TilesXY"),
+			FLinearColor(TilesX, TilesY, 0.f, 0.f));
 	}
 }
 

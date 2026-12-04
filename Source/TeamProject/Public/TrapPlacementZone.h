@@ -9,6 +9,7 @@
 class UBoxComponent;
 class UStaticMeshComponent;
 class UMaterialInterface;
+class UMaterialInstanceDynamic;
 
 #define ECC_Placement ECC_GameTraceChannel1
 
@@ -71,6 +72,9 @@ private:
 	// É]Å[ÉìÉÅÉbÉVÉÖ
 	UPROPERTY(VisibleAnywhere, Category = "Zone")
 	TObjectPtr<UStaticMeshComponent> ZoneMesh;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> ZoneMID;
 
 	TMap<FIntPoint, TWeakObjectPtr<AActor>> Occupied;
 	
