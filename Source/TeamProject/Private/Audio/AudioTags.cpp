@@ -21,12 +21,19 @@ namespace AudioTags
 #pragma region SE
 
 #pragma region SE_Trap
+        UE_DEFINE_GAMEPLAY_TAG(SE_Trap_Landmine, "Audio.SE.Trap.Landmine")
+        UE_DEFINE_GAMEPLAY_TAG(SE_Trap_Spike, "Audio.SE.Trap.Spike")
+        UE_DEFINE_GAMEPLAY_TAG(SE_Trap_Thwomp, "Audio.SE.Trap.Thwomp")
+
 #pragma endregion
 
 #pragma region SE_Player
 #pragma endregion
 
 #pragma region SE_Item
+        UE_DEFINE_GAMEPLAY_TAG(SE_UI_PickUp, "Audio.SE.Item.PickUp")
+        UE_DEFINE_GAMEPLAY_TAG(SE_UI_Buff, "Audio.SE.Item.Buff")
+        UE_DEFINE_GAMEPLAY_TAG(SE_UI_Debuff, "Audio.SE.Item.Debuff")
 #pragma endregion
 
 #pragma region SE_UI
