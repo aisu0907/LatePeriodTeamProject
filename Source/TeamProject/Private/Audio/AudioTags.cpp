@@ -31,9 +31,9 @@ namespace AudioTags
 #pragma endregion
 
 #pragma region SE_Item
-        UE_DEFINE_GAMEPLAY_TAG(SE_UI_PickUp, "Audio.SE.Item.PickUp")
-        UE_DEFINE_GAMEPLAY_TAG(SE_UI_Buff, "Audio.SE.Item.Buff")
-        UE_DEFINE_GAMEPLAY_TAG(SE_UI_Debuff, "Audio.SE.Item.Debuff")
+        UE_DEFINE_GAMEPLAY_TAG(SE_Item_PickUp, "Audio.SE.Item.PickUp")
+        UE_DEFINE_GAMEPLAY_TAG(SE_Item_Buff, "Audio.SE.Item.Buff")
+        UE_DEFINE_GAMEPLAY_TAG(SE_Item_Debuff, "Audio.SE.Item.Debuff")
 #pragma endregion
 
 #pragma region SE_UI

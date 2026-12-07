@@ -20,6 +20,8 @@
 #include "Particles/ParticleSystemComponent.h"
 #include"Camera/CameraComponent.h"
 
+#include "Audio/AudioHelper.h"
+
 #include "TrapBase.h"
 
 namespace
@@ -73,6 +75,7 @@ void APickUpItem::OnPickedUp(ACharacter* NewOwner)
 	AttachToComponent(NewOwner->GetMesh(),
 		FAttachmentTransformRules::SnapToTargetNotIncludingScale,
 		TEXT("hand_r"));
+	Audio::PlaySEAtLocation(this, AudioTags::SE_Item_PickUp, GetActorLocation());
 }
 
 void APickUpItem::Use()
@@ -173,12 +176,19 @@ void APickUpItem::Use()
 			{
 				ApplyEntry(Ch, E);
 				MaxDuration = FMath::Max(MaxDuration, E.Duration);
+			
+				//Œø‰Ê‰¹
+				Audio::PlaySEAtLocation(this, AudioTags::SE_Item_Buff, Ch->GetActorLocation());
+			
 			}
 			else
 			{
 				for (AAdventurerCharacter* Opp : Opponent)
 				{
 					ApplyEntry(Opp, E);
+
+					//Œø‰Ê‰¹
+					Audio::PlaySEAtLocation(this, AudioTags::SE_Item_Debuff, Ch->GetActorLocation());
 				}
 			}
 		}
