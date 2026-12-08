@@ -7,6 +7,7 @@
 #include "GameFramework/PlayerStart.h"
 #include "TrapPlacementZone.h"
 #include "Audio/AudioHelper.h"
+#include "GamePlayStateBase.h"
 
 using enum EGamePhase;
 
@@ -24,31 +25,33 @@ void AGamePlayModeBase::BeginPlay()
 
     if (UGameplayStatics::GetPlayerController(this, 1) == nullptr)
     {
-        //プレイヤー2を作成
+        // プレイヤー2を作成
         UGameplayStatics::CreatePlayer(this, 1, true);
     }
 
-    //ワールド内のTrapZoneを格納する
+    // ワールド内のTrapZoneを格納する
     for (TActorIterator<ATrapPlacementZone> It(GetWorld()); It; ++It)
     {
         Zones.Add(*It);
     }
 
-    //Audioをロード
+    // Audioをロード
     if (UAudioSubsystem* Audio = GetGameInstance()->GetSubsystem<UAudioSubsystem>())
     {
         Audio->RegisterAudioData(BGMAudioData);
         Audio->RegisterAudioData(SEAudioData);
     }
+    
+    GS = GetWorld()->GetGameState<AGamePlayStateBase>();
 
-
-    //初期フェーズ設定
-    SetPhase(EGamePhase::Trap);
+    // 初期フェーズ設定
+    ChangePhase(Trap);
 }
 
 void AGamePlayModeBase::Tick(float DeltaTime)
 {
-    if (GamePhase != Trap)
+    //トラップフェーズじゃないなら
+    if (GS->GetPhase() != Trap)
         return;
 
     if (GEngine)
@@ -61,14 +64,17 @@ void AGamePlayModeBase::Tick(float DeltaTime)
     }
 }
 
+//プレイヤースタート位置設定用
 AActor* AGamePlayModeBase::ChoosePlayerStart_Implementation(AController* Player)
 {
+    // プレイヤーID判定
     const FName WantedTag = (NextPlayerIndex == 0) ? FName("1P") : FName("2P");
     ++NextPlayerIndex;
 
-    //PlayerStartを探す
+    // PlayerStartを探す
     for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
     {
+        // 一致するタグがある場合
         if (It->PlayerStartTag == WantedTag)
         {
             return *It;
@@ -79,35 +85,32 @@ AActor* AGamePlayModeBase::ChoosePlayerStart_Implementation(AController* Player)
     return Super::ChoosePlayerStart_Implementation(Player);
 }
  
-//フェーズ設定用
-void AGamePlayModeBase::SetPhase(EGamePhase NewPhase)
+// フェーズ設定用
+void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
 {
-    //フェーズ変更時にタイマーをリセット
+    // フェーズ変更時にタイマーをリセット
     GetWorldTimerManager().ClearTimer(TrapPhaseTimerHandle);
 
-    //フェーズ更新
-    GamePhase = NewPhase;
-
-    if (NewPhase != EGamePhase::Trap)
+    // トラップフェーズの時
+    if (GS->GetPhase() == Trap)
     {
-        SetZonesVisible(false);
-    }
-
-    //トラップフェーズの時
-    if (NewPhase == EGamePhase::Trap)
-    {
-        //BGMを再生
+        // BGMを再生
         Audio::PlayBGM(this, AudioTags::BGM_TrapPhase);
 
-        SetZonesVisible(true); //設置エリア表示
-        //タイマー起動
+        SetZonesVisible(true); // 設置エリア表示
+
+        // タイマー起動
         GetWorldTimerManager().SetTimer(
             TrapPhaseTimerHandle, this, &AGamePlayModeBase::TrapPhaseEnd,
             TrapPhaseTime, false);
     }
+    else
+    {
+        SetZonesVisible(false); // 設置エリア非表示
+    }
 }
 
-//トラップ設置ゾーン表示切り替え
+// トラップ設置ゾーン表示切り替え
 void AGamePlayModeBase::SetZonesVisible(bool bVisible)
 {
     for (ATrapPlacementZone* Zone : Zones)
@@ -120,50 +123,49 @@ void AGamePlayModeBase::SetZonesVisible(bool bVisible)
 
 }
 
-//Trapフェーズ終了時用
+// Trapフェーズ終了時用
 void AGamePlayModeBase::TrapPhaseEnd()
 {
-    SetPhase(EGamePhase::Play);
+    ChangePhase(Play);
     RoundReset(EAdventurerState::PlayMode);
 }
 
-//ラウンド勝敗判定
+// ラウンド勝敗判定
 void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
 {
 
-    if (!Player || GamePhase != EGamePhase::Play)
+    if (!Player || GS->GetPhase() != Play)
         return;
 
-    //プレイヤーの番号を取得
+    // プレイヤーの番号を取得
     int32 Index = Player->GetPlayerIndex();
 
-    //範囲外なら
+    // 範囲外なら
     if (!PlayerWin.IsValidIndex(Index))
         return;
 
-    //プレイヤーの勝利数を上げる
+    // プレイヤーの勝利数を上げる
     ++PlayerWin[Index];
 
-    //プレイヤーの勝利数がクリア可能だったら
+    // プレイヤーの勝利数がクリア可能だったら
     if (PlayerWin[Index] >= VictoryConditions)
     {
-        UE_LOG(LogTemp, Warning, TEXT("Hello"));
         Result();
     }
     else
     {
+        ChangePhase(EGamePhase::Trap);
         RoundReset(EAdventurerState::TrapMode);
-        SetPhase(EGamePhase::Trap);
     }
 }
 
-//クリア処理
+// クリア処理
 void AGamePlayModeBase::Result()
 {
-    
+    UGameplayStatics::OpenLevel(this, FName(TEXT("/Game/Developer/BabaTakuma/NewMap1")));
 }
 
-//ラウンドリセット用
+// ラウンドリセット用
 void AGamePlayModeBase::RoundReset(EAdventurerState NewState)
 {
     UE_LOG(LogTemp, Warning, TEXT("RoundReset"));
@@ -178,8 +180,7 @@ void AGamePlayModeBase::RoundReset(EAdventurerState NewState)
 
         if (AAdventurerCharacter* Adventurer = Cast<AAdventurerCharacter>(PC->GetPawn()))
         {
-            UE_LOG(LogTemp, Warning, TEXT("RoundReset"));
-            //プレイヤーの情報リセット
+            // プレイヤーの情報リセット
             Adventurer->PlayerReset(NewState);
         }
     }
@@ -193,5 +194,7 @@ float AGamePlayModeBase::GetTrapRemainingTime() const
     {
         return 0.f;
     }
+
+    //現在の秒数
     return TM.GetTimerRemaining(TrapPhaseTimerHandle);
 }

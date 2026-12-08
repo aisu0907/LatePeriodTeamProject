@@ -3,3 +3,7 @@
 
 #include "GamePlayStateBase.h"
 
+void AGamePlayStateBase::SetPhase(EGamePhase NewPhase)
+{
+
+}

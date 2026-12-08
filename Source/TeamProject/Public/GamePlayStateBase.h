@@ -6,12 +6,29 @@
 #include "GameFramework/GameState.h"
 #include "GamePlayStateBase.generated.h"
 
-/**
- * 
- */
+//フェーズ管理用
+UENUM(BlueprintType)
+enum class EGamePhase : uint8
+{
+	Trap,
+	Play,
+	Result,
+};
+
 UCLASS()
 class TEAMPROJECT_API AGamePlayStateBase : public AGameState
 {
 	GENERATED_BODY()
 	
+public:
+	
+	// フェーズ取得用
+	UFUNCTION(BlueprintPure)
+	EGamePhase GetPhase() const { return Phase; }
+
+	// フェーズセット用
+	void SetPhase(EGamePhase NewPhase);
+
+private:
+	EGamePhase Phase = EGamePhase::Trap;
 };

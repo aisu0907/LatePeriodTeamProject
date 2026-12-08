@@ -213,9 +213,13 @@ private:
     UPROPERTY(EditAnywhere, Category = "Camera")
     float CameraSpeed = 0;
     
-    //初期位置(リスポーン位置)
-    UPROPERTY()
+    //初期位置
+    UPROPERTY(VisibleAnywhere)
     FTransform StartTransform;
+
+    //リスポーン位置
+    UPROPERTY(VisibleAnywhere)
+    FTransform SpawnTransform;
 
     //プレイヤーのトラップ設置上限
     UPROPERTY(EditAnywhere, Category = "Trap")

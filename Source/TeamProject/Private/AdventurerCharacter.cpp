@@ -19,6 +19,7 @@
 #include "TrapBase.h"
 #include "UI/MainHUDWidget.h"
 #include "UI/TrapSelectorPresenter.h"
+#include "CheckPoint.h"
 // アニメーション
 #include"Animation/AnimSequence.h"
 
@@ -39,13 +40,6 @@ AAdventurerCharacter::AAdventurerCharacter()
 	// キャラクターがカメラの向きを向かないように
 	bUseControllerRotationYaw = true; 
 	MoveSetting->bOrientRotationToMovement = false;
-
-	//// カメラアームコンポーネント追加
-	//CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
-	//CameraBoom->SetupAttachment(RootComponent);
-	//// カメラアーム設定
-	//CameraBoom->TargetArmLength = DefaultArmLength;
-	//CameraBoom->bUsePawnControlRotation = true;
 
 	// カメラコンポーネント追加
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
@@ -75,10 +69,9 @@ void AAdventurerCharacter::BeginPlay()
 		this, &AAdventurerCharacter::OnOverlapBegin);
 
 	// 初期位置を保存
-	StartTransform = GetActorTransform();
+	SpawnTransform = StartTransform = GetActorTransform();
 
 	// プレイヤー・カメラのステータス設定
-	//CameraBoom->TargetArmLength = DefaultArmLength;
 	MoveSetting->AirControl = AirControllPower;
 }
 
@@ -140,6 +133,7 @@ void AAdventurerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	}
 }
 
+//コントローラー接続時処理
 void AAdventurerCharacter::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
@@ -164,17 +158,12 @@ void AAdventurerCharacter::PossessedBy(AController* NewController)
 	SetupHUD();
 }
 
+//プレイヤーUI生成
 void AAdventurerCharacter::SetupHUD()
 {
-	UE_LOG(LogTemp, Warning, TEXT("SetupHUD called. HUDClass=%s"),
-		MainHUDClass ? *MainHUDClass->GetName() : TEXT("NULL"));
-
 	if (MainHUD || !MainHUDClass) { return; }   // 二重生成を防ぐ
 
 	APlayerController* PC = GetController<APlayerController>();
-	UE_LOG(LogTemp, Warning, TEXT("PC=%s Local=%d"),
-		PC ? *PC->GetName() : TEXT("NULL"),
-		PC ? PC->IsLocalController() : 0);
 
 	if (!PC || !PC->IsLocalController()) { return; }
 
@@ -199,6 +188,7 @@ void AAdventurerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	Super::EndPlay(EndPlayReason);
 }
 
+//接触時処理
 void AAdventurerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
 	bool bFromSweep, const FHitResult& SweepResult)
@@ -209,10 +199,20 @@ void AAdventurerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, A
 	if (AGoal* Goal = Cast<AGoal>(OtherActor))
 	{
 		if (Goal->IgnorePlayerIndex != PlayerIndex)
-		{;
+		{
 			GamePlayMode->RoundWin(this);
 		}
 	}
+
+	//チェックポイントに触れている時
+	if (ACheckPoint* CheckPoint = Cast<ACheckPoint>(OtherActor))
+	{
+		if (CheckPoint->IgnorePlayerIndex != PlayerIndex)
+		{
+			SpawnTransform = CheckPoint->GetActorTransform();
+		}
+	}
+
 
 
 }
@@ -303,19 +303,17 @@ void AAdventurerCharacter::PhaseSkip()
 		GamePlayMode->TrapPhaseEnd();
 	}
 }
-//プレイヤーリセット関数
+
+//プレイヤーリセット用
 void AAdventurerCharacter::PlayerReset(EAdventurerState NewState)
 {
-	UE_LOG(LogTemp, Warning, TEXT("PlayerReset"));
-
 	ChangeState(NewState); // 状態変更
-	// トラップフェーズの時だけ
-	if(GamePlayMode->GetGamePhase() == EGamePhase::Trap)
-		TrapPlaceCount = 0; // トラップ設置数リセット
-	SetActorTransform(StartTransform); // 位置を初期位置にリセット
+	TrapPlaceCount = 0; // トラップ設置数リセット
 	MoveSetting->StopMovementImmediately(); // 速度・加速度を0に
+	SetActorTransform(StartTransform); // 位置を初期位置にリセット
 }
 
+//プレイヤーの状態変更用
 void AAdventurerCharacter::ChangeState(EAdventurerState NewState)
 {
 	//同じじゃない場合
@@ -330,5 +328,5 @@ void AAdventurerCharacter::ChangeState(EAdventurerState NewState)
 void AAdventurerCharacter::RespawnAtStart()
 {
 	MoveSetting->StopMovementImmediately();
-	TeleportTo(StartTransform.GetLocation(), StartTransform.Rotator());
+	SetActorTransform(SpawnTransform); // 位置をリスポーン位置にリセット
 }
