@@ -10,7 +10,7 @@
 #include "NiagaraSystem.h"
 #include "Audio/AudioHelper.h"
 
-#include "GamePlayModeBase.h"
+#include "GamePlayStateBase.h"
 #include "TimerManager.h"
 // Sets default values
 ALandmineTrap::ALandmineTrap()
@@ -88,7 +88,7 @@ void ALandmineTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 void ALandmineTrap::WatchForRespawn()
 {
 	//ゲームモードでないときに、またはゲームモード中なら復活しない
-	if (!GamePlayMode || GamePlayMode->GetGamePhase() == EGamePhase::Play)
+	if (!GS || GS->GetPhase() == EGamePhase::Play)
 		return;
 
 	GetWorldTimerManager().ClearTimer(RespawnWatchTimer);

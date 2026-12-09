@@ -12,7 +12,7 @@ class ATrapPlacementZone;
 class UAudioDataAsset;
 class AGamePlayStateBase;
 enum class EAdventurerState : uint8;
-enum class EGamePhase;
+enum class EGamePhase : uint8;
 
 //ƒvƒŒƒCƒ„[Index
 UENUM(BlueprintType)

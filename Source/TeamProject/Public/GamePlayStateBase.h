@@ -29,6 +29,8 @@ public:
 	// フェーズセット用
 	void SetPhase(EGamePhase NewPhase);
 
+	static AGamePlayStateBase* GetState(const UObject* WorldContext);
+
 private:
 	EGamePhase Phase = EGamePhase::Trap;
 };

@@ -7,7 +7,8 @@
 #include "GameFramework/Pawn.h"
 #include "TimerManager.h"
 
-#include "GamePlayModeBase.h" //ゲームモード
+#include "GamePlayModeBase.h"
+#include "GamePlayStateBase.h"
 
 //---------------------------------------------------
 
@@ -47,7 +48,7 @@ void ATrapBase::BeginPlay()
 {
 	Super::BeginPlay();
 
-	GamePlayMode = GetWorld()->GetAuthGameMode<AGamePlayModeBase>();
+	GS = AGamePlayStateBase::GetState(this);
 
 	//コリジョンが設定されていたら
 	if (TriggerVolume)
@@ -94,7 +95,7 @@ void ATrapBase::OnTriggerBeginOverlap(
 //Pawn判定
 bool ATrapBase::CanTrigger(AActor* TriggeringActor) const
 {
-	if (!GamePlayMode || GamePlayMode->GetGamePhase() != EGamePhase::Play)
+	if (!GS ||GS->GetPhase() != EGamePhase::Play)
 		return false;
 
 	//待機状態でオブジェクトがPawnクラスの場合true : じゃない場合 false

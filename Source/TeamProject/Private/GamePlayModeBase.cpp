@@ -42,7 +42,7 @@ void AGamePlayModeBase::BeginPlay()
         Audio->RegisterAudioData(SEAudioData);
     }
     
-    GS = GetWorld()->GetGameState<AGamePlayStateBase>();
+    GS = AGamePlayStateBase::GetState(this);
 
     // 初期フェーズ設定
     ChangePhase(Trap);
@@ -91,6 +91,7 @@ void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
     // フェーズ変更時にタイマーをリセット
     GetWorldTimerManager().ClearTimer(TrapPhaseTimerHandle);
 
+    GS->SetPhase(NewPhase);
     // トラップフェーズの時
     if (GS->GetPhase() == Trap)
     {

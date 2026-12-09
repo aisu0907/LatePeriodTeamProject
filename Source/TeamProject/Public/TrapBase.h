@@ -10,6 +10,7 @@
 class UShapeComponent;
 class UStaticMeshComponent;
 class AGamePlayModeBase;
+class AGamePlayStateBase;
 
 //ナイアガラ
 class UNiagaraSystem;
@@ -158,8 +159,9 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Trap")
 	ETrapState TrapState = ETrapState::Idle;
 
+	//ゲームステート
 	UPROPERTY()
-	TObjectPtr<AGamePlayModeBase> GamePlayMode;
+	TObjectPtr<AGamePlayStateBase> GS;
 
 	//タイマー管理用
 	FTimerHandle ActivationTimer;
