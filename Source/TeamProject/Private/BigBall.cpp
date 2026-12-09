@@ -2,25 +2,33 @@
 #include "Components/SphereComponent.h"        
 #include "Components/StaticMeshComponent.h"
 #include "TimerManager.h"  
+#include "GamePlayStateBase.h"
 
 ABigBall::ABigBall()
 {
  	
 	PrimaryActorTick.bCanEverTick = true;
 
-	TrapMesh->SetSimulatePhysics(true);
-	TrapMesh->SetCollisionProfileName(TEXT("PhysicsActor")); // 【修正】PhysicActor → PhysicsActor
+	//トリガーに合わせる
+	PrimaryActorTick.TickGroup = TG_PostPhysics;
 
-	TriggerSphere = CreateDefaultSubobject<USphereComponent>(TEXT("TriggerSphere"));
-	SetupTriggerVolume(TriggerSphere);        // これで基底のTriggerVolumeに登録される
-	TriggerSphere->SetupAttachment(TrapMesh);
-	TriggerSphere->InitSphereRadius(60.f);
+	//トラップ名
+	TrapName = FText::FromString(TEXT("Ball"));
+	
+	TrapMesh->SetSimulatePhysics(true);
+	TrapMesh->SetCollisionProfileName(TEXT("PhysicsActor"));
+
+	USphereComponent* Sphere = CreateDefaultSubobject<USphereComponent>(TEXT("TriggerSphere"));
+	Sphere->InitSphereRadius(60.f);
+	SetupTriggerVolume(Sphere);
 }
 void ABigBall::BeginPlay()
 {
 	Super::BeginPlay();
 	InitialLocation = TrapMesh->GetComponentLocation();
 	InitialRotation = TrapMesh->GetComponentRotation();
+
+	SyncTriggerBall();
 
 	GetWorldTimerManager().SetTimer(RespawnTimer, this, &ABigBall::RespawnBall, RespawnTime, false);
 }
@@ -29,6 +37,9 @@ void ABigBall::BeginPlay()
 void ABigBall::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	//トリガーを追従させる
+	SyncTriggerBall();
 
 	const FVector Velocity = TrapMesh->GetPhysicsLinearVelocity();
 	const float Speed = Velocity.Size();
@@ -67,8 +78,21 @@ void ABigBall::RespawnBall()
 	TrapMesh->SetWorldLocationAndRotation(InitialLocation, InitialRotation,
 		false, nullptr, ETeleportType::TeleportPhysics);
 
+	//戻したときに合わせる
+	SyncTriggerBall();
+
 	bArmed = false;//再スタートの時に生成直後の判定で消えないように
 
 	//タイマーリセット
 	GetWorldTimerManager().SetTimer(RespawnTimer, this, &ABigBall::RespawnBall,RespawnTime, false);
+}
+
+//トリガーの位置を合わせる
+void ABigBall::SyncTriggerBall()
+{
+	if (TriggerVolume)
+	{
+		TriggerVolume->SetWorldLocation(TrapMesh->GetComponentLocation(),
+			false, nullptr, ETeleportType::TeleportPhysics);
+	}
 }

@@ -6,7 +6,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/Pawn.h"
 #include "TimerManager.h"
-#include "GamePlayModeBase.h"
+#include "GamePlayStateBase.h"
 #include "AdventurerCharacter.h"
 
 #include "Audio/AudioHelper.h"
@@ -40,10 +40,6 @@ void AThwompTrap::BeginPlay()
 		const float BottomZ = B.Origin.Z - B.BoxExtent.Z;
 		FallDistance = FMath::Max(BottomZ - GetActorLocation().Z, 0.f);
 	}
-
-	Move = EMove::Falling;
-
-	//GetWorldTimerManager().SetTimer(Timer, this, &AThwompTrap::StartFall, Interval, true);
 }
 
 bool AThwompTrap::CanTrigger(AActor* TriggeringActor) const
@@ -103,6 +99,23 @@ void AThwompTrap::Tick(float DeltaTime)
 			Move = EMove::Idle;
 		}
 		ApplyDrop();
+	}
+	else
+	{
+		//ゲーム中出ないときはカウントしない
+		if (TrapState == ETrapState::Disabled || !GS || GS->GetPhase() != EGamePhase::Play)
+		{
+			IdleTime = 0.f;
+			return;
+		}
+
+		//カウントをして落とす
+		IdleTime += DeltaTime;
+		if (IdleTime >= Interval)
+		{
+			IdleTime = 0.f;
+			Move = EMove::Falling;
+		}
 	}
 }
 

@@ -6,8 +6,6 @@
 #include "TrapBase.h"
 #include "BigBall.generated.h"
 
-class USphereComponent;
-
 UCLASS()
 class TEAMPROJECT_API ABigBall : public ATrapBase
 {
@@ -25,9 +23,7 @@ protected:
 	virtual void ActivateTrap_Implementation(AActor* TriggeringActor)override;
 
 	void RespawnBall();
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
-	TObjectPtr<USphereComponent> TriggerSphere;
+	void SyncTriggerBall();
 
 	//ÉäÉXÉ|Å[ÉìÇÃïbêî
 	UPROPERTY(EditAnywhere, Category = "Ball")

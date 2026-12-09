@@ -26,7 +26,7 @@ protected:
 
 	virtual void ActivateTrap_Implementation(AActor* TriggeringActor) override;
 
-	void  StartFall();
+	
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Component")
 	TObjectPtr<UBoxComponent>HitBox;
@@ -50,5 +50,5 @@ private:
 	FVector MeshHome=FVector::ZeroVector;
 	FVector BoxHome = FVector::ZeroVector;
 	float DropAmount = 0.f;
-	FTimerHandle Timer;
+	float IdleTime = 0.f;
 };
