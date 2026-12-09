@@ -18,8 +18,9 @@ public:
 	// Sets default values for this actor's properties
 	ACheckPoint();
 
-	UPROPERTY(EditAnywhere, Category = "Ignore")
-	int32 IgnorePlayerIndex = 0;
+	UFUNCTION()
+	bool PlayerCheck(const int32 PlayerIndex);
+
 
 protected:
 	// Called when the game starts or when spawned
@@ -29,13 +30,16 @@ private:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	UPROPERTY(EditAnywhere, Category = "Ignore")
+	TArray<bool> UsePoint;
+
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<USceneComponent> Root;
 
 	UPROPERTY(EditAnywhere, Category = "Components")
-	TObjectPtr<UStaticMeshComponent> GoalMesh;
+	TObjectPtr<UStaticMeshComponent> CheckPointMesh;
 
 	//ƒRƒŠƒWƒ‡ƒ“
 	UPROPERTY(EditAnywhere, Category = "Components")
-	TObjectPtr<UBoxComponent> GoalCollision;
+	TObjectPtr<UBoxComponent> CheckPointCollision;
 };

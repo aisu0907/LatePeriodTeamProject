@@ -8,6 +8,7 @@
 #include "TrapPlacementZone.h"
 #include "Audio/AudioHelper.h"
 #include "GamePlayStateBase.h"
+#include "Constans/Const.h"
 
 using enum EGamePhase;
 
@@ -16,7 +17,7 @@ using enum EGamePhase;
 AGamePlayModeBase::AGamePlayModeBase()
 {
     PrimaryActorTick.bCanEverTick = true;
-    PlayerWin.Init(0, 2); // —v‘f0‚ð2ŒÂ
+    PlayerWin.Init(0, Consts::MAX_PLAYER); // —v‘f0‚ð2ŒÂ
 }
 
 void AGamePlayModeBase::BeginPlay()

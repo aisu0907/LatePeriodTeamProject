@@ -207,7 +207,7 @@ void AAdventurerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, A
 	//チェックポイントに触れている時
 	if (ACheckPoint* CheckPoint = Cast<ACheckPoint>(OtherActor))
 	{
-		if (CheckPoint->IgnorePlayerIndex != PlayerIndex)
+		if (CheckPoint->PlayerCheck(PlayerIndex))
 		{
 			SpawnTransform = CheckPoint->GetActorTransform();
 		}
