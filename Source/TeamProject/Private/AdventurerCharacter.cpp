@@ -328,5 +328,5 @@ void AAdventurerCharacter::ChangeState(EAdventurerState NewState)
 void AAdventurerCharacter::RespawnAtStart()
 {
 	MoveSetting->StopMovementImmediately();
-	SetActorTransform(SpawnTransform); // 位置をリスポーン位置にリセット
+	TeleportTo(SpawnTransform.GetLocation(), SpawnTransform.Rotator()); // 位置をリスポーン位置にリセット
 }
