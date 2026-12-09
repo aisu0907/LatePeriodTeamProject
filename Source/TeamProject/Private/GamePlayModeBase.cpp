@@ -44,14 +44,22 @@ void AGamePlayModeBase::BeginPlay()
     
     GS = AGamePlayStateBase::GetState(this);
 
+    if (!GS)
+    {
+        UE_LOG(LogTemp, Error, TEXT("BeginPlay: GS is null"));
+        return;
+    }
+
     // 初期フェーズ設定
     ChangePhase(Trap);
 }
 
 void AGamePlayModeBase::Tick(float DeltaTime)
 {
+    Super::Tick(DeltaTime);   // 追加
+
     //トラップフェーズじゃないなら
-    if (GS->GetPhase() != Trap)
+    if (!GS || GS->GetPhase() != Trap)
         return;
 
     if (GEngine)
@@ -91,7 +99,9 @@ void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
     // フェーズ変更時にタイマーをリセット
     GetWorldTimerManager().ClearTimer(TrapPhaseTimerHandle);
 
-    GS->SetPhase(NewPhase);
+    if (GS)
+        GS->SetPhase(NewPhase);
+    
     // トラップフェーズの時
     if (GS->GetPhase() == Trap)
     {
@@ -135,7 +145,7 @@ void AGamePlayModeBase::TrapPhaseEnd()
 void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
 {
 
-    if (!Player || GS->GetPhase() != Play)
+    if (!Player ||!GS || GS->GetPhase() != Play)
         return;
 
     // プレイヤーの番号を取得

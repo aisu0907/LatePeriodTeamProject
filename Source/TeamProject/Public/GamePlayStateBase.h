@@ -16,7 +16,7 @@ enum class EGamePhase : uint8
 };
 
 UCLASS()
-class TEAMPROJECT_API AGamePlayStateBase : public AGameState
+class TEAMPROJECT_API AGamePlayStateBase : public AGameStateBase
 {
 	GENERATED_BODY()
 	

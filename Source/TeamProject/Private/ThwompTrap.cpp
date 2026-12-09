@@ -41,7 +41,9 @@ void AThwompTrap::BeginPlay()
 		FallDistance = FMath::Max(BottomZ - GetActorLocation().Z, 0.f);
 	}
 
-	GetWorldTimerManager().SetTimer(Timer, this, &AThwompTrap::StartFall, Interval, true);
+	Move = EMove::Falling;
+
+	//GetWorldTimerManager().SetTimer(Timer, this, &AThwompTrap::StartFall, Interval, true);
 }
 
 bool AThwompTrap::CanTrigger(AActor* TriggeringActor) const
@@ -67,13 +69,13 @@ void AThwompTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 	Player->RespawnAtStart();
 }
 
-void AThwompTrap::StartFall()
-{
-	if (TrapState == ETrapState::Disabled || Move != EMove::Idle) { return; }
-	if (!GamePlayMode || GamePlayMode->GetGamePhase() != EGamePhase::Play) { return; }
-
-	Move = EMove::Falling;
-}
+//void AThwompTrap::StartFall()
+//{
+//	if (TrapState == ETrapState::Disabled || Move != EMove::Idle) { return; }
+//	if (!GamePlayMode || GamePlayMode->GetGamePhase() != EGamePhase::Play) { return; }
+//
+//	Move = EMove::Falling;
+//}
 
 // Called every frame
 void AThwompTrap::Tick(float DeltaTime)
