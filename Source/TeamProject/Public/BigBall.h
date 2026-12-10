@@ -25,6 +25,11 @@ protected:
 	void RespawnBall();
 	void SyncTriggerBall();
 
+	//playフェーズの時
+	void StartBall();
+	//trapフェーズの時
+	void StopBall();
+
 	//リスポーンの秒数
 	UPROPERTY(EditAnywhere, Category = "Ball")
 	float RespawnTime = 10.f;
@@ -32,10 +37,6 @@ protected:
 	//速度上限
 	UPROPERTY(EditAnywhere, Category = "Ball")
 	float MaxSpeed = 1500.f;
-
-	FVector InitialLocation;
-	FRotator InitialRotation;
-	FTimerHandle RespawnTimer;
 
 	//消える判定を始める速度
 	UPROPERTY(EditAnywhere, Category = "Ball")
@@ -45,6 +46,12 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Ball")
 	float DestroySpeed = 100.f;
 
+	FVector InitialLocation;
+	FRotator InitialRotation;
+	FTimerHandle RespawnTimer;
+
 	bool bArmed = false;
 
+	//転がっているか
+	bool bBallActive = false;
 };

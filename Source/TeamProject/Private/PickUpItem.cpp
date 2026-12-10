@@ -29,6 +29,16 @@ namespace
 	//っ歯科医悪化の重複したときよう
 	TMap<TWeakObjectPtr<UCameraComponent>, uint32>GVisionOwner;
 	uint32 GVisionNextId = 1;
+	//スケールに0軸があったら合わせる
+	FVector FixZeroScale(FVector S)
+	{
+		const float MaxAxis = FMath::Max3(FMath::Abs(S.X), FMath::Abs(S.Y), FMath::Abs(S.Z));
+		const float Fill = FMath::IsNearlyZero(MaxAxis) ? 1.f : MaxAxis;   // 全部 0 なら 1
+		if (FMath::IsNearlyZero(S.X)) { S.X = Fill; }
+		if (FMath::IsNearlyZero(S.Y)) { S.Y = Fill; }
+		if (FMath::IsNearlyZero(S.Z)) { S.Z = Fill; }
+		return S;
+	}
 }
 
 // Sets default values
@@ -327,10 +337,23 @@ void APickUpItem::ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntr
 	TWeakObjectPtr<UNiagaraComponent> LoopNC;
 	if (E.LoopEffect)
 	{
+		FVector Scale = E.LoopScale;
+		if (FMath::IsNearlyZero(Scale.X)) { Scale.X = 1.f; }
+		if (FMath::IsNearlyZero(Scale.Y)) { Scale.Y = 1.f; }
+		if (FMath::IsNearlyZero(Scale.Z)) { Scale.Z = 1.f; }
+
 		LoopNC = UNiagaraFunctionLibrary::SpawnSystemAttached(
 			E.LoopEffect, Target->GetRootComponent(), NAME_None,
-			EffectOffset, EffectRotation, EffectScale,
+			E.LoopOffset,E.LoopRotation,Scale,
 			EAttachLocation::KeepRelativeOffset, true, ENCPoolMethod::None);
+	
+		if (E.Type == EItemEffectType::TrapGuard && GuardTag != NAME_None)
+		{
+			if (UNiagaraComponent* NC = LoopNC.Get())
+			{
+				NC->ComponentTags.Add(GuardTag);
+			}
+		}
 	}
 
 	FTimerDelegate Delegate = FTimerDelegate::CreateWeakLambda(Target,

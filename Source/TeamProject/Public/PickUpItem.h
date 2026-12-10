@@ -68,6 +68,15 @@ struct  FItemEffectEntry
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UNiagaraSystem* LoopEffect = nullptr;
 
+	// ループエフェクト専用の調整(アイテム共通の Effect 設定とは別)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LoopEffect")
+	FVector LoopOffset = FVector::ZeroVector;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LoopEffect")
+	FRotator LoopRotation = FRotator::ZeroRotator;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LoopEffect")
+	FVector LoopScale = FVector(1.f);
 	//デバフかどうか
 	bool ISDebuff()const
 	{

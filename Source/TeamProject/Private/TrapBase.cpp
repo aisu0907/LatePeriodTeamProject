@@ -198,7 +198,16 @@ bool ATrapBase::ConsumeTrapGuard(AActor* Actor)
 	{
 		if (Actor->Tags[i].ToString().StartsWith(GuardPrefix))
 		{
+	
+			const FName UsedTag = Actor->Tags[i];
 			Actor->Tags.RemoveAt(i);//一個消費
+
+			TArray<UActorComponent*>Comps =
+				Actor->GetComponentsByTag(UActorComponent::StaticClass(), UsedTag);
+			for (UActorComponent* C : Comps)
+			{
+				C->DestroyComponent();
+			}
 			return true;
 		}
 	}
