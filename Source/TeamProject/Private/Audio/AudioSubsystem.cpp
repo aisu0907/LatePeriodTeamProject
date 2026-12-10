@@ -6,25 +6,56 @@
 #include "Components/AudioComponent.h"
 #include "Sound/SoundBase.h"
 #include "Engine/GameInstance.h"
+
+#include "Engine/Engine.h"
+
 #include "Engine/StreamableManager.h"
 #include "Engine/AssetManager.h"
 
 void UAudioSubsystem::RegisterAudioData(UAudioDataAsset* Data)
 {
-    if (!Data || LoadHandles.Contains(Data)) return;
+    // 画面に実行確認メッセージを表示
+    if (GEngine)
+    {
+        GEngine->AddOnScreenDebugMessage(
+            -1,
+            10.0f,
+            FColor::Green,
+            TEXT("C++ RegisterAudioData is running")
+        );
+    }
+
+    UE_LOG(LogTemp, Warning, TEXT("RegisterAudioData called"));
+
+    if (!Data)
+    {
+        UE_LOG(LogTemp, Error, TEXT("Audio Data is NULL!"));
+        return;
+    }
+
+    if (LoadHandles.Contains(Data))
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Already Registered!"));
+        return;
+    }
+
+    UE_LOG(LogTemp, Warning, TEXT("Audio Data Name: %s"), *Data->GetName());
 
     TArray<FSoftObjectPath> Paths;
+
     for (const TPair<FGameplayTag, FSoundEntry>& Pair : Data->Sounds)
     {
+        UE_LOG(LogTemp, Warning, TEXT("Register Tag: %s"), *Pair.Key.ToString());
+
         if (SoundMap.Contains(Pair.Key))
         {
             UE_LOG(LogTemp, Warning, TEXT("Duplicate audio tag: %s"), *Pair.Key.ToString());
         }
+
         SoundMap.Add(Pair.Key, Pair.Value);
         Paths.Add(Pair.Value.Sound.ToSoftObjectPath());
     }
 
-    // 非同期プリロード
     LoadHandles.Add(Data, UAssetManager::GetStreamableManager().RequestAsyncLoad(Paths));
 }
 
