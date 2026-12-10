@@ -6,11 +6,12 @@ namespace AudioTags
 #pragma region BGM
 
 #pragma region BGM_Title
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(BGM_Title);
 #pragma endregion
-
 #pragma region BGM_Stage
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(BGM_Stage1);
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(BGM_TrapPhase);
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(BGM_StagePick);
 #pragma endregion
 
 #pragma region BGM_Result
