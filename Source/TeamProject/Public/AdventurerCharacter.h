@@ -19,6 +19,7 @@ class UAnimSequence; //アニメーション
 class AGamePlayModeBase; 
 class UMainHUDWidget;
 class UTrapSelectorPresenter;
+class UTrapPanelWidget;
 
 //プレイヤーの状態管理用
 UENUM(BlueprintType)
@@ -79,6 +80,7 @@ public:
     // プレイヤーの状態変更用
     UFUNCTION(BlueprintCallable, Category = "Player")
     void ChangeState(EAdventurerState NewState);
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -129,6 +131,9 @@ private:
     // アイテム使用関数
     UFUNCTION()
     void UseHeldItem();
+
+    //移動系リセット用
+    void ResetMovementState(const FTransform& NewTransform);
 
 #pragma endregion InputFunction
 
@@ -221,13 +226,10 @@ private:
     UPROPERTY(VisibleAnywhere)
     FTransform SpawnTransform;
 
-    //プレイヤーのトラップ設置上限
-    UPROPERTY(EditAnywhere, Category = "Trap")
-    int32 TrapPlaceMax = 5;
-
     //プレイヤーのトラップ設置回数
-    UPROPERTY(VisibleAnywhere, Category = "Trap")
-    int32 TrapPlaceCount = 0;
+    UPROPERTY(EditAnywhere, Category = "Trap")
+    int32 TrapPlaceCount = 5;
+
 
     //プレイヤーの状態リセット
     UPROPERTY(EditAnywhere, Category = "Character")
@@ -247,6 +249,9 @@ private:
     
     UPROPERTY(EditAnywhere)
     TObjectPtr<UTrapPlacementComponent> TrapPlacement;
+
+    UPROPERTY()
+    TObjectPtr<UTrapPanelWidget> TrapPanel;
 
     //ゲームモードクラス
     UPROPERTY()

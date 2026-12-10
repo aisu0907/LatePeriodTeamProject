@@ -2,20 +2,16 @@
 #include "UI/TrapSelectorPresenter.h"
 #include "TrapPlacementComponent.h"
 #include "TrapBase.h"
-#include "UI/Slot/SlotSelectorWidget.h"
 #include "UI/ActorIconSubsystem.h"
-#include "UI/MainHUDWidget.h"
+#include "UI/TrapPanelWidget.h"
 #include "Engine/TextureRenderTarget2D.h"
 
-void UTrapSelectorPresenter::Init(UTrapPlacementComponent* InPlacement, 
-                                  USlotSelectorWidget* InSelector,
-                                  UMainHUDWidget* InHUD)
+void UTrapSelectorPresenter::Init(UTrapPlacementComponent* InPlacement, UTrapPanelWidget* InPanel, int32 PlaceCount)
 {
     Placement = InPlacement;
-    Selector = InSelector;
-    HUD = InHUD;
+    Panel = InPanel;
 
-    if (!Placement || !Selector) { return; }
+    if (!Placement || !Panel) { return; }
 
     // 全トラップのアイコンを先に撮影
     Icons.Reset();
@@ -38,7 +34,10 @@ void UTrapSelectorPresenter::Init(UTrapPlacementComponent* InPlacement,
     }
 
     Placement->OnSelectionChanged.AddUObject(this, &UTrapSelectorPresenter::Refresh);
-    Refresh(Placement->GetSelectedIndex());   // 初期表示
+    
+    //初期表示
+    Refresh(Placement->GetSelectedIndex());   //トラップスロット
+    Panel->PlaceCountRefresh(PlaceCount); //設置可能数
 }
 
 void UTrapSelectorPresenter::Shutdown()
@@ -50,16 +49,10 @@ void UTrapSelectorPresenter::Shutdown()
     }
 }
 
+//トラップUI初期表示
 void UTrapSelectorPresenter::Refresh(int32 SelectedIndex)
 {
-    if (!Placement || !Selector) { return; }
-
-    //名前表示
-    if (HUD)
-    {
-        HUD->SetTrapName(Names.IsValidIndex(SelectedIndex) ? Names[SelectedIndex]
-            : FText::GetEmpty());
-    }
+    if (!Placement || !Panel) { return; }
 
     const FSlotView Empty;
     const int32 Num = Placement->GetTrapList().Num();
@@ -67,7 +60,7 @@ void UTrapSelectorPresenter::Refresh(int32 SelectedIndex)
     //トラップがない場合
     if (Num == 0)
     {
-        Selector->SetDisplay(Empty, Empty, Empty);
+        Panel->TrapSlotRefresh(Empty, Empty, Empty, FText::GetEmpty());
         return;
     }
 
@@ -78,11 +71,13 @@ void UTrapSelectorPresenter::Refresh(int32 SelectedIndex)
     const bool bShowPrev = (Num >= 3);
     const bool bShowNext = (Num >= 2);
 
-    //トラップ表示
-    Selector->SetDisplay(
+    //トラップスロット表示
+    Panel->TrapSlotRefresh(
         bShowPrev ? MakeSlotView(Prev) : Empty,
         MakeSlotView(SelectedIndex),
-        bShowNext ? MakeSlotView(Next) : Empty);
+        bShowNext ? MakeSlotView(Next) : Empty,
+        Names.IsValidIndex(SelectedIndex) ? Names[SelectedIndex] : FText::GetEmpty()
+    );
     
 }
 

@@ -20,6 +20,7 @@
 #include "UI/MainHUDWidget.h"
 #include "UI/TrapSelectorPresenter.h"
 #include "CheckPoint.h"
+#include "UI/TrapPanelWidget.h"
 // アニメーション
 #include"Animation/AnimSequence.h"
 
@@ -175,9 +176,13 @@ void AAdventurerCharacter::SetupHUD()
 
 	if (TrapPlacement)
 	{
+		///トラップUI生成
 		TrapPresenter = NewObject<UTrapSelectorPresenter>(this);
-		TrapPresenter->Init(TrapPlacement, MainHUD->GetTrapSelector(), MainHUD);
+		TrapPresenter->Init(TrapPlacement, MainHUD->GetTrapPanel(), TrapPlaceCount);
 	}
+
+	//トラップパネル取得
+	TrapPanel = MainHUD->GetTrapPanel();
 }
 
 void AAdventurerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -244,7 +249,7 @@ void AAdventurerCharacter::PlaceTrap()
 	if (AdventurerState != TrapMode) { return; }
 
 	// 設置数の上限チェック
-	if (TrapPlaceCount >= TrapPlaceMax)
+	if (0 >= TrapPlaceCount)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Max Trap"));
 		return;
@@ -253,7 +258,8 @@ void AAdventurerCharacter::PlaceTrap()
 	// 設置に成功したときだけカウントを増やす
 	if (TrapPlacement && TrapPlacement->PlaceTrap())
 	{
-		++TrapPlaceCount;
+		--TrapPlaceCount;
+		TrapPanel->PlaceCountRefresh(TrapPlaceCount);
 	}
 
 }
@@ -309,8 +315,7 @@ void AAdventurerCharacter::PlayerReset(EAdventurerState NewState)
 {
 	ChangeState(NewState); // 状態変更
 	TrapPlaceCount = 0; // トラップ設置数リセット
-	MoveSetting->StopMovementImmediately(); // 速度・加速度を0に
-	SetActorTransform(StartTransform); // 位置を初期位置にリセット
+	ResetMovementState(StartTransform); //初期位置
 }
 
 //プレイヤーの状態変更用
@@ -322,11 +327,41 @@ void AAdventurerCharacter::ChangeState(EAdventurerState NewState)
 
 	//状態更新
 	AdventurerState = NewState;
+
+	if (AdventurerState == TrapMode && TrapPanel)
+	{
+		TrapPanel->SetPanelVisible(true);
+	}
+	else if(AdventurerState == PlayMode && TrapPanel)
+	{
+		TrapPanel->SetPanelVisible(false);
+	}
+
+
 }
 
 //リスポーン
 void AAdventurerCharacter::RespawnAtStart()
 {
-	MoveSetting->StopMovementImmediately();
-	TeleportTo(SpawnTransform.GetLocation(), SpawnTransform.Rotator()); // 位置をリスポーン位置にリセット
+	ResetMovementState(SpawnTransform); //チェックポイント位置
+}
+
+//プレイヤーの位置リセット用
+void AAdventurerCharacter::ResetMovementState(const FTransform& NewTransform)
+{
+	//プレイヤーをテレポート
+	TeleportTo(NewTransform.GetLocation(), NewTransform.Rotator());
+
+	if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
+	{
+		//速度をゼロに
+		MoveComp->StopMovementImmediately();
+
+		//入力による加速度をクリア
+		MoveComp->ClearAccumulatedForces();
+		MoveComp->SetMovementMode(MOVE_Walking);
+	}
+
+	//入力由来の加速度が残らないように
+	ConsumeMovementInputVector();
 }
