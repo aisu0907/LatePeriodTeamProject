@@ -8,6 +8,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/CapsuleComponent.h"
 
+#include "TimerManager.h"
+#include "GamePlayStateBase.h"
 namespace
 {
 	struct FIceState
@@ -41,28 +43,37 @@ void AIceFloor::BeginPlay()
 		TriggerVolume->OnComponentEndOverlap.AddDynamic(this, &AIceFloor::OnIceEndOverlap);
 
 		//開始時点で乗っているキャラ対応
-		TArray<AActor*>Overlapping;
-		TriggerVolume->GetOverlappingActors(Overlapping, ACharacter::StaticClass());
-		for (AActor* Actor : Overlapping)
+		TArray<AActor*>OverlappingActors;
+		TriggerVolume->GetOverlappingActors(OverlappingActors, ACharacter::StaticClass());
+		for (AActor* Actor : OverlappingActors)
 		{
 			if (ACharacter* Ch = Cast<ACharacter>(Actor))
 			{
-				ApplyIce(Ch->GetCharacterMovement());
+				Overlapping.Add(Ch->GetCharacterMovement());
 			}
 		}
 	}
+
+	//同期
+	GetWorldTimerManager().SetTimer(SyncTimer, this, &AIceFloor::SyncIce, 0.1f, true);
+	SyncIce();
 }
 
 void AIceFloor::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	GetWorldTimerManager().ClearTimer(SyncTimer);
 	//破棄時に氷が残らないように全部解除
 	TArray < TWeakObjectPtr<UCharacterMovementComponent>>Copy = AffectedMoves.Array();
-	{
+	
 		for (const TWeakObjectPtr<UCharacterMovementComponent>& move : Copy)
 		{
 			ReleaseIce(move.Get());
 		}
-	}
+
+		Overlapping.Empty();
+
+		Super::EndPlay(EndPlayReason);
+	
 }
 
 void AIceFloor::OnIceBeginOverLap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
@@ -72,7 +83,13 @@ void AIceFloor::OnIceBeginOverLap(UPrimitiveComponent* OverlappedComp, AActor* O
 	//カプセルだけ見て、メッシュとうによる二重呼び出しを防ぐ
 	if (!Ch || OtherComp != Ch->GetCapsuleComponent())return;
 
-	ApplyIce(Ch->GetCharacterMovement());
+	UCharacterMovementComponent* Move = Ch->GetCharacterMovement();
+	Overlapping.Add(Move);          //乗っていることを記録
+
+	if (IsIceActive())              //Playフェーズのときだけ滑らせる
+	{
+		ApplyIce(Move);
+	}
 }
 
 void AIceFloor::OnIceEndOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
@@ -81,7 +98,32 @@ void AIceFloor::OnIceEndOverlap(UPrimitiveComponent* OverlappedComp, AActor* Oth
 	ACharacter* Ch = Cast<ACharacter>(OtherActor);
 	if (!Ch || OtherComp != Ch->GetCapsuleComponent()) return;
 
-	ReleaseIce(Ch->GetCharacterMovement());
+	UCharacterMovementComponent* Move = Ch->GetCharacterMovement();
+	Overlapping.Remove(Move);
+	ReleaseIce(Move);
+}
+
+bool AIceFloor::IsIceActive()const
+{
+	return GS && GS->GetPhase() == EGamePhase::Play;
+}
+
+void AIceFloor::SyncIce()
+{
+	const bool bActive = IsIceActive();
+
+	//コピーしてから
+	TArray<TWeakObjectPtr<UCharacterMovementComponent>>Copy = Overlapping.Array();
+	for (const TWeakObjectPtr<UCharacterMovementComponent>& Move : Copy)
+	{
+		if (!Move.IsValid())
+		{
+			Overlapping.Remove(Move);
+			continue;
+		}
+		if (bActive) { ApplyIce(Move.Get()); }
+		else { ReleaseIce(Move.Get()); }
+	}
 }
 
 void AIceFloor::ApplyIce(UCharacterMovementComponent* Move)
