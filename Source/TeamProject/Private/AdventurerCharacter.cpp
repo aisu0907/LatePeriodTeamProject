@@ -21,6 +21,7 @@
 #include "UI/TrapSelectorPresenter.h"
 #include "CheckPoint.h"
 #include "UI/TrapPanelWidget.h"
+#include "Audio/AudioHelper.h"
 // アニメーション
 #include"Animation/AnimSequence.h"
 
@@ -259,6 +260,7 @@ void AAdventurerCharacter::PlaceTrap()
 	if (TrapPlacement && TrapPlacement->PlaceTrap())
 	{
 		--TrapPlaceCount;
+		Audio::PlaySE2D(this, AudioTags::SE_Trap_Place);
 		TrapPanel->PlaceCountRefresh(TrapPlaceCount);
 	}
 
@@ -284,6 +286,7 @@ void AAdventurerCharacter::TrapSlotChange(const FInputActionValue& Value)
 	// TrapPlacementがあった場合
 	if (TrapPlacement)
 	{
+		Audio::PlaySE2D(this, AudioTags::SE_UI_SlotChange);
 		TrapPlacement->ChangeSelectTrapIndex(Dir);
 	}
 }

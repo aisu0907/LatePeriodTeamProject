@@ -22,7 +22,7 @@ namespace AudioTags
 #pragma region SE
 
 #pragma region SE_Trap
-    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Place);
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Trap_Place);
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Trap_Landmine);
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Trap_Spike);
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Trap_Thwomp);
@@ -40,7 +40,7 @@ namespace AudioTags
 
 #pragma region SE_UI
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_UI_Click);
-    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_Slot_Change);
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(SE_UI_SlotChange);
 
 #pragma endregion
 

@@ -23,7 +23,7 @@ namespace AudioTags
 #pragma region SE
 
 #pragma region SE_Trap
-        UE_DEFINE_GAMEPLAY_TAG(SE_Trap_Landmine, "Audio.SE.Trap.Place")
+        UE_DEFINE_GAMEPLAY_TAG(SE_Trap_Place, "Audio.SE.Trap.Place")
         UE_DEFINE_GAMEPLAY_TAG(SE_Trap_Landmine, "Audio.SE.Trap.Landmine")
         UE_DEFINE_GAMEPLAY_TAG(SE_Trap_Spike, "Audio.SE.Trap.Spike")
         UE_DEFINE_GAMEPLAY_TAG(SE_Trap_Thwomp, "Audio.SE.Trap.Thwomp")
@@ -40,7 +40,7 @@ namespace AudioTags
 #pragma endregion
 
 #pragma region SE_UI
-        UE_DEFINE_GAMEPLAY_TAG(SE_UI_Click, "Audio.SE.UI.SlotChange")
+        UE_DEFINE_GAMEPLAY_TAG(SE_UI_SlotChange, "Audio.SE.UI.SlotChange")
         UE_DEFINE_GAMEPLAY_TAG(SE_UI_Click, "Audio.SE.UI.Click")
 #pragma endregion
 
