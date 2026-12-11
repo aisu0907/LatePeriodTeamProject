@@ -20,6 +20,8 @@ class TEAMPROJECT_API UAudioSubsystem : public UGameInstanceSubsystem
 
 public:
 
+   
+
     // ---- データ登録(ステージ開始/終了時に呼ぶ) ----
     //サウンドデータロード
     UFUNCTION(BlueprintCallable, Category = "Audio")

@@ -12,32 +12,11 @@
 #include "Engine/StreamableManager.h"
 #include "Engine/AssetManager.h"
 
+
+
 void UAudioSubsystem::RegisterAudioData(UAudioDataAsset* Data)
 {
-    // 画面に実行確認メッセージを表示
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            -1,
-            10.0f,
-            FColor::Green,
-            TEXT("C++ RegisterAudioData is running")
-        );
-    }
-
-    UE_LOG(LogTemp, Warning, TEXT("RegisterAudioData called"));
-
-    if (!Data)
-    {
-        UE_LOG(LogTemp, Error, TEXT("Audio Data is NULL!"));
-        return;
-    }
-
-    if (LoadHandles.Contains(Data))
-    {
-        UE_LOG(LogTemp, Warning, TEXT("Already Registered!"));
-        return;
-    }
+   
 
     UE_LOG(LogTemp, Warning, TEXT("Audio Data Name: %s"), *Data->GetName());
 
