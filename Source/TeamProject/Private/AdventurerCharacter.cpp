@@ -317,8 +317,10 @@ void AAdventurerCharacter::PhaseSkip()
 void AAdventurerCharacter::PlayerReset(EAdventurerState NewState)
 {
 	ChangeState(NewState); // 状態変更
-	TrapPlaceCount = 0; // トラップ設置数リセット
+	TrapPlaceCount = 5; // トラップ設置数リセット
+	SpawnTransform = StartTransform;
 	ResetMovementState(StartTransform); //初期位置
+	TrapPanel->PlaceCountRefresh(TrapPlaceCount);
 }
 
 //プレイヤーの状態変更用
