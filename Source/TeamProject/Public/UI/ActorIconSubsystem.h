@@ -7,6 +7,7 @@
 
 class UTextureRenderTarget2D;
 class USceneCaptureComponent2D;
+class ADirectionalLight;
 
 UCLASS()
 class UActorIconSubsystem : public UWorldSubsystem
@@ -26,6 +27,12 @@ private:
     //撮影用コンポーネントを乗せるためのアクター
     UPROPERTY() TObjectPtr<AActor> CaptureHolder;
 
-    //アクターを撮影して連だーあターゲットに描くカメラ
+    //アクターを撮影してレンダーターゲットに描くカメラ
     UPROPERTY() TObjectPtr<USceneCaptureComponent2D> Capture;
+
+    //撮影用ライト
+    UPROPERTY()
+    TObjectPtr<ADirectionalLight> CaptureLight;
+
+    virtual void Deinitialize() override;
 };

@@ -15,6 +15,7 @@ void UActorIconSubsystem::EnsureCapture()
 
     //アクター生成
     UWorld* W = GetWorld();
+    if (!W) return;
     CaptureHolder = W->SpawnActor<AActor>();
 
     //アクター設定
@@ -40,13 +41,29 @@ void UActorIconSubsystem::EnsureCapture()
     Capture->ShowFlags.SetCloud(false);
 
     // 撮影用ライト
-    ADirectionalLight* Light = W->SpawnActor<ADirectionalLight>(
-        FVector(0, 0, 100000), FRotator(-45.f, 45.f, 0.f));
-    if (Light)
-    {
-        Light->GetLightComponent()->SetIntensity(5.f);
-    }
+    FActorSpawnParameters LightParams;
+    LightParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 
+    CaptureLight = W->SpawnActor<ADirectionalLight>(
+        FVector(0, 0, 100000), FRotator(-45.f, 45.f, 0.f), LightParams);
+
+    if (CaptureLight)
+    {
+        if (UDirectionalLightComponent* LightComp =
+            Cast<UDirectionalLightComponent>(CaptureLight->GetLightComponent()))
+        {
+            LightComp->SetIntensity(5.f);
+
+            LightComp->ForwardShadingPriority = 0;
+
+            // ゲーム世界に影響させない: チャンネル0を外し、チャンネル1だけにする
+            LightComp->LightingChannels.bChannel0 = false;
+            LightComp->LightingChannels.bChannel1 = true;
+            LightComp->LightingChannels.bChannel2 = false;
+
+            LightComp->MarkRenderStateDirty();
+        }
+    }
 }
 
 UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorClass)
@@ -57,6 +74,7 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
 
     //カメラ生成
     EnsureCapture();
+    if (!Capture || !CaptureHolder) return nullptr;
 
     FActorSpawnParameters P;
     P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
@@ -74,6 +92,8 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     Preview->GetComponents<UMeshComponent>(Meshes);
     for (UMeshComponent* Mesh : Meshes)
     {
+        Mesh->SetLightingChannels(false, true, false);
+
         if (Mesh->IsVisible())
         {
             Box += Mesh->Bounds.GetBox();
@@ -114,7 +134,20 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     Capture->CaptureScene();
 
     FlushRenderingCommands();
-    Preview->SetLifeSpan(0.5f);
+
+    Capture->ShowOnlyActors.Reset();
+    Preview->Destroy();
     Cache.Add(ActorClass, RT);
     return RT;
+}
+
+//ライト削除
+void UActorIconSubsystem::Deinitialize()
+{
+    if (CaptureLight) { CaptureLight->Destroy();  CaptureLight = nullptr; }
+    if (CaptureHolder) { CaptureHolder->Destroy(); CaptureHolder = nullptr; }
+    Capture = nullptr;
+    Cache.Empty();
+
+    Super::Deinitialize();
 }

@@ -63,14 +63,14 @@ void AGamePlayModeBase::Tick(float DeltaTime)
     if (!GS || GS->GetPhase() != Trap)
         return;
 
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            1,                  // Key(同じ値なら上書き表示される)
-            0.f,                // 表示時間(毎フレーム更新するので 0 でOK)
-            FColor::Yellow,
-            FString::Printf(TEXT("Trap残り: %.1f"), GetTrapRemainingTime()));
-    }
+    //if (GEngine)
+    //{
+    //    GEngine->AddOnScreenDebugMessage(
+    //        1,                  // Key(同じ値なら上書き表示される)
+    //        0.f,                // 表示時間(毎フレーム更新するので 0 でOK)
+    //        FColor::Yellow,
+    //        FString::Printf(TEXT("Trap残り: %.1f"), GetTrapRemainingTime()));
+    //}
 }
 
 //プレイヤースタート位置設定用
