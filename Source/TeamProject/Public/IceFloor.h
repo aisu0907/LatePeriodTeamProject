@@ -37,6 +37,12 @@ protected:
 	void ApplyIce(UCharacterMovementComponent* Move);
 	void ReleaseIce(UCharacterMovementComponent* Move);
 
+	//playフェーズ中
+	bool IsIceActive()const;
+
+	//フェーズに合わせて適応
+	void SyncIce();
+
 protected:
 	//氷の摩擦
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ice", meta = (ClapMin="0.0"))
@@ -47,7 +53,13 @@ protected:
 	float IceBrakingDeceleration = 50.f;
 
 private:
+	//乗っているキャラを記録
+	TSet<TWeakObjectPtr<UCharacterMovementComponent>>Overlapping;
+
 	//キャラに低摩擦を適用
 	TSet<TWeakObjectPtr<UCharacterMovementComponent>>AffectedMoves;
+
+	//同期のタイマー
+	FTimerHandle SyncTimer;
 
 };
