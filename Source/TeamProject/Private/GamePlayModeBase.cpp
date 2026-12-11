@@ -174,7 +174,7 @@ void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
 // クリア処理
 void AGamePlayModeBase::Result()
 {
-    UGameplayStatics::OpenLevel(this, FName(TEXT("/Game/Developer/BabaTakuma/NewMap1")));
+    UGameplayStatics::OpenLevel(this, FName(TEXT("/Game/Developer/BabaTakuma/title")));
 }
 
 // ラウンドリセット用
