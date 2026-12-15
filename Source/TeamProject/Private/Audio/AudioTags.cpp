@@ -11,6 +11,7 @@ namespace AudioTags
   
 #pragma region BGM_Stage
     UE_DEFINE_GAMEPLAY_TAG(BGM_Stage1,    "Audio.BGM.Stage1")
+    UE_DEFINE_GAMEPLAY_TAG(BGM_RunPhase,    "Audio.BGM.RunPhase")
     UE_DEFINE_GAMEPLAY_TAG(BGM_TrapPhase, "Audio.BGM.TrapPhase")
     UE_DEFINE_GAMEPLAY_TAG(BGM_StagePick, "Audio.BGM.StagePick")
 #pragma endregion
