@@ -19,6 +19,9 @@ public:
 	ACheckPoint();
 
 	UFUNCTION()
+	void ResetCheckPoint();
+
+	UFUNCTION()
 	bool PlayerCheck(const int32 PlayerIndex);
 
 

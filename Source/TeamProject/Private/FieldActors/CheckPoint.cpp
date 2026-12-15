@@ -1,6 +1,6 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "CheckPoint.h"
+#include "FieldActors/CheckPoint.h"
 #include "Constans/Const.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -54,4 +54,12 @@ bool ACheckPoint::PlayerCheck(const int32 PlayerIndex)
 	}
 
 	return false;
+}
+
+void ACheckPoint::ResetCheckPoint()
+{
+	for (int32 i; i < UsePoint.Num(); i++)
+	{
+		UsePoint[i] = true;
+	}
 }

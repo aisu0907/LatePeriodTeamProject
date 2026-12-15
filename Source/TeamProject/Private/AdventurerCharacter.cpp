@@ -15,11 +15,11 @@
 #include "PickUpItem.h" // アイテム
 #include "TrapPlacementComponent.h"
 #include "GamePlayModeBase.h"
-#include "Goal.h"
+#include "FieldActors/Goal.h"
+#include "UI/TrapSelectorPresenter.h"
 #include "TrapBase.h"
 #include "UI/MainHUDWidget.h"
-#include "UI/TrapSelectorPresenter.h"
-#include "CheckPoint.h"
+#include "FieldActors/CheckPoint.h"
 #include "UI/TrapPanelWidget.h"
 #include "Audio/AudioHelper.h"
 // アニメーション

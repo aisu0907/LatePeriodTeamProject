@@ -116,6 +116,12 @@ void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
             TrapPhaseTimerHandle, this, &AGamePlayModeBase::TrapPhaseEnd,
             TrapPhaseTime, false);
     }
+    else if (GS->GetPhase() == Play)
+    {
+        Audio::PlayBGM(this, AudioTags::BGM_RunPhase);
+
+        SetZonesVisible(false); // 設置エリア非表示
+    }
     else
     {
         SetZonesVisible(false); // 設置エリア非表示
@@ -174,6 +180,7 @@ void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
 // クリア処理
 void AGamePlayModeBase::Result()
 {
+    Audio::StopBGM(this);
     UGameplayStatics::OpenLevel(this, FName(TEXT("/Game/Developer/BabaTakuma/title")));
 }
 
