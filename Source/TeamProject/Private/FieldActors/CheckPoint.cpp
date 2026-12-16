@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "FieldActors/CheckPoint.h"
-#include "Constans/Const.h"
+#include "Constans/Consts.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 

@@ -8,7 +8,7 @@
 #include "TrapPlacementZone.h"
 #include "Audio/AudioHelper.h"
 #include "GamePlayStateBase.h"
-#include "Constans/Const.h"
+#include "Constans/Consts.h"
 
 using enum EGamePhase;
 

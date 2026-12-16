@@ -7,7 +7,7 @@ namespace Audio
 {
     void PlaySE2D(const UObject* WorldContext, FGameplayTag Tag)
     {
-        if (UAudioSubsystem* Subsystem = UAudioSubsystem:: Get(WorldContext))
+        if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
         {
             Subsystem->PlaySE2D(Tag);
         }
