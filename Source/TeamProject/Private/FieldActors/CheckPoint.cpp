@@ -58,7 +58,7 @@ bool ACheckPoint::PlayerCheck(const int32 PlayerIndex)
 
 void ACheckPoint::ResetCheckPoint()
 {
-	for (int32 i; i < UsePoint.Num(); i++)
+	for (int32 i = 0; i < UsePoint.Num(); i++)
 	{
 		UsePoint[i] = true;
 	}
