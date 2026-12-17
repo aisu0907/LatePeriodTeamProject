@@ -37,19 +37,19 @@ namespace Audio
         }
     }
 
-    void PlaySoundDirect(const UObject* WorldContext, USoundBase* Sound, FVector Location, float Volume)
-    {
-        if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
-        {
-            Subsystem->PlaySoundDirect(Sound, Location, Volume);
-        }
-    }
+    //void PlaySoundDirect(const UObject* WorldContext, USoundBase* Sound, FVector Location, float Volume)
+    //{
+    //    if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
+    //    {
+    //        Subsystem->PlaySoundDirect(Sound, Location, Volume);
+    //    }
+    //}
 
-    void PlaySoundDirect2D(const UObject* WorldContext, USoundBase* Sound, float Volume)
-    {
-        if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
-        {
-            Subsystem->PlaySoundDirect2D(Sound, Volume);
-        }
-    }
+    //void PlaySoundDirect2D(const UObject* WorldContext, USoundBase* Sound, float Volume)
+    //{
+    //    if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
+    //    {
+    //        Subsystem->PlaySoundDirect2D(Sound, Volume);
+    //    }
+    //}
 }
