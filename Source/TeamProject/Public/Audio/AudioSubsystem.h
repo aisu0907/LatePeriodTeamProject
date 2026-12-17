@@ -19,8 +19,8 @@ class TEAMPROJECT_API UAudioSubsystem : public UGameInstanceSubsystem
 	GENERATED_BODY()
 
 public:
-
-   
+    // Subsystem取得
+    static UAudioSubsystem* Get(const UObject* WorldContext);
 
     // ---- データ登録(ステージ開始/終了時に呼ぶ) ----
     //サウンドデータロード
@@ -50,16 +50,13 @@ public:
 
     // ---- 直接渡し(アクター固有音) ----
     
-    // レベル全体に鳴らす(アクター固有音)
-    UFUNCTION(BlueprintCallable, Category = "Audio")
-    void PlaySoundDirect(USoundBase* Sound, FVector Location, float Volume = 1.f);
+    //// レベル全体に鳴らす(アクター固有音)
+    //UFUNCTION(BlueprintCallable, Category = "Audio")
+    //void PlaySoundDirect(USoundBase* Sound, FVector Location, float Volume = 1.f);
 
-    // アクターから鳴らす(アクター固有音)
-    UFUNCTION(BlueprintCallable, Category = "Audio")
-    void PlaySoundDirect2D(USoundBase* Sound, float Volume = 1.f);
-
-    // Subsystem取得
-    static UAudioSubsystem* Get(const UObject* WorldContext);
+    //// アクターから鳴らす(アクター固有音)
+    //UFUNCTION(BlueprintCallable, Category = "Audio")
+    //void PlaySoundDirect2D(USoundBase* Sound, float Volume = 1.f);
 
 private:
     // ロード済みならSound、未ロードならnullptrを返す

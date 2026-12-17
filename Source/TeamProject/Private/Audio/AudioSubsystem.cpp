@@ -115,21 +115,21 @@ void UAudioSubsystem::StopBGM(float FadeOutTime)
     if (BGMComponent) { BGMComponent->FadeOut(FadeOutTime, 0.f); }
 }
 
-void UAudioSubsystem::PlaySoundDirect(USoundBase* Sound, FVector Location, float Volume)
-{
-    //‰¹‚ª‚ ‚Á‚½ê‡
-    if (!Sound) return;
-    //‰¹‚ğ–Â‚ç‚·
-    UGameplayStatics::PlaySoundAtLocation(GetWorld(), Sound, Location, Volume);
-}
-
-void UAudioSubsystem::PlaySoundDirect2D(USoundBase* Sound, float Volume)
-{
-    //‰¹‚ª‚ ‚Á‚½ê‡
-    if (!Sound) return;
-    //‰¹‚ğ–Â‚ç‚·
-    UGameplayStatics::PlaySound2D(GetWorld(), Sound, Volume);
-}
+//void UAudioSubsystem::PlaySoundDirect(USoundBase* Sound, FVector Location, float Volume)
+//{
+//    //‰¹‚ª‚ ‚Á‚½ê‡
+//    if (!Sound) return;
+//    //‰¹‚ğ–Â‚ç‚·
+//    UGameplayStatics::PlaySoundAtLocation(GetWorld(), Sound, Location, Volume);
+//}
+//
+//void UAudioSubsystem::PlaySoundDirect2D(USoundBase* Sound, float Volume)
+//{
+//    //‰¹‚ª‚ ‚Á‚½ê‡
+//    if (!Sound) return;
+//    //‰¹‚ğ–Â‚ç‚·
+//    UGameplayStatics::PlaySound2D(GetWorld(), Sound, Volume);
+//}
 
 UAudioSubsystem* UAudioSubsystem::Get(const UObject* WorldContext)
 {
