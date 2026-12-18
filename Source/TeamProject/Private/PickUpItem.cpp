@@ -24,6 +24,8 @@
 
 #include "TrapBase.h"
 
+#include "GamePlayStateBase.h"
+
 namespace
 {
 	//っ歯科医悪化の重複したときよう
@@ -64,12 +66,84 @@ void APickUpItem::BeginPlay()
 {
 	Super::BeginPlay();
 	Sphere->OnComponentBeginOverlap.AddDynamic(this, &APickUpItem::OnOverlapBegin);
+
+	InitialTransform = GetActorTransform();
 }
 
+//フェーズ変化を見張る
+void APickUpItem::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	AGamePlayStateBase* State = AGamePlayStateBase::GetState(this);
+	if (!State) return;
+
+	const EGamePhase Now = State->GetPhase();
+
+	// 最初の1回:現在のフェーズを反映するだけ
+	if (!bPhaseInitialized)
+	{
+		bPhaseInitialized = true;
+		LastPhase = Now;
+		ApplyPhase(Now);
+		return;
+	}
+
+	if (Now == LastPhase) return;
+
+	// Playが終わった → 復活
+	if (LastPhase == EGamePhase::Play && Now == EGamePhase::Result)
+	{
+		RespawnItem();
+	}
+
+	LastPhase = Now;
+	ApplyPhase(Now);
+}
+void APickUpItem::ApplyPhase(EGamePhase NewPhase)
+{
+	// 誰かが持っている/使用済みのものは触らない
+	if (bConsumed || GetAttachParentActor()) return;
+
+	if (NewPhase == EGamePhase::Play)
+	{
+		// 有効化した時点で、すでに重なっているキャラにもオーバーラップが発火する
+		Sphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	}
+	else
+	{
+		Sphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	}
+}
+
+void APickUpItem::RespawnItem()
+{
+	// 持たれたまま未使用だった場合は、持ち主の HeldItem を空にする
+	if (AAdventurerCharacter* Holder = Cast<AAdventurerCharacter>(GetAttachParentActor()))
+	{
+		if (Holder->HeldItem == this)
+		{
+			Holder->HeldItem = nullptr;
+		}
+	}
+
+	DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
+	SetActorTransform(InitialTransform);
+	SetActorHiddenInGame(false);
+	bConsumed = false;
+	// 当たり判定は、直後の ApplyPhase(Result) でオフになり、次のPlayでオンになる
+}
 void APickUpItem::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
 	bool bFromSweep, const FHitResult& SweepResult)
 {
+	if (bConsumed) return;
+
+	// Playフェーズ以外は拾えない(念のためのガード)
+	if (AGamePlayStateBase* State = AGamePlayStateBase::GetState(this))
+	{
+		if (State->GetPhase() != EGamePhase::Play) return;
+	}
 	AAdventurerCharacter* Ch = Cast<AAdventurerCharacter>(OtherActor);
 	if (Ch && !Ch->HeldItem)
 	{
@@ -77,8 +151,6 @@ void APickUpItem::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* Ot
 		OnPickedUp(Ch);
 	}
 }
-
-
 void APickUpItem::OnPickedUp(ACharacter* NewOwner)
 {
 	Sphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -241,6 +313,11 @@ void APickUpItem::Use()
 			MaxDuration, false);
 
 		Ch->HeldItem = nullptr;
+
+		bConsumed = true;
+		DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
+		Sphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		SetActorHiddenInGame(true);
 	}
 	Destroy();
 }

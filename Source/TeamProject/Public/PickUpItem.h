@@ -4,8 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "GamePlayStateBase.h"
 #include "PickUpItem.generated.h"
-
 class USphereComponent;
 class UStaticMeshComponent;
 class UNiagaraSystem;
@@ -105,6 +105,8 @@ public:
 
 	void OnPickedUp(ACharacter* NewOwner);
 	void Use();
+
+	virtual void Tick(float DeltaTime) override;
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -159,4 +161,15 @@ protected:
 	int32 RandomPickCount = 1;
 
 	void ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntry& Entry);
+
+	//フェーズに応じて判定をON OFF
+	void ApplyPhase(EGamePhase NewPhase);
+
+	//初期位置に戻す
+	void RespawnItem();
+
+	FTransform InitialTransform;// 復活位置
+	bool bConsumed = false;// 使用済みか
+	bool bPhaseInitialized = false;// 最初のフェーズ反映が済んだか
+	EGamePhase LastPhase = EGamePhase::Trap;// 前フレームのフェーズ
 };
