@@ -4,28 +4,53 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
-#include "FadeSubsystems.generated.h"
+#include "Tickable.h"
+#include "FadeSubsystem.generated.h"
 
+/** BP用: フェード完了通知 */
+DECLARE_DYNAMIC_DELEGATE(FFadeFinishedDynamic);
 
 UCLASS()
 class TEAMPROJECT_API UFadeSubsystem : public UGameInstanceSubsystem, public FTickableGameObject
 {
 	GENERATED_BODY()
 
+public:
 	//FadeSubsysytem取得用
 	static UFadeSubsystem* Get(const UObject* WorldContext);
 	
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
 
+
+	//---------------------------------------------------------------------------
+	//  C++用
+	//--------------------------------------------------------------------------- 
+	
 	//フェードアウト（画面を暗くする）
 	void FadeOut(float Duration, FSimpleDelegate OnFinished = FSimpleDelegate());
 	//フェードイン（画面を明るくする）
 	void FadeIn(float Duration, FSimpleDelegate OnFinished = FSimpleDelegate());
+	
+	//---------------------------------------------------------------------------
+	//  BP用
+	//--------------------------------------------------------------------------- 
+	
+	UFUNCTION(BlueprintCallable, Category = "Fade")
+	void FadeOutBP(float Duration, const FFadeFinishedDynamic& OnFinished,
+		bool bAutoFadeInAfterMapLoad = false, float AutoFadeInTime = 0.5f);
+
+	UFUNCTION(BlueprintCallable, Category = "Fade")
+	void FadeInBP(float Duration, const FFadeFinishedDynamic& OnFinished);
+
+	UFUNCTION(BlueprintCallable, Category = "Fade")
 	//画面の明度を指定する
 	void SetFadeImmediate(float Alpha);	
 
+	UFUNCTION(BlueprintCallable, Category = "Fade")
 	bool IsFading() const { return bFading; }
 
+	UFUNCTION(BlueprintCallable, Category = "Fade")
 	void SetFadeColor(const FLinearColor& Color) { FadeColor = Color; ApplyAlpha(); }
 
 	// FTickableGameObject
@@ -46,6 +71,7 @@ private:
 	TSharedPtr<SBorder> FadeWidget;
 	FLinearColor FadeColor = FLinearColor::Black;
 	FSimpleDelegate Finished;
+	FDelegateHandle PostLoadMapHandle;
 
 	//現在の明るさ
 	float CurrentAlpha = 0.f;
