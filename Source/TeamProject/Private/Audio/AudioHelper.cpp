@@ -7,7 +7,7 @@ namespace Audio
 {
     void PlaySE2D(const UObject* WorldContext, FGameplayTag Tag)
     {
-        if (UAudioSubsystem* Subsystem = UAudioSubsystem:: Get(WorldContext))
+        if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
         {
             Subsystem->PlaySE2D(Tag);
         }
@@ -37,19 +37,19 @@ namespace Audio
         }
     }
 
-    void PlaySoundDirect(const UObject* WorldContext, USoundBase* Sound, FVector Location, float Volume)
-    {
-        if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
-        {
-            Subsystem->PlaySoundDirect(Sound, Location, Volume);
-        }
-    }
+    //void PlaySoundDirect(const UObject* WorldContext, USoundBase* Sound, FVector Location, float Volume)
+    //{
+    //    if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
+    //    {
+    //        Subsystem->PlaySoundDirect(Sound, Location, Volume);
+    //    }
+    //}
 
-    void PlaySoundDirect2D(const UObject* WorldContext, USoundBase* Sound, float Volume)
-    {
-        if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
-        {
-            Subsystem->PlaySoundDirect2D(Sound, Volume);
-        }
-    }
+    //void PlaySoundDirect2D(const UObject* WorldContext, USoundBase* Sound, float Volume)
+    //{
+    //    if (UAudioSubsystem* Subsystem = UAudioSubsystem::Get(WorldContext))
+    //    {
+    //        Subsystem->PlaySoundDirect2D(Sound, Volume);
+    //    }
+    //}
 }
