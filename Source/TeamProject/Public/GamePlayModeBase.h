@@ -39,11 +39,8 @@ public:
 	// Called every frame
 	void Tick(float DeltaTime) override;
 
+	// ラウンド勝敗判定
 	void RoundWin(AAdventurerCharacter* Player);
-
-	// Trap フェーズの残り秒数
-	UFUNCTION()
-	float GetTrapRemainingTime() const;
 
 	//プレイヤースタート位置設定用
 	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
@@ -61,16 +58,15 @@ private:
 	//Zoneの表示切り替え用
 	void SetZonesVisible(bool bVisible);
 
+	//Trap フェーズの残り秒数
+	float GetTrapRemainingTime() const;
+
 	UPROPERTY(EditDefaultsOnly, Category = "Phase")
 	float TrapPhaseTime = 60.f;
 
 	//必要勝利数
 	UPROPERTY( EditAnywhere, Category = "PlayerWin")
 	int32 VictoryConditions = 2;
-
-	//プレイヤーの勝利数
-	UPROPERTY(VisibleAnywhere, Category = "PlayerWin")
-	TArray<int32> PlayerWin;
 
 	UPROPERTY()
 	TObjectPtr<AGamePlayStateBase> GS;
@@ -79,6 +75,7 @@ private:
 	UPROPERTY()
 	FTimerHandle TrapPhaseTimerHandle;
 
+	//設置エリア格納用
 	UPROPERTY()
 	TArray<TObjectPtr<ATrapPlacementZone>> Zones;
 

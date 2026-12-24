@@ -5,5 +5,5 @@
 
 namespace Consts
 {
-	inline constexpr int32 MAX_PLAYER = 4;
+	inline constexpr int32 MAX_PLAYER = 2;
 }

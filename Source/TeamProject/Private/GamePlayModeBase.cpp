@@ -17,7 +17,6 @@ using enum EGamePhase;
 AGamePlayModeBase::AGamePlayModeBase()
 {
     PrimaryActorTick.bCanEverTick = true;
-    PlayerWin.Init(0, Consts::MAX_PLAYER); // 要素0を2個
 }
 
 void AGamePlayModeBase::BeginPlay()
@@ -100,12 +99,15 @@ void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
     // フェーズ変更時にタイマーをリセット
     GetWorldTimerManager().ClearTimer(TrapPhaseTimerHandle);
 
-    if (GS)
-        GS->SetPhase(NewPhase);
+    if (!GS) { return; }
+
+    //フェーズ変更
+    GS->SetPhase(NewPhase);
     
-    // トラップフェーズの時
-    if (GS->GetPhase() == Trap)
+    //各フェーズ処理
+    switch (NewPhase)
     {
+    case Trap: //トラップフェーズ時
         // BGMを再生
         Audio::PlayBGM(this, AudioTags::BGM_TrapPhase);
 
@@ -115,16 +117,17 @@ void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
         GetWorldTimerManager().SetTimer(
             TrapPhaseTimerHandle, this, &AGamePlayModeBase::TrapPhaseEnd,
             TrapPhaseTime, false);
-    }
-    else if (GS->GetPhase() == Play)
-    {
+        break;
+
+    case Play: //プレイフェーズ時
         Audio::PlayBGM(this, AudioTags::BGM_RunPhase);
 
         SetZonesVisible(false); // 設置エリア非表示
-    }
-    else
-    {
-        SetZonesVisible(false); // 設置エリア非表示
+        break;
+
+    default:
+        SetZonesVisible(false);
+        break;
     }
 }
 
@@ -141,6 +144,11 @@ void AGamePlayModeBase::SetZonesVisible(bool bVisible)
 
 }
 
+float AGamePlayModeBase::GetTrapRemainingTime() const
+{
+    return FMath::Max(0.f, GetWorldTimerManager().GetTimerRemaining(TrapPhaseTimerHandle));
+}
+
 // Trapフェーズ終了時用
 void AGamePlayModeBase::TrapPhaseEnd()
 {
@@ -152,21 +160,16 @@ void AGamePlayModeBase::TrapPhaseEnd()
 void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
 {
 
-    if (!Player ||!GS || GS->GetPhase() != Play)
-        return;
+    if (!Player || !GS || GS->GetPhase() != Play) { return; }
 
     // プレイヤーの番号を取得
-    int32 Index = Player->GetPlayerIndex();
+    const int32 Index = Player->GetPlayerIndex();
 
-    // 範囲外なら
-    if (!PlayerWin.IsValidIndex(Index))
-        return;
-
-    // プレイヤーの勝利数を上げる
-    ++PlayerWin[Index];
+    //プレイヤー勝利数加算
+    GS->AddPlayerWin(Index);
 
     // プレイヤーの勝利数がクリア可能だったら
-    if (PlayerWin[Index] >= VictoryConditions)
+    if (GS->GetPlayerWin(Index) >= VictoryConditions)
     {
         Result();
     }
@@ -205,15 +208,3 @@ void AGamePlayModeBase::RoundReset(EAdventurerState NewState)
     }
 }
 
-float AGamePlayModeBase::GetTrapRemainingTime() const
-{
-    FTimerManager& TM = GetWorldTimerManager();
-
-    if (!TM.IsTimerActive(TrapPhaseTimerHandle))
-    {
-        return 0.f;
-    }
-
-    //現在の秒数
-    return TM.GetTimerRemaining(TrapPhaseTimerHandle);
-}
