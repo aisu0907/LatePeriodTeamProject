@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/GameState.h"
+#include "GameFramework/GameStateBase.h"
 #include "GamePlayStateBase.generated.h"
 
 //フェーズ管理用
@@ -34,10 +34,6 @@ public:
 	//フェーズ変更用
 	void SetPhase(EGamePhase NewPhase);
 
-	//Trap フェーズの残り秒数
-	UFUNCTION()
-	float GetTrapRemainingTime() const;
-
 	//------------------勝利数-------------------
 	
 	//プレイヤー勝利数取得用
@@ -57,7 +53,6 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "PlayerWin")
 	TArray<int32> PlayerWin;
 
-	float PhaseEndTime = 0.f;
 	//現在フェーズ
 	EGamePhase Phase = EGamePhase::Trap;
 

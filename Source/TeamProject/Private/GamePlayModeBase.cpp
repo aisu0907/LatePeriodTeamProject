@@ -16,7 +16,7 @@ using enum EGamePhase;
 //コンストラクタ
 AGamePlayModeBase::AGamePlayModeBase()
 {
-    PrimaryActorTick.bCanEverTick = true;
+    PrimaryActorTick.bCanEverTick = false;
 }
 
 void AGamePlayModeBase::BeginPlay()
@@ -52,24 +52,6 @@ void AGamePlayModeBase::BeginPlay()
 
     // 初期フェーズ設定
     ChangePhase(Trap);
-}
-
-void AGamePlayModeBase::Tick(float DeltaTime)
-{
-    Super::Tick(DeltaTime);   // 追加
-
-    //トラップフェーズじゃないなら
-    if (!GS || GS->GetPhase() != Trap)
-        return;
-
-    //if (GEngine)
-    //{
-    //    GEngine->AddOnScreenDebugMessage(
-    //        1,                  // Key(同じ値なら上書き表示される)
-    //        0.f,                // 表示時間(毎フレーム更新するので 0 でOK)
-    //        FColor::Yellow,
-    //        FString::Printf(TEXT("Trap残り: %.1f"), GetTrapRemainingTime()));
-    //}
 }
 
 //プレイヤースタート位置設定用
@@ -152,6 +134,8 @@ float AGamePlayModeBase::GetTrapRemainingTime() const
 // Trapフェーズ終了時用
 void AGamePlayModeBase::TrapPhaseEnd()
 {
+    if (!GS || GS->GetPhase() != Trap) { return; }
+
     ChangePhase(Play);
     RoundReset(EAdventurerState::PlayMode);
 }

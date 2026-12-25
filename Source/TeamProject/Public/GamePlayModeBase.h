@@ -4,7 +4,6 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
-#include "GameplayTagContainer.h" 
 #include "GamePlayModeBase.generated.h"
 
 class AAdventurerCharacter;
@@ -34,16 +33,18 @@ public:
 	//トラップフェーズ終了用
 	void TrapPhaseEnd();
 
-	void BeginPlay() override; 
+	//トラップフェーズの残り秒数
+	float GetTrapRemainingTime() const;
 
-	// Called every frame
-	void Tick(float DeltaTime) override;
-
-	// ラウンド勝敗判定
+	//ラウンド勝敗判定
 	void RoundWin(AAdventurerCharacter* Player);
 
 	//プレイヤースタート位置設定用
 	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
+
+protected:
+
+	virtual void BeginPlay() override;
 
 private:
 
@@ -58,8 +59,6 @@ private:
 	//Zoneの表示切り替え用
 	void SetZonesVisible(bool bVisible);
 
-	//Trap フェーズの残り秒数
-	float GetTrapRemainingTime() const;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Phase")
 	float TrapPhaseTime = 60.f;
@@ -72,7 +71,6 @@ private:
 	TObjectPtr<AGamePlayStateBase> GS;
 
 	//トラップフェーズタイマー
-	UPROPERTY()
 	FTimerHandle TrapPhaseTimerHandle;
 
 	//設置エリア格納用
@@ -86,7 +84,6 @@ private:
 	// SEデータ収納用
 	UPROPERTY(EditAnywhere, Category = "Audio")
 	TObjectPtr<UAudioDataAsset> SEAudioData;
-
 
 	//ログインした順に0,1
 	UPROPERTY()

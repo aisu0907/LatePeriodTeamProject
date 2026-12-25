@@ -46,9 +46,3 @@ void AGamePlayStateBase::ResetPlayerWins()
 {
 	for (int32& Win : PlayerWin) { Win = 0; }
 }
-
-
-float AGamePlayStateBase::GetTrapRemainingTime() const
-{
-	return FMath::Max(0.f, PhaseEndTime - GetWorld()->GetTimeSeconds());
-}
