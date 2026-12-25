@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 //AudiDataAsset.h
 
 #pragma once
@@ -15,11 +15,11 @@ struct FSoundEntry
 {
     GENERATED_BODY()
 
-    // ‰¹
+    // éŸ³
     UPROPERTY(EditAnywhere, BlueprintReadOnly)
     TSoftObjectPtr<USoundBase> Sound;
 
-    // ‰¹—Ê(Å¬’l0.0, Å‘å’l2.0)
+    // éŸ³é‡(æœ€å°å€¤0.0, æœ€å¤§å€¤2.0)
     UPROPERTY(EditAnywhere, BlueprintReadOnly,
         meta = (ClampMin = "0.0", ClampMax = "2.0",
                    UIMin = "0.0",    UIMax = "2.0"))   
@@ -33,7 +33,7 @@ class TEAMPROJECT_API UAudioDataAsset : public UPrimaryDataAsset
 	
 public:
 
-    // Tag‚ªƒL[B“¯ˆêƒAƒZƒbƒg“à‚Å‚Ìƒ^ƒOd•¡‚ğ\‘¢“I‚É–h‚®
+    // TagãŒã‚­ãƒ¼ã€‚åŒä¸€ã‚¢ã‚»ãƒƒãƒˆå†…ã§ã®ã‚¿ã‚°é‡è¤‡ã‚’æ§‹é€ çš„ã«é˜²ã
     UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (ForceInlineRow, Categories = "Audio"))
     TMap<FGameplayTag, FSoundEntry> Sounds;
 };

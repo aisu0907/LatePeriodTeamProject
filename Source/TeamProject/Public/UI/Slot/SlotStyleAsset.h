@@ -1,4 +1,4 @@
-// SlotStyleAsset.h
+ï»¿// SlotStyleAsset.h
 #pragma once
 
 #include "CoreMinimal.h"
@@ -6,7 +6,7 @@
 #include "Styling/SlateBrush.h"
 #include "SlotStyleAsset.generated.h"
 
-// ƒXƒƒbƒg˜g‚ÌŒ`(ŠÛ/lŠp‚È‚Ç)‚ğƒAƒZƒbƒg‚ÅØ‚è‘Ö‚¦‚é
+// ã‚¹ãƒ­ãƒƒãƒˆæ ã®å½¢(ä¸¸/å››è§’ãªã©)ã‚’ã‚¢ã‚»ãƒƒãƒˆã§åˆ‡ã‚Šæ›¿ãˆã‚‹
 UCLASS(BlueprintType)
 class USlotStyleAsset : public UPrimaryDataAsset
 {

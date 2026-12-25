@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+Ôªø// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -20,11 +20,11 @@ public:
 	void SetPhaseTimer(int32 NewTime);
 private:
 
-	//ÉtÉFÅ[ÉYÉ^ÉCÉ}Å[
+	//„Éï„Çß„Éº„Ç∫„Çø„Ç§„Éû„Éº
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UTextBlock> PhaseTimerText;
 
-	//åªç›ÉtÉFÅ[ÉY
+	//ÁèæÂú®„Éï„Çß„Éº„Ç∫
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UTextBlock> CurretPhaseText;
 

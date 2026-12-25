@@ -1,4 +1,4 @@
-//// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿//// Fill out your copyright notice in the Description page of Project Settings.
 //
 //#pragma once
 //
@@ -7,7 +7,7 @@
 //#include "Tickable.h"
 //#include "FadeSubsystem.generated.h"
 //
-///** BP—p: ƒtƒF[ƒhŠ®—¹’Ê’m */
+///** BPç”¨: ãƒ•ã‚§ãƒ¼ãƒ‰å®Œäº†é€šçŸ¥ */
 //DECLARE_DYNAMIC_DELEGATE(FFadeFinishedDynamic);
 //
 //UCLASS()
@@ -16,7 +16,7 @@
 //	GENERATED_BODY()
 //
 //public:
-//	//FadeSubsysytemæ“¾—p
+//	//FadeSubsysytemå–å¾—ç”¨
 //	static UFadeSubsystem* Get(const UObject* WorldContext);
 //	
 //	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
@@ -24,16 +24,16 @@
 //
 //
 //	//---------------------------------------------------------------------------
-//	//  C++—p
+//	//  C++ç”¨
 //	//--------------------------------------------------------------------------- 
 //	
-//	//ƒtƒF[ƒhƒAƒEƒgi‰æ–Ê‚ğˆÃ‚­‚·‚éj
+//	//ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆï¼ˆç”»é¢ã‚’æš—ãã™ã‚‹ï¼‰
 //	void FadeOut(float Duration, FSimpleDelegate OnFinished = FSimpleDelegate());
-//	//ƒtƒF[ƒhƒCƒ“i‰æ–Ê‚ğ–¾‚é‚­‚·‚éj
+//	//ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³ï¼ˆç”»é¢ã‚’æ˜ã‚‹ãã™ã‚‹ï¼‰
 //	void FadeIn(float Duration, FSimpleDelegate OnFinished = FSimpleDelegate());
 //	
 //	//---------------------------------------------------------------------------
-//	//  BP—p
+//	//  BPç”¨
 //	//--------------------------------------------------------------------------- 
 //	
 //	UFUNCTION(BlueprintCallable, Category = "Fade")
@@ -44,7 +44,7 @@
 //	void FadeInBP(float Duration, const FFadeFinishedDynamic& OnFinished);
 //
 //	UFUNCTION(BlueprintCallable, Category = "Fade")
-//	//‰æ–Ê‚Ì–¾“x‚ğw’è‚·‚é
+//	//ç”»é¢ã®æ˜åº¦ã‚’æŒ‡å®šã™ã‚‹
 //	void SetFadeImmediate(float Alpha);	
 //
 //	UFUNCTION(BlueprintCallable, Category = "Fade")
@@ -55,17 +55,17 @@
 //
 //	// FTickableGameObject
 //	virtual void Tick(float DeltaTime) override;
-//	//Tick§Œä—p
+//	//Tickåˆ¶å¾¡ç”¨
 //	virtual bool IsTickable() const override { return bFading; }
-//	virtual bool IsTickableWhenPaused() const override { return true; } // ƒ|[ƒY’†‚à“®‚©‚·
+//	virtual bool IsTickableWhenPaused() const override { return true; } // ãƒãƒ¼ã‚ºä¸­ã‚‚å‹•ã‹ã™
 //	virtual TStatId GetStatId() const override { RETURN_QUICK_DECLARE_CYCLE_STAT(UFadeSubsystem, STATGROUP_Tickables); }
 //
 //private:
-//	//ƒtƒF[ƒhŠJn
+//	//ãƒ•ã‚§ãƒ¼ãƒ‰é–‹å§‹
 //	void StartFade(float To, float Duration, FSimpleDelegate OnFinished);
-//	//ƒEƒFƒWƒFƒbƒg¶¬
+//	//ã‚¦ã‚§ã‚¸ã‚§ãƒƒãƒˆç”Ÿæˆ
 //	void EnsureWidget();
-//	//”½‰fˆ—
+//	//åæ˜ å‡¦ç†
 //	void ApplyAlpha();
 //
 //	TSharedPtr<SBorder> FadeWidget;
@@ -73,19 +73,19 @@
 //	FSimpleDelegate Finished;
 //	FDelegateHandle PostLoadMapHandle;
 //
-//	//Œ»İ‚Ì–¾‚é‚³
+//	//ç¾åœ¨ã®æ˜ã‚‹ã•
 //	float CurrentAlpha = 0.f;
-//	//ŠJn‚Ì–¾‚é‚³
+//	//é–‹å§‹æ™‚ã®æ˜ã‚‹ã•
 //	float StartAlpha = 0.f;
-//	//–Ú•W‚Ì–¾‚é‚³
+//	//ç›®æ¨™ã®æ˜ã‚‹ã•
 //	float TargetAlpha = 0.f;
-//	//Œo‰ßŠÔ
+//	//çµŒéæ™‚é–“
 //	float Elapsed = 0.f;
-//	//ƒtƒF[ƒh‚É•K—v‚ÈŠÔ
+//	//ãƒ•ã‚§ãƒ¼ãƒ‰ã«å¿…è¦ãªæ™‚é–“
 //	float Total = 0.f;
-//	//ƒtƒF[ƒh‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+//	//ãƒ•ã‚§ãƒ¼ãƒ‰ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
 //	bool  bFading = false;
 //
-//	static constexpr int32 FadeZOrder = 10000; // Å‘O–Ê
+//	static constexpr int32 FadeZOrder = 10000; // æœ€å‰é¢
 //
 //};

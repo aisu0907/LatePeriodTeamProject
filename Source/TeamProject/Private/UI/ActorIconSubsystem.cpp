@@ -1,4 +1,4 @@
-// ActorIconSubsystem.cpp
+ï»¿// ActorIconSubsystem.cpp
 
 #include "UI/ActorIconSubsystem.h"
 #include "Components/MeshComponent.h"
@@ -10,37 +10,37 @@
 
 void UActorIconSubsystem::EnsureCapture()
 {
-    //ƒLƒƒƒbƒVƒ…‚É‚ ‚Á‚½‚ç
+    //ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã«ã‚ã£ãŸã‚‰
     if (Capture) return;
 
-    //ƒAƒNƒ^[¶¬
+    //ã‚¢ã‚¯ã‚¿ãƒ¼ç”Ÿæˆ
     UWorld* W = GetWorld();
     if (!W) return;
     CaptureHolder = W->SpawnActor<AActor>();
 
-    //ƒAƒNƒ^[İ’è
+    //ã‚¢ã‚¯ã‚¿ãƒ¼è¨­å®š
     USceneComponent* Root = NewObject<USceneComponent>(CaptureHolder);
     CaptureHolder->SetRootComponent(Root);
     Root->RegisterComponent();
-    CaptureHolder->SetActorLocation(FVector(0, 0, 100000));   // ƒQ[ƒ€‹óŠÔ‚©‚ç‰“‚´‚¯‚é
+    CaptureHolder->SetActorLocation(FVector(0, 0, 100000));   // ã‚²ãƒ¼ãƒ ç©ºé–“ã‹ã‚‰é ã–ã‘ã‚‹
 
-    //ƒJƒƒ‰¶¬
+    //ã‚«ãƒ¡ãƒ©ç”Ÿæˆ
     Capture = NewObject<USceneCaptureComponent2D>(CaptureHolder);
     Capture->SetupAttachment(Root);
     Capture->RegisterComponent();
 
-    //ƒJƒƒ‰İ’è
+    //ã‚«ãƒ¡ãƒ©è¨­å®š
     Capture->bCaptureEveryFrame = false;
     Capture->bCaptureOnMovement = false;
     Capture->PrimitiveRenderMode = ESceneCapturePrimitiveRenderMode::PRM_UseShowOnlyList;
     Capture->CaptureSource = ESceneCaptureSource::SCS_FinalColorLDR;
-    //”wŒi‚É—]Œv‚È‚à‚Ì‚ğ‰f‚³‚È‚¢
+    //èƒŒæ™¯ã«ä½™è¨ˆãªã‚‚ã®ã‚’æ˜ ã•ãªã„
     Capture->ShowFlags.SetEyeAdaptation(false);
     Capture->ShowFlags.SetAtmosphere(false);
     Capture->ShowFlags.SetFog(false);
     Capture->ShowFlags.SetCloud(false);
 
-    // B‰e—pƒ‰ƒCƒg
+    // æ’®å½±ç”¨ãƒ©ã‚¤ãƒˆ
     FActorSpawnParameters LightParams;
     LightParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 
@@ -56,7 +56,7 @@ void UActorIconSubsystem::EnsureCapture()
 
             LightComp->ForwardShadingPriority = 0;
 
-            // ƒQ[ƒ€¢ŠE‚É‰e‹¿‚³‚¹‚È‚¢: ƒ`ƒƒƒ“ƒlƒ‹0‚ğŠO‚µAƒ`ƒƒƒ“ƒlƒ‹1‚¾‚¯‚É‚·‚é
+            // ã‚²ãƒ¼ãƒ ä¸–ç•Œã«å½±éŸ¿ã•ã›ãªã„: ãƒãƒ£ãƒ³ãƒãƒ«0ã‚’å¤–ã—ã€ãƒãƒ£ãƒ³ãƒãƒ«1ã ã‘ã«ã™ã‚‹
             LightComp->LightingChannels.bChannel0 = false;
             LightComp->LightingChannels.bChannel1 = true;
             LightComp->LightingChannels.bChannel2 = false;
@@ -68,25 +68,25 @@ void UActorIconSubsystem::EnsureCapture()
 
 UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorClass)
 {
-    //ƒAƒNƒ^[‚ª‚È‚©‚Á‚½EƒAƒNƒ^[‚ª‚·‚Å‚ÉB‚ç‚ê‚Ä‚¢‚½
+    //ã‚¢ã‚¯ã‚¿ãƒ¼ãŒãªã‹ã£ãŸãƒ»ã‚¢ã‚¯ã‚¿ãƒ¼ãŒã™ã§ã«æ’®ã‚‰ã‚Œã¦ã„ãŸ
     if (!ActorClass) return nullptr;
     if (auto* Found = Cache.Find(ActorClass)) return *Found;
 
-    //ƒJƒƒ‰¶¬
+    //ã‚«ãƒ¡ãƒ©ç”Ÿæˆ
     EnsureCapture();
     if (!Capture || !CaptureHolder) return nullptr;
 
     FActorSpawnParameters P;
     P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
     
-    //ƒJƒƒ‰‚Ì‹ß‚­‚ÉB‰e—pƒAƒNƒ^[‚ğ¶¬
+    //ã‚«ãƒ¡ãƒ©ã®è¿‘ãã«æ’®å½±ç”¨ã‚¢ã‚¯ã‚¿ãƒ¼ã‚’ç”Ÿæˆ
     AActor* Preview = GetWorld()->SpawnActor<AActor>(
         ActorClass, CaptureHolder->GetActorLocation() + FVector(300, 0, 0), FRotator::ZeroRotator, P);
     if (!Preview) return nullptr;
     Preview->SetActorEnableCollision(false);
 
-    //ƒAƒNƒ^[‚Ì‰æŠp‚ğ’²®
-    // ƒƒbƒVƒ…‚¾‚¯‚ğ‘ÎÛ‚ÉƒoƒEƒ“ƒY‚ğì‚é
+    //ã‚¢ã‚¯ã‚¿ãƒ¼ã®ç”»è§’ã‚’èª¿æ•´
+    // ãƒ¡ãƒƒã‚·ãƒ¥ã ã‘ã‚’å¯¾è±¡ã«ãƒã‚¦ãƒ³ã‚ºã‚’ä½œã‚‹
     FBox Box(ForceInit);
     TArray<UMeshComponent*> Meshes;
     Preview->GetComponents<UMeshComponent>(Meshes);
@@ -108,7 +108,7 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     }
     else
     {
-        // ƒƒbƒVƒ…‚ª1‚Â‚à–³‚¢ƒAƒNƒ^[‚Í]—ˆ‚Ì•û–@‚ÉƒtƒH[ƒ‹ƒoƒbƒN
+        // ãƒ¡ãƒƒã‚·ãƒ¥ãŒ1ã¤ã‚‚ç„¡ã„ã‚¢ã‚¯ã‚¿ãƒ¼ã¯å¾“æ¥ã®æ–¹æ³•ã«ãƒ•ã‚©ãƒ¼ãƒ«ãƒãƒƒã‚¯
         Preview->GetActorBounds(false, Origin, Extent);
     }
 
@@ -117,7 +117,7 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     const FVector CamPos = Origin + FVector(-Dist * 0.7f, 0, Radius * 0.7f);
     Capture->SetWorldLocationAndRotation(CamPos, (Origin - CamPos).Rotation());
 
-    //Ê^‚ğB‰e
+    //å†™çœŸã‚’æ’®å½±
     UTextureRenderTarget2D* RT = NewObject<UTextureRenderTarget2D>(this);
     RT->ClearColor = FLinearColor(0, 0, 0, 1);
     RT->InitCustomFormat(256, 256, PF_B8G8R8A8, false);
@@ -129,7 +129,7 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     
     if (GShaderCompilingManager)
     {
-        GShaderCompilingManager->FinishAllCompilation(); //ƒ}ƒeƒŠƒAƒ‹ƒRƒ“ƒpƒCƒ‹Š®—¹‚Ü‚Å‘Ò‹@
+        GShaderCompilingManager->FinishAllCompilation(); //ãƒãƒ†ãƒªã‚¢ãƒ«ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«å®Œäº†ã¾ã§å¾…æ©Ÿ
     }
     Capture->CaptureScene();
 
@@ -141,7 +141,7 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     return RT;
 }
 
-//ƒ‰ƒCƒgíœ
+//ãƒ©ã‚¤ãƒˆå‰Šé™¤
 void UActorIconSubsystem::Deinitialize()
 {
     if (CaptureLight) { CaptureLight->Destroy();  CaptureLight = nullptr; }

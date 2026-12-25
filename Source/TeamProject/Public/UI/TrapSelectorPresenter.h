@@ -1,4 +1,4 @@
-// TrapSelectorPresenter.h
+ï»¿// TrapSelectorPresenter.h
 #pragma once
 
 #include "CoreMinimal.h"
@@ -11,35 +11,35 @@ class UTrapPanelWidget;
 class UTextureRenderTarget2D;
 class UTrapPanelWidget;
 
-// ƒgƒ‰ƒbƒv‚ÌƒQ[ƒ€ƒf[ƒ^‚ğAUI—pƒf[ƒ^(FSlotView)‚É•ÏŠ·‚µ‚ÄWidget‚Ö“n‚·
+// ãƒˆãƒ©ãƒƒãƒ—ã®ã‚²ãƒ¼ãƒ ãƒ‡ãƒ¼ã‚¿ã‚’ã€UIç”¨ãƒ‡ãƒ¼ã‚¿(FSlotView)ã«å¤‰æ›ã—ã¦Widgetã¸æ¸¡ã™
 UCLASS()
 class UTrapSelectorPresenter : public UObject
 {
     GENERATED_BODY()
 public:
-    //ƒQ[ƒ€ƒf[ƒ^‚ÆUI‚ğŒ‹‚Ñ‚Â‚¯‚é—p
+    //ã‚²ãƒ¼ãƒ ãƒ‡ãƒ¼ã‚¿ã¨UIã‚’çµã³ã¤ã‘ã‚‹ç”¨
     void Init(UTrapPlacementComponent* InPlacement, UTrapPanelWidget* InPanel, int32 PlaceCount);
 
-    //”jŠü‚É’Ê’m‚Ì“o˜^‚ğŠO‚·—p
+    //ç ´æ£„æ™‚ã«é€šçŸ¥ã®ç™»éŒ²ã‚’å¤–ã™ç”¨
     void Shutdown();
 
 private:
     void Refresh(int32 SelectedIndex);
     FSlotView MakeSlotView(int32 Index) const;
 
-    //İ’uƒRƒ“ƒ|[ƒlƒ“ƒg
+    //è¨­ç½®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
     UPROPERTY() 
     TObjectPtr<UTrapPlacementComponent> Placement;
 
-    //ƒgƒ‰ƒbƒvUI
+    //ãƒˆãƒ©ãƒƒãƒ—UI
     UPROPERTY()
     TObjectPtr<UTrapPanelWidget> Panel;
 
 
-    //B‰e‚µ‚½Ê^•Û‘¶—p
+    //æ’®å½±ã—ãŸå†™çœŸä¿å­˜ç”¨
     UPROPERTY() TArray<TObjectPtr<UTextureRenderTarget2D>> Icons;
 
-    //ƒgƒ‰ƒbƒv‚Ì–¼‘O
+    //ãƒˆãƒ©ãƒƒãƒ—ã®åå‰
     UPROPERTY() TArray<FText> Names;
 
 

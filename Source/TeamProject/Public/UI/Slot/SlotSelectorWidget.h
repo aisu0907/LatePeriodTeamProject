@@ -1,4 +1,4 @@
-// SlotSelectorWidget.h
+ï»¿// SlotSelectorWidget.h
 #pragma once
 
 #include "CoreMinimal.h"
@@ -14,7 +14,7 @@ class USlotSelectorWidget : public UUserWidget
 {
     GENERATED_BODY()
 public:
-    //ƒXƒƒbƒgƒf[ƒ^ƒZƒbƒg—p
+    //ã‚¹ãƒ­ãƒƒãƒˆãƒ‡ãƒ¼ã‚¿ã‚»ãƒƒãƒˆç”¨
     void SetDisplay(const FSlotView& Prev,
         const FSlotView& Current,
         const FSlotView& Next);
@@ -22,14 +22,14 @@ public:
 protected:
     virtual void NativeConstruct() override;
 
-    //ƒXƒƒbƒgƒXƒ^ƒCƒ‹‚ğİ’è
+    //ã‚¹ãƒ­ãƒƒãƒˆã‚¹ã‚¿ã‚¤ãƒ«ã‚’è¨­å®š
     UPROPERTY(EditAnywhere, Category = "Style")
     TObjectPtr<USlotStyleAsset> SlotStyle;
 
-    //‘O‚Ìƒgƒ‰ƒbƒv
+    //å‰ã®ãƒˆãƒ©ãƒƒãƒ—
     UPROPERTY(meta = (BindWidget)) TObjectPtr<USlotWidget> PrevSlot;
-    //‘I‘ğ’†‚Ìƒgƒ‰ƒbƒv
+    //é¸æŠä¸­ã®ãƒˆãƒ©ãƒƒãƒ—
     UPROPERTY(meta = (BindWidget)) TObjectPtr<USlotWidget> CurrentSlot;
-    //Ÿ‚Ìƒgƒ‰ƒbƒv
+    //æ¬¡ã®ãƒˆãƒ©ãƒƒãƒ—
     UPROPERTY(meta = (BindWidget)) TObjectPtr<USlotWidget> NextSlot;
 };

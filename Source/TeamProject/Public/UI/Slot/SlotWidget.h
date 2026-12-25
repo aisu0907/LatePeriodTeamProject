@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -16,9 +16,9 @@ class TEAMPROJECT_API USlotWidget : public UUserWidget
 {
 	GENERATED_BODY()
 public:
-	//ƒXƒƒbƒgƒf[ƒ^ƒZƒbƒg—p
+	//ã‚¹ãƒ­ãƒƒãƒˆãƒ‡ãƒ¼ã‚¿ã‚»ãƒƒãƒˆç”¨
 	void SetSlotData(const FSlotView& Data);
-	//ƒAƒCƒRƒ“ƒXƒ^ƒCƒ‹ƒZƒbƒg—p
+	//ã‚¢ã‚¤ã‚³ãƒ³ã‚¹ã‚¿ã‚¤ãƒ«ã‚»ãƒƒãƒˆç”¨
 	void ApplyStyle(const USlotStyleAsset* Style);
 
 protected:

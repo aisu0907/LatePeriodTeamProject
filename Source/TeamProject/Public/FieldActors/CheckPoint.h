@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -42,7 +42,7 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<UStaticMeshComponent> CheckPointMesh;
 
-	//ƒRƒŠƒWƒ‡ƒ“
+	//ã‚³ãƒªã‚¸ãƒ§ãƒ³
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<UBoxComponent> CheckPointCollision;
 };

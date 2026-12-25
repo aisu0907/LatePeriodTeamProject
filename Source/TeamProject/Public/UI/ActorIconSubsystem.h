@@ -1,4 +1,4 @@
-// ActorIconSubsystem.h
+ï»¿// ActorIconSubsystem.h
 #pragma once
 
 #include "CoreMinimal.h"
@@ -14,23 +14,23 @@ class UActorIconSubsystem : public UWorldSubsystem
 {
     GENERATED_BODY()
 public:
-    // “¯‚¶ƒNƒ‰ƒX‚È‚çƒLƒƒƒbƒVƒ…‚ğ•Ô‚·
+    // åŒã˜ã‚¯ãƒ©ã‚¹ãªã‚‰ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã‚’è¿”ã™
     UTextureRenderTarget2D* GetIcon(TSubclassOf<AActor> ActorClass);
 
 private:
-    //ƒJƒƒ‰¶¬—pŠÖ”
+    //ã‚«ãƒ¡ãƒ©ç”Ÿæˆç”¨é–¢æ•°
     void EnsureCapture();
 
-    //B‰eÏ‚İƒAƒCƒRƒ“
+    //æ’®å½±æ¸ˆã¿ã‚¢ã‚¤ã‚³ãƒ³
     UPROPERTY() TMap<TSubclassOf<AActor>, TObjectPtr<UTextureRenderTarget2D>> Cache;
     
-    //B‰e—pƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚¹‚é‚½‚ß‚ÌƒAƒNƒ^[
+    //æ’®å½±ç”¨ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä¹—ã›ã‚‹ãŸã‚ã®ã‚¢ã‚¯ã‚¿ãƒ¼
     UPROPERTY() TObjectPtr<AActor> CaptureHolder;
 
-    //ƒAƒNƒ^[‚ğB‰e‚µ‚ÄƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚É•`‚­ƒJƒƒ‰
+    //ã‚¢ã‚¯ã‚¿ãƒ¼ã‚’æ’®å½±ã—ã¦ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã«æãã‚«ãƒ¡ãƒ©
     UPROPERTY() TObjectPtr<USceneCaptureComponent2D> Capture;
 
-    //B‰e—pƒ‰ƒCƒg
+    //æ’®å½±ç”¨ãƒ©ã‚¤ãƒˆ
     UPROPERTY()
     TObjectPtr<ADirectionalLight> CaptureLight;
 

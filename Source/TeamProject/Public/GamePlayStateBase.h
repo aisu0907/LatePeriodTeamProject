@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -6,7 +6,7 @@
 #include "GameFramework/GameState.h"
 #include "GamePlayStateBase.generated.h"
 
-//ƒtƒF[ƒYŠÇ——p
+//ãƒ•ã‚§ãƒ¼ã‚ºç®¡ç†ç”¨
 UENUM(BlueprintType)
 enum class EGamePhase : uint8
 {
@@ -24,28 +24,28 @@ public:
 
 	AGamePlayStateBase();
 
-	//Stateæ“¾—p
+	//Stateå–å¾—ç”¨
 	static AGamePlayStateBase* GetState(const UObject* WorldContext);
 
-	//ƒtƒF[ƒYæ“¾—p
+	//ãƒ•ã‚§ãƒ¼ã‚ºå–å¾—ç”¨
 	UFUNCTION(BlueprintPure)
 	EGamePhase GetPhase() const { return Phase; }
 
-	//ƒtƒF[ƒY•ÏX—p
+	//ãƒ•ã‚§ãƒ¼ã‚ºå¤‰æ›´ç”¨
 	void SetPhase(EGamePhase NewPhase);
 
-	//Trap ƒtƒF[ƒY‚Ìc‚è•b”
+	//Trap ãƒ•ã‚§ãƒ¼ã‚ºã®æ®‹ã‚Šç§’æ•°
 	UFUNCTION()
 	float GetTrapRemainingTime() const;
 
-	//------------------Ÿ—˜”-------------------
+	//------------------å‹åˆ©æ•°-------------------
 	
-	//ƒvƒŒƒCƒ„[Ÿ—˜”æ“¾—p
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å‹åˆ©æ•°å–å¾—ç”¨
 	int32 GetPlayerWin(int32 PlayerIndex) const;
 
-	//ƒvƒŒƒCƒ„[Ÿ—˜”‰ÁZ—p
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å‹åˆ©æ•°åŠ ç®—ç”¨
 	void AddPlayerWin(int32 PlayerIndex);
-	//Ÿ—˜”ƒŠƒZƒbƒg—p
+	//å‹åˆ©æ•°ãƒªã‚»ãƒƒãƒˆç”¨
 	void ResetPlayerWins();
 
 	//--------------------------------------------
@@ -53,12 +53,12 @@ public:
 
 private:
 
-	//ƒvƒŒƒCƒ„[‚ÌŸ—˜”
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‹åˆ©æ•°
 	UPROPERTY(VisibleAnywhere, Category = "PlayerWin")
 	TArray<int32> PlayerWin;
 
 	float PhaseEndTime = 0.f;
-	//Œ»İƒtƒF[ƒY
+	//ç¾åœ¨ãƒ•ã‚§ãƒ¼ã‚º
 	EGamePhase Phase = EGamePhase::Trap;
 
 };

@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #include "UI/Slot/SlotWidget.h"
 #include "UI/Slot/SlotStyleAsset.h"
@@ -9,16 +9,16 @@ void USlotWidget::SetSlotData(const FSlotView& Data)
 {
     if (Data.IsEmpty())
     {
-        SetVisibility(ESlateVisibility::Hidden);   // ” ‚²‚ÆÁ‚·(êŠ‚ÍŽc‚é)
+        SetVisibility(ESlateVisibility::Hidden);   // ç®±ã”ã¨æ¶ˆã™(å ´æ‰€ã¯æ®‹ã‚‹)
         return;
     }
 
     SetVisibility(ESlateVisibility::HitTestInvisible);
-    IconImage->SetBrushResourceObject(Data.Icon); //•\Ž¦‚·‚éƒf[ƒ^ƒZƒbƒg
+    IconImage->SetBrushResourceObject(Data.Icon); //è¡¨ç¤ºã™ã‚‹ãƒ‡ãƒ¼ã‚¿ã‚»ãƒƒãƒˆ
 }
 
 void USlotWidget::ApplyStyle(const USlotStyleAsset* Style)
 {
     if (!Style) return;
-    FrameImage->SetBrush(Style->FrameBrush); //ƒXƒ^ƒCƒ‹ƒZƒbƒg
+    FrameImage->SetBrush(Style->FrameBrush); //ã‚¹ã‚¿ã‚¤ãƒ«ã‚»ãƒƒãƒˆ
 }

@@ -1,4 +1,4 @@
-// TrapSelectorPresenter.cpp
+ï»¿// TrapSelectorPresenter.cpp
 #include "UI/TrapSelectorPresenter.h"
 #include "Trap/TrapPlacementComponent.h"
 #include "Trap/TrapBase.h"
@@ -13,7 +13,7 @@ void UTrapSelectorPresenter::Init(UTrapPlacementComponent* InPlacement, UTrapPan
 
     if (!Placement || !Panel) { return; }
 
-    // ‘Sƒgƒ‰ƒbƒv‚ÌƒAƒCƒRƒ“‚ğæ‚ÉB‰e
+    // å…¨ãƒˆãƒ©ãƒƒãƒ—ã®ã‚¢ã‚¤ã‚³ãƒ³ã‚’å…ˆã«æ’®å½±
     Icons.Reset();
     Names.Reset();
 
@@ -23,10 +23,10 @@ void UTrapSelectorPresenter::Init(UTrapPlacementComponent* InPlacement, UTrapPan
         {
             for (const TSubclassOf<ATrapBase>& TrapClass : Placement->GetTrapList())
             {
-                //ƒAƒCƒRƒ“B‰e
+                //ã‚¢ã‚¤ã‚³ãƒ³æ’®å½±
                 Icons.Add(Sub->GetIcon(TrapClass));
 
-                // –¼‘O(CDO‚©‚ç“Ç‚Ş‚Ì‚ÅƒXƒ|[ƒ“•s—v)
+                // åå‰(CDOã‹ã‚‰èª­ã‚€ã®ã§ã‚¹ãƒãƒ¼ãƒ³ä¸è¦)
                 const ATrapBase* CDO = TrapClass ? GetDefault<ATrapBase>(TrapClass) : nullptr;
                 Names.Add(CDO ? CDO->GetTrapName() : FText::GetEmpty());
             }
@@ -35,21 +35,21 @@ void UTrapSelectorPresenter::Init(UTrapPlacementComponent* InPlacement, UTrapPan
 
     Placement->OnSelectionChanged.AddUObject(this, &UTrapSelectorPresenter::Refresh);
     
-    //‰Šú•\¦
-    Refresh(Placement->GetSelectedIndex());   //ƒgƒ‰ƒbƒvƒXƒƒbƒg
-    Panel->PlaceCountRefresh(PlaceCount); //İ’u‰Â”\”
+    //åˆæœŸè¡¨ç¤º
+    Refresh(Placement->GetSelectedIndex());   //ãƒˆãƒ©ãƒƒãƒ—ã‚¹ãƒ­ãƒƒãƒˆ
+    Panel->PlaceCountRefresh(PlaceCount); //è¨­ç½®å¯èƒ½æ•°
 }
 
 void UTrapSelectorPresenter::Shutdown()
 {
     if (Placement)
     {
-        //“o˜^‚ğŠO‚·
+        //ç™»éŒ²ã‚’å¤–ã™
         Placement->OnSelectionChanged.RemoveAll(this);
     }
 }
 
-//ƒgƒ‰ƒbƒvUI‰Šú•\¦
+//ãƒˆãƒ©ãƒƒãƒ—UIåˆæœŸè¡¨ç¤º
 void UTrapSelectorPresenter::Refresh(int32 SelectedIndex)
 {
     if (!Placement || !Panel) { return; }
@@ -57,7 +57,7 @@ void UTrapSelectorPresenter::Refresh(int32 SelectedIndex)
     const FSlotView Empty;
     const int32 Num = Placement->GetTrapList().Num();
 
-    //ƒgƒ‰ƒbƒv‚ª‚È‚¢ê‡
+    //ãƒˆãƒ©ãƒƒãƒ—ãŒãªã„å ´åˆ
     if (Num == 0)
     {
         Panel->TrapSlotRefresh(Empty, Empty, Empty, FText::GetEmpty());
@@ -67,11 +67,11 @@ void UTrapSelectorPresenter::Refresh(int32 SelectedIndex)
     const int32 Prev = (SelectedIndex - 1 + Num) % Num;
     const int32 Next = (SelectedIndex + 1) % Num;
 
-    // 1ŒÂ: ’†‰›‚Ì‚İ / 2ŒÂ: ’†‰›+‰E / 3ŒÂˆÈã: 3‚Â•\¦
+    // 1å€‹: ä¸­å¤®ã®ã¿ / 2å€‹: ä¸­å¤®+å³ / 3å€‹ä»¥ä¸Š: 3ã¤è¡¨ç¤º
     const bool bShowPrev = (Num >= 3);
     const bool bShowNext = (Num >= 2);
 
-    //ƒgƒ‰ƒbƒvƒXƒƒbƒg•\¦
+    //ãƒˆãƒ©ãƒƒãƒ—ã‚¹ãƒ­ãƒƒãƒˆè¡¨ç¤º
     Panel->TrapSlotRefresh(
         bShowPrev ? MakeSlotView(Prev) : Empty,
         MakeSlotView(SelectedIndex),
@@ -86,7 +86,7 @@ FSlotView UTrapSelectorPresenter::MakeSlotView(int32 Index) const
     FSlotView V;
     if (Icons.IsValidIndex(Index))
     {
-        //‰æ‘œ‚ğ“ü‚ê‚é
+        //ç”»åƒã‚’å…¥ã‚Œã‚‹
         V.Icon = Icons[Index];
     }
     return V;

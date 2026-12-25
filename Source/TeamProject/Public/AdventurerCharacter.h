@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 //AdventurerCharacter.h
 
 #pragma once
@@ -12,16 +12,16 @@ class USpringArmComponent;
 class UCameraComponent;
 class UInputMappingContext;
 class UInputAction;
-class UTrapPlacementComponent; //ƒgƒ‰ƒbƒvİ’uComp
-class ATrapBase; //ƒgƒ‰ƒbƒvƒx[ƒX
-class APickUpItem; //ƒAƒCƒeƒ€
-class UAnimSequence; //ƒAƒjƒ[ƒVƒ‡ƒ“
+class UTrapPlacementComponent; //ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®Comp
+class ATrapBase; //ãƒˆãƒ©ãƒƒãƒ—ãƒ™ãƒ¼ã‚¹
+class APickUpItem; //ã‚¢ã‚¤ãƒ†ãƒ 
+class UAnimSequence; //ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 class AGamePlayModeBase; 
 class UMainHUDWidget;
 class UTrapSelectorPresenter;
 class UTrapPanelWidget;
 
-//ƒvƒŒƒCƒ„[‚Ìó‘ÔŠÇ——p
+//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®çŠ¶æ…‹ç®¡ç†ç”¨
 UENUM(BlueprintType)
 enum class EAdventurerState : uint8
 {
@@ -39,7 +39,7 @@ public:
 	// Sets default values for this character's properties
 	AAdventurerCharacter();
 
-    // ŠO•”‚©‚ç‚ÌƒvƒŒƒCƒ„[‚Ìó‘ÔQÆ
+    // å¤–éƒ¨ã‹ã‚‰ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®çŠ¶æ…‹å‚ç…§
     UFUNCTION(BlueprintPure, Category = "Player")
     EAdventurerState GetAdventurerState() const { return AdventurerState; }
 
@@ -52,14 +52,14 @@ public:
     // Called to bind functionality to input
     virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
-    // è‚É‚Á‚Ä‚¢‚éƒAƒCƒeƒ€
+    // æ‰‹ã«æŒã£ã¦ã„ã‚‹ã‚¢ã‚¤ãƒ†ãƒ 
     UPROPERTY()
     APickUpItem* HeldItem = nullptr;
 
-    // ƒoƒtŒø‰Ê‚ª‚ ‚é‚©
+    // ãƒãƒ•åŠ¹æœãŒã‚ã‚‹ã‹
     bool bBuffActive = false;
 
-    // ƒAƒjƒ[ƒVƒ‡ƒ“
+    // ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
     UPROPERTY(EditAnywhere, Category = "Animation")
     TObjectPtr<UAnimSequence> IdleAnim;
 
@@ -69,15 +69,15 @@ public:
     UPROPERTY(EditAnywhere, Category = "Animation")
     TObjectPtr<UAnimSequence> JumpAnim;
 
-    // ƒgƒ‰ƒbƒv‚É“–‚½‚Á‚½‚çƒŠƒXƒ|[ƒ“
+    // ãƒˆãƒ©ãƒƒãƒ—ã«å½“ãŸã£ãŸã‚‰ãƒªã‚¹ãƒãƒ¼ãƒ³
     UFUNCTION(BlueprintCallable, Category = "Player")
     void RespawnAtStart();
 
-    // ƒvƒŒƒCƒ„[‚ÌˆÊ’uƒŠƒZƒbƒg—p
+    // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ãƒªã‚»ãƒƒãƒˆç”¨
     UFUNCTION(BlueprintCallable, Category = "Player")
     void PlayerReset(EAdventurerState NewState);
 
-    // ƒvƒŒƒCƒ„[‚Ìó‘Ô•ÏX—p
+    // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®çŠ¶æ…‹å¤‰æ›´ç”¨
     UFUNCTION(BlueprintCallable, Category = "Player")
     void ChangeState(EAdventurerState NewState);
 
@@ -85,12 +85,12 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-    // ƒRƒ“ƒgƒ[ƒ‰[ÚG
+    // ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼æ¥è§¦æ™‚
     virtual void PossessedBy(AController* NewController) override;
 
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
     
-    // ÚGˆ—
+    // æ¥è§¦æ™‚å‡¦ç†
     UFUNCTION()
     void OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
         UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
@@ -101,137 +101,137 @@ private:
 
 #pragma region InputFunction
 
-    // ˆÚ“®‘€ì
+    // ç§»å‹•æ“ä½œ
     UFUNCTION()
     void Move(const FInputActionValue& Value);
 
-    // ‹“_‘€ì
+    // è¦–ç‚¹æ“ä½œ
     UFUNCTION()
     void Look(const FInputActionValue& Value);
 
-    // ƒgƒ‰ƒbƒvİ’u‘€ì
+    // ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®æ“ä½œ
     UFUNCTION()
     void PlaceTrap();
 
-    // ƒgƒ‰ƒbƒv‰ñ“]‘€ì
+    // ãƒˆãƒ©ãƒƒãƒ—å›è»¢æ“ä½œ
     UFUNCTION()
     void TrapRotate();
 
-    // ƒgƒ‰ƒbƒvƒXƒƒbƒg‘€ì
+    // ãƒˆãƒ©ãƒƒãƒ—ã‚¹ãƒ­ãƒƒãƒˆæ“ä½œ
     UFUNCTION()
     void TrapSlotChange(const FInputActionValue& Value);
 
     UFUNCTION()
     void Cancel();
 
-    //phaseƒXƒLƒbƒv
+    //phaseã‚¹ã‚­ãƒƒãƒ—
     UFUNCTION()
     void PhaseSkip();
 
-    // ƒAƒCƒeƒ€g—pŠÖ”
+    // ã‚¢ã‚¤ãƒ†ãƒ ä½¿ç”¨é–¢æ•°
     UFUNCTION()
     void UseHeldItem();
 
-    //ˆÚ“®ŒnƒŠƒZƒbƒg—p
+    //ç§»å‹•ç³»ãƒªã‚»ãƒƒãƒˆç”¨
     void ResetMovementState(const FTransform& NewTransform);
 
 #pragma endregion InputFunction
 
-    //’Ç‰ÁƒRƒ“ƒ|[ƒlƒ“ƒg‚Ü‚Æ‚ß
+    //è¿½åŠ ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã¾ã¨ã‚
 #pragma region Component
-    //ƒJƒƒ‰ƒA[ƒ€ƒRƒ“ƒ|[ƒlƒ“ƒg
+    //ã‚«ãƒ¡ãƒ©ã‚¢ãƒ¼ãƒ ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
     UPROPERTY(VisibleAnywhere, Category = "Camera")
     USpringArmComponent* CameraBoom;
 
-    //ƒJƒƒ‰ƒRƒ“ƒ|[ƒlƒ“ƒg
+    //ã‚«ãƒ¡ãƒ©ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
     UPROPERTY(VisibleAnywhere, Category = "Camera")
     UCameraComponent* FollowCamera;
 
-    //ƒvƒŒƒCƒ„[‚ÌˆÚ“®ŠÇ——p
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç§»å‹•ç®¡ç†ç”¨
     UPROPERTY()
     UCharacterMovementComponent* MoveSetting;
 #pragma endregion Component
 
-    //ƒvƒŒƒCƒ„[IputAction‚Ü‚Æ‚ß
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼IputActionã¾ã¨ã‚
 #pragma region InputAction
 
-    //ƒCƒ“ƒvƒbƒgƒAƒNƒVƒ‡ƒ“ƒRƒ“ƒ|[ƒlƒ“ƒg
+    //ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputMappingContext* DefaultMappingContext;
 
-    //ˆÚ“®ƒAƒNƒVƒ‡ƒ“
+    //ç§»å‹•ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* MoveAction;
 
-    //ƒJƒƒ‰ƒAƒNƒVƒ‡ƒ“
+    //ã‚«ãƒ¡ãƒ©ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* LookAction;
 
-    //ƒWƒƒƒ“ƒvƒAƒNƒVƒ‡ƒ“
+    //ã‚¸ãƒ£ãƒ³ãƒ—ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* JumpAction;
 
-    //ƒAƒCƒeƒ€g—pƒAƒNƒVƒ‡ƒ“
+    //ã‚¢ã‚¤ãƒ†ãƒ ä½¿ç”¨ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* UseAction;
 
-    //ƒgƒ‰ƒbƒvİ’uƒAƒNƒVƒ‡ƒ“
+    //ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* PlaceTrapAction;
 
-    //ƒgƒ‰ƒbƒv‰ñ“]ƒAƒNƒVƒ‡ƒ“
+    //ãƒˆãƒ©ãƒƒãƒ—å›è»¢ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* TrapRotateAction;
 
-    //ƒLƒƒƒ“ƒZƒ‹ƒAƒNƒVƒ‡ƒ“
+    //ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* CancelAction;
 
-    //ƒgƒ‰ƒbƒvƒXƒƒbƒgƒ`ƒFƒ“ƒW
+    //ãƒˆãƒ©ãƒƒãƒ—ã‚¹ãƒ­ãƒƒãƒˆãƒã‚§ãƒ³ã‚¸
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* TrapSlotChangeAction;
 
 
-    //ƒgƒ‰ƒbƒvƒtƒF[ƒYƒXƒLƒbƒv
+    //ãƒˆãƒ©ãƒƒãƒ—ãƒ•ã‚§ãƒ¼ã‚ºã‚¹ã‚­ãƒƒãƒ—
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* PhaseSkipAction;
 
 
 #pragma endregion InputAction
 
-    //ƒLƒƒƒ‰ƒNƒ^[‚ÌƒXƒe[ƒ^ƒXİ’è
+    //ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹è¨­å®š
 #pragma region CharacterSetting
 
-    //ƒLƒƒƒ‰ƒNƒ^ˆÚ“®ƒXƒs[ƒh
+    //ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ç§»å‹•ã‚¹ãƒ”ãƒ¼ãƒ‰
     UPROPERTY(EditAnywhere, Category = "Character")
     float MoveSpeed = 0;
     
-    //ƒLƒƒƒ‰ƒNƒ^[‚Ì‹ó’†ƒRƒ“ƒgƒ[ƒ‹
+    //ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®ç©ºä¸­ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«
     UPROPERTY(EditAnywhere, Category = "Character")
     float AirControllPower = 0;
 
-    //ƒJƒƒ‰ƒA[ƒ€‹——£
+    //ã‚«ãƒ¡ãƒ©ã‚¢ãƒ¼ãƒ è·é›¢
     UPROPERTY(EditAnywhere, Category = "Camera")
     float DefaultArmLength = 400.f;
 
-    //ƒJƒƒ‰‚ÌˆÚ“®ƒXƒs[ƒh
+    //ã‚«ãƒ¡ãƒ©ã®ç§»å‹•ã‚¹ãƒ”ãƒ¼ãƒ‰
     UPROPERTY(EditAnywhere, Category = "Camera")
     float CameraSpeed = 0;
     
-    //‰ŠúˆÊ’u
+    //åˆæœŸä½ç½®
     UPROPERTY(VisibleAnywhere)
     FTransform StartTransform;
 
-    //ƒŠƒXƒ|[ƒ“ˆÊ’u
+    //ãƒªã‚¹ãƒãƒ¼ãƒ³ä½ç½®
     UPROPERTY(VisibleAnywhere)
     FTransform SpawnTransform;
 
-    //ƒvƒŒƒCƒ„[‚Ìƒgƒ‰ƒbƒvİ’u‰ñ”
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®å›æ•°
     UPROPERTY(EditAnywhere, Category = "Trap")
     int32 TrapPlaceCount = 5;
 
 
-    //ƒvƒŒƒCƒ„[‚Ìó‘ÔƒŠƒZƒbƒg
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®çŠ¶æ…‹ãƒªã‚»ãƒƒãƒˆ
     UPROPERTY(EditAnywhere, Category = "Character")
     EAdventurerState AdventurerState = EAdventurerState::TrapMode;
 
@@ -253,17 +253,17 @@ private:
     UPROPERTY()
     TObjectPtr<UTrapPanelWidget> TrapPanel;
 
-    //ƒQ[ƒ€ƒ‚[ƒhƒNƒ‰ƒX
+    //ã‚²ãƒ¼ãƒ ãƒ¢ãƒ¼ãƒ‰ã‚¯ãƒ©ã‚¹
     UPROPERTY()
     TObjectPtr<AGamePlayModeBase> GamePlayMode; 
 
-    //ƒAƒjƒ[ƒVƒ‡ƒ“
+    //ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
     UPROPERTY()
     TObjectPtr<UAnimSequence>CurrentAnim;
 
     UPROPERTY(VisibleAnywhere)
     int32 PlayerIndex = INDEX_NONE;
 
-    //UI‰Šú‰»
+    //UIåˆæœŸåŒ–
     void SetupHUD();
 };

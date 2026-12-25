@@ -1,4 +1,4 @@
-// MainHUDWidget.h
+ï»¿// MainHUDWidget.h
 
 #pragma once
 
@@ -15,11 +15,11 @@ class UMainHUDWidget : public UUserWidget
 {
     GENERATED_BODY()
 public:
-    //ƒgƒ‰ƒbƒvƒpƒlƒ‹æ“¾—p
+    //ãƒˆãƒ©ãƒƒãƒ—ãƒ‘ãƒãƒ«å–å¾—ç”¨
     UTrapPanelWidget* GetTrapPanel() const { return TrapPanel; }
 
 private:
-    //ƒgƒ‰ƒbƒvUI
+    //ãƒˆãƒ©ãƒƒãƒ—UI
     UPROPERTY(meta = (BindWidget)) 
     TObjectPtr <UTrapPanelWidget> TrapPanel;
 };

@@ -1,20 +1,20 @@
-// SlotSelectorTypes.h
+ï»¿// SlotSelectorTypes.h
 #pragma once
 
 #include "CoreMinimal.h"
 #include "Engine/Texture.h"
-#include "SlotSelectorTypes.generated.h"   // •K‚¸ÅŒã‚Ìinclude
+#include "SlotSelectorTypes.generated.h"   // å¿…ãšæœ€å¾Œã®include
 
-// UI‚É“n‚·•\¦ê—pƒf[ƒ^(1ƒuƒƒbƒN•ª)Bƒgƒ‰ƒbƒv‚Å‚àƒAƒCƒeƒ€‚Å‚à‹¤’Ê‚Åg‚¤
+// UIã«æ¸¡ã™è¡¨ç¤ºå°‚ç”¨ãƒ‡ãƒ¼ã‚¿(1ãƒ–ãƒ­ãƒƒã‚¯åˆ†)ã€‚ãƒˆãƒ©ãƒƒãƒ—ã§ã‚‚ã‚¢ã‚¤ãƒ†ãƒ ã§ã‚‚å…±é€šã§ä½¿ã†
 USTRUCT(BlueprintType)
 struct FSlotView
 {
     GENERATED_BODY()
 
-    // Texture2D ‚à RenderTarget ‚à“ü‚ê‚ç‚ê‚é‚æ‚¤ UTexture ‚É‚µ‚Ä‚¢‚é
+    // Texture2D ã‚‚ RenderTarget ã‚‚å…¥ã‚Œã‚‰ã‚Œã‚‹ã‚ˆã† UTexture ã«ã—ã¦ã„ã‚‹
     UPROPERTY(BlueprintReadWrite)
     TObjectPtr<UTexture> Icon = nullptr;
 
-    //‹óƒ`ƒFƒbƒN
+    //ç©ºãƒã‚§ãƒƒã‚¯
     bool IsEmpty() const { return Icon == nullptr; }
 };

@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 //AudioHelper.h
 
 #pragma once
@@ -11,16 +11,16 @@ class USoundBase;
 
 namespace Audio
 {
-    // ƒŒƒxƒ‹‘S‘Ì‚É–Â‚ç‚·(‹¤’Ê‰¹)
+    // ãƒ¬ãƒ™ãƒ«å…¨ä½“ã«é³´ã‚‰ã™(å…±é€šéŸ³)
     void PlaySE2D(const UObject* WorldContext, FGameplayTag Tag);
-    // ƒAƒNƒ^[‚©‚ç–Â‚ç‚·(‹¤’Ê‰¹)
+    // ã‚¢ã‚¯ã‚¿ãƒ¼ã‹ã‚‰é³´ã‚‰ã™(å…±é€šéŸ³)
     void PlaySEAtLocation(const UObject* WorldContext, FGameplayTag Tag, FVector Location);
-    // BGMÄ¶—p
+    // BGMå†ç”Ÿç”¨
     void PlayBGM(const UObject* WorldContext, FGameplayTag Tag);
-    // BGM’â~—p
+    // BGMåœæ­¢ç”¨
     void StopBGM(const UObject* WorldContext, float FadeOutTime = 1.0f);
-    // ƒŒƒxƒ‹‘S‘Ì‚É–Â‚ç‚·(ƒAƒNƒ^[ŒÅ—L‰¹)
+    // ãƒ¬ãƒ™ãƒ«å…¨ä½“ã«é³´ã‚‰ã™(ã‚¢ã‚¯ã‚¿ãƒ¼å›ºæœ‰éŸ³)
     void PlaySoundDirect(const UObject* WorldContext, USoundBase* Sound, FVector Location, float Volume = 1.f);
-    // ƒAƒNƒ^[‚©‚ç–Â‚ç‚·(ƒAƒNƒ^[ŒÅ—L‰¹)
+    // ã‚¢ã‚¯ã‚¿ãƒ¼ã‹ã‚‰é³´ã‚‰ã™(ã‚¢ã‚¯ã‚¿ãƒ¼å›ºæœ‰éŸ³)
     void PlaySoundDirect2D(const UObject* WorldContext, USoundBase* Sound, float Volume = 1.f);
 }

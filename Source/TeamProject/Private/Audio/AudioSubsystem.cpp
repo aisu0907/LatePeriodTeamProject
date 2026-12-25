@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 //AudioSubsystem.cpp
 
 #include "Audio/AudioSubsystem.h"
@@ -45,16 +45,16 @@ void UAudioSubsystem::UnregisterAudioData(UAudioDataAsset* Data)
     {
         SoundMap.Remove(Pair.Key);
     }
-    LoadHandles.Remove(Data);   // ƒnƒ“ƒhƒ‹‰ğ•ú‚ÅƒAƒ“ƒ[ƒh‘ÎÛ‚É
+    LoadHandles.Remove(Data);   // ãƒãƒ³ãƒ‰ãƒ«è§£æ”¾ã§ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰å¯¾è±¡ã«
 }
 
 USoundBase* UAudioSubsystem::ResolveSound(const FGameplayTag& Tag, float& OutVolume) const
 {
-    //w’èƒ^ƒO‚Ìƒf[ƒ^‚ª‚ ‚Á‚½‚ç
+    //æŒ‡å®šã‚¿ã‚°ã®ãƒ‡ãƒ¼ã‚¿ãŒã‚ã£ãŸã‚‰
     if (const FSoundEntry* Entry = SoundMap.Find(Tag))
     {
-        OutVolume = Entry->VolumeMultiplier; // ‰¹—Ê‚ğæ“¾
-        return Entry->Sound.Get();   // ƒ[ƒh‘O‚È‚çnullptr
+        OutVolume = Entry->VolumeMultiplier; // éŸ³é‡ã‚’å–å¾—
+        return Entry->Sound.Get();   // ãƒ­ãƒ¼ãƒ‰å‰ãªã‚‰nullptr
     }
     UE_LOG(LogTemp, Warning, TEXT("Sound not found: %s"), *Tag.ToString());
     return nullptr;
@@ -64,10 +64,10 @@ void UAudioSubsystem::PlaySE2D(FGameplayTag Tag)
 {
     float Vol = 1.f;
 
-    //ƒTƒEƒ“ƒhƒf[ƒ^‚ğæ“¾‚Å‚«‚½‚ç
+    //ã‚µã‚¦ãƒ³ãƒ‰ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã§ããŸã‚‰
     if (USoundBase* S = ResolveSound(Tag, Vol))
     {
-        //‰¹‚ğ–Â‚ç‚·
+        //éŸ³ã‚’é³´ã‚‰ã™
         UGameplayStatics::PlaySound2D(GetWorld(), S, Vol);
     }
 }
@@ -76,17 +76,17 @@ void UAudioSubsystem::PlaySEAtLocation(FGameplayTag Tag, FVector Location)
 {
     float Vol = 1.f;
 
-    //ƒTƒEƒ“ƒhƒf[ƒ^‚ğæ“¾‚Å‚«‚½‚ç
+    //ã‚µã‚¦ãƒ³ãƒ‰ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã§ããŸã‚‰
     if (USoundBase* S = ResolveSound(Tag, Vol))
     {
-        //‰¹‚ğ–Â‚ç‚·
+        //éŸ³ã‚’é³´ã‚‰ã™
         UGameplayStatics::PlaySoundAtLocation(GetWorld(), S, Location, Vol);
     }
 }
 
 void UAudioSubsystem::PlayBGM(FGameplayTag Tag)
 {
-    //Ä¶‚µ‚Ä‚é‹È‚Æ“¯‚¶ê‡
+    //å†ç”Ÿã—ã¦ã‚‹æ›²ã¨åŒã˜å ´åˆ
     if (Tag == CurrentBGMTag && BGMComponent && BGMComponent->IsPlaying())
     {
         return;
@@ -94,49 +94,49 @@ void UAudioSubsystem::PlayBGM(FGameplayTag Tag)
 
     float Vol = 1.f;
 
-    //ƒTƒEƒ“ƒhƒf[ƒ^‚ğæ“¾
+    //ã‚µã‚¦ãƒ³ãƒ‰ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—
     USoundBase* S = ResolveSound(Tag, Vol);
-    //æ“¾o—ˆ‚Ä‚¢‚È‚©‚Á‚½‚ç
+    //å–å¾—å‡ºæ¥ã¦ã„ãªã‹ã£ãŸã‚‰
     if (!S) return;
 
-    //Ä¶’†‚Ì‹È‚ğ‚ä‚Á‚­‚èÁ‚·
+    //å†ç”Ÿä¸­ã®æ›²ã‚’ã‚†ã£ãã‚Šæ¶ˆã™
     if (BGMComponent) { BGMComponent->FadeOut(0.5f, 0.f); }
     BGMComponent = UGameplayStatics::SpawnSound2D(GetWorld(), S, Vol);
-    //Ä¶—\’è‚Ì‹È‚ğ‚ä‚Á‚­‚è‚Â‚¯‚é
+    //å†ç”Ÿäºˆå®šã®æ›²ã‚’ã‚†ã£ãã‚Šã¤ã‘ã‚‹
     if (BGMComponent) { BGMComponent->FadeIn(0.5f, 1.f); }
 
-    //Ä¶’†‚ÌBGM‚ğ•Û‘¶
+    //å†ç”Ÿä¸­ã®BGMã‚’ä¿å­˜
     CurrentBGMTag = Tag;
 }
 
 void UAudioSubsystem::StopBGM(float FadeOutTime)
 {
-    //‘¦’â~
+    //å³åœæ­¢
     if (BGMComponent) { BGMComponent->FadeOut(FadeOutTime, 0.f); }
 }
 
 //void UAudioSubsystem::PlaySoundDirect(USoundBase* Sound, FVector Location, float Volume)
 //{
-//    //‰¹‚ª‚ ‚Á‚½ê‡
+//    //éŸ³ãŒã‚ã£ãŸå ´åˆ
 //    if (!Sound) return;
-//    //‰¹‚ğ–Â‚ç‚·
+//    //éŸ³ã‚’é³´ã‚‰ã™
 //    UGameplayStatics::PlaySoundAtLocation(GetWorld(), Sound, Location, Volume);
 //}
 //
 //void UAudioSubsystem::PlaySoundDirect2D(USoundBase* Sound, float Volume)
 //{
-//    //‰¹‚ª‚ ‚Á‚½ê‡
+//    //éŸ³ãŒã‚ã£ãŸå ´åˆ
 //    if (!Sound) return;
-//    //‰¹‚ğ–Â‚ç‚·
+//    //éŸ³ã‚’é³´ã‚‰ã™
 //    UGameplayStatics::PlaySound2D(GetWorld(), Sound, Volume);
 //}
 
 UAudioSubsystem* UAudioSubsystem::Get(const UObject* WorldContext)
 {
-    //ƒŒƒxƒ‹‚ªæ“¾o—ˆ‚È‚¢ê‡
+    //ãƒ¬ãƒ™ãƒ«ãŒå–å¾—å‡ºæ¥ãªã„å ´åˆ
     if (!WorldContext) return nullptr;
 
-    // ê—pƒT[ƒo[‚Å‚Í‰¹‚ğ–Â‚ç‚³‚È‚¢
+    // å°‚ç”¨ã‚µãƒ¼ãƒãƒ¼ã§ã¯éŸ³ã‚’é³´ã‚‰ã•ãªã„
     if (IsRunningDedicatedServer()) return nullptr;
 
     const UGameInstance* GI = UGameplayStatics::GetGameInstance(WorldContext);

@@ -1,4 +1,4 @@
-// Private/Audio/AudioTags.cpp
+﻿// Private/Audio/AudioTags.cpp
 #include "Audio/AudioTags.h"
 
 namespace AudioTags

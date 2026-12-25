@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -18,29 +18,29 @@ class TEAMPROJECT_API UTrapPanelWidget : public UUserWidget
 	
 public:
 
-	//ƒgƒ‰ƒbƒvƒXƒƒbƒg•\¦XV
+	//ãƒˆãƒ©ãƒƒãƒ—ã‚¹ãƒ­ãƒƒãƒˆè¡¨ç¤ºæ›´æ–°
 	void TrapSlotRefresh(const FSlotView& Prev,
 		const FSlotView& Current,
 		const FSlotView& Next,
 		const FText& Name);
 
-	//ƒgƒ‰ƒbƒv‚ÌƒJƒEƒ“ƒg•\¦XV—p
+	//ãƒˆãƒ©ãƒƒãƒ—ã®ã‚«ã‚¦ãƒ³ãƒˆè¡¨ç¤ºæ›´æ–°ç”¨
 	void PlaceCountRefresh(int32 PlaceCount);
 
-	//•\¦/”ñ•\¦Ø‚è‘Ö‚¦
+	//è¡¨ç¤º/éè¡¨ç¤ºåˆ‡ã‚Šæ›¿ãˆ
 	void SetPanelVisible(bool bVisible);
 
 private:
 
-	//ƒgƒ‰ƒbƒvUI
+	//ãƒˆãƒ©ãƒƒãƒ—UI
 	UPROPERTY(meta = (BindWidget)) 
 	TObjectPtr<USlotSelectorWidget> TrapSelector;
 
-	//ƒgƒ‰ƒbƒv‚Ì–¼‘O
+	//ãƒˆãƒ©ãƒƒãƒ—ã®åå‰
 	UPROPERTY(meta = (BindWidgetOptional)) 
 	TObjectPtr<UTextBlock> TrapNameText;
 
-	//c‚èİ’u‰ñ”
+	//æ®‹ã‚Šè¨­ç½®å›æ•°
 	UPROPERTY(meta = (BindWidgetOptional)) 
 	TObjectPtr<UTextBlock> TrapPlaceCountText;
 };

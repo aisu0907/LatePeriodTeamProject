@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 // AudioSubsystem.h
 
 #pragma once
@@ -19,53 +19,53 @@ class TEAMPROJECT_API UAudioSubsystem : public UGameInstanceSubsystem
 	GENERATED_BODY()
 
 public:
-    // Subsystemæ“¾
+    // Subsystemå–å¾—
     static UAudioSubsystem* Get(const UObject* WorldContext);
 
-    // ---- ƒf[ƒ^“o˜^(ƒXƒe[ƒWŠJn/I—¹‚ÉŒÄ‚Ô) ----
-    //ƒTƒEƒ“ƒhƒf[ƒ^ƒ[ƒh
+    // ---- ãƒ‡ãƒ¼ã‚¿ç™»éŒ²(ã‚¹ãƒ†ãƒ¼ã‚¸é–‹å§‹/çµ‚äº†æ™‚ã«å‘¼ã¶) ----
+    //ã‚µã‚¦ãƒ³ãƒ‰ãƒ‡ãƒ¼ã‚¿ãƒ­ãƒ¼ãƒ‰
     UFUNCTION(BlueprintCallable, Category = "Audio")
     void RegisterAudioData(UAudioDataAsset* Data);
-    //ƒTƒEƒ“ƒhƒf[ƒ^”jŠü
+    //ã‚µã‚¦ãƒ³ãƒ‰ãƒ‡ãƒ¼ã‚¿ç ´æ£„
     UFUNCTION(BlueprintCallable, Category = "Audio")
     void UnregisterAudioData(UAudioDataAsset* Data);
 	
-    // ---- ƒ^ƒOŒo—R(‹¤’Ê‰¹) ----
+    // ---- ã‚¿ã‚°çµŒç”±(å…±é€šéŸ³) ----
     
-    // ƒŒƒxƒ‹‘S‘Ì‚É–Â‚ç‚·(‹¤’Ê‰¹)
+    // ãƒ¬ãƒ™ãƒ«å…¨ä½“ã«é³´ã‚‰ã™(å…±é€šéŸ³)
     UFUNCTION(BlueprintCallable, Category = "Audio")
     void PlaySE2D(FGameplayTag Tag);
     
-    // ƒAƒNƒ^[‚©‚ç–Â‚ç‚·(‹¤’Ê‰¹)
+    // ã‚¢ã‚¯ã‚¿ãƒ¼ã‹ã‚‰é³´ã‚‰ã™(å…±é€šéŸ³)
     UFUNCTION(BlueprintCallable, Category = "Audio")
     void PlaySEAtLocation(FGameplayTag Tag, FVector Location);
 
-    // BGMÄ¶—p
+    // BGMå†ç”Ÿç”¨
     UFUNCTION(BlueprintCallable, Category = "Audio")
     void PlayBGM(FGameplayTag Tag);
 
-    // BGM’â~—p
+    // BGMåœæ­¢ç”¨
     UFUNCTION(BlueprintCallable, Category = "Audio")
     void StopBGM(float FadeOutTime = 1.0f);
 
-    // ---- ’¼Ú“n‚µ(ƒAƒNƒ^[ŒÅ—L‰¹) ----
+    // ---- ç›´æ¥æ¸¡ã—(ã‚¢ã‚¯ã‚¿ãƒ¼å›ºæœ‰éŸ³) ----
     
-    //// ƒŒƒxƒ‹‘S‘Ì‚É–Â‚ç‚·(ƒAƒNƒ^[ŒÅ—L‰¹)
+    //// ãƒ¬ãƒ™ãƒ«å…¨ä½“ã«é³´ã‚‰ã™(ã‚¢ã‚¯ã‚¿ãƒ¼å›ºæœ‰éŸ³)
     //UFUNCTION(BlueprintCallable, Category = "Audio")
     //void PlaySoundDirect(USoundBase* Sound, FVector Location, float Volume = 1.f);
 
-    //// ƒAƒNƒ^[‚©‚ç–Â‚ç‚·(ƒAƒNƒ^[ŒÅ—L‰¹)
+    //// ã‚¢ã‚¯ã‚¿ãƒ¼ã‹ã‚‰é³´ã‚‰ã™(ã‚¢ã‚¯ã‚¿ãƒ¼å›ºæœ‰éŸ³)
     //UFUNCTION(BlueprintCallable, Category = "Audio")
     //void PlaySoundDirect2D(USoundBase* Sound, float Volume = 1.f);
 
 private:
-    // ƒ[ƒhÏ‚İ‚È‚çSoundA–¢ƒ[ƒh‚È‚çnullptr‚ğ•Ô‚·
+    // ãƒ­ãƒ¼ãƒ‰æ¸ˆã¿ãªã‚‰Soundã€æœªãƒ­ãƒ¼ãƒ‰ãªã‚‰nullptrã‚’è¿”ã™
     USoundBase* ResolveSound(const FGameplayTag& Tag, float& OutVolume) const;
 
-    // ƒ}[ƒWÏ‚İƒLƒƒƒbƒVƒ…BÄ¶‚Í‚±‚±‚¾‚¯Œ©‚é
+    // ãƒãƒ¼ã‚¸æ¸ˆã¿ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã€‚å†ç”Ÿæ™‚ã¯ã“ã“ã ã‘è¦‹ã‚‹
     TMap<FGameplayTag, FSoundEntry> SoundMap;
 
-    // ƒnƒ“ƒhƒ‹‚ğ•Û‚µ‚Ä‚¢‚éŠÔ‚Í‰¹‚ªƒƒ‚ƒŠ‚Éc‚é
+    // ãƒãƒ³ãƒ‰ãƒ«ã‚’ä¿æŒã—ã¦ã„ã‚‹é–“ã¯éŸ³ãŒãƒ¡ãƒ¢ãƒªã«æ®‹ã‚‹
     TMap<TWeakObjectPtr<UAudioDataAsset>, TSharedPtr<FStreamableHandle>> LoadHandles;
 
     UPROPERTY()

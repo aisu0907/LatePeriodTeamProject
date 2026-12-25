@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 //AdventurerCharacter.cpp
 
 #include "AdventurerCharacter.h"
@@ -11,8 +11,8 @@
 #include "EnhancedInputSubsystems.h"
 #include "TimerManager.h"
 
-// ƒNƒ‰ƒX
-#include "FieldActors/PickUpItem.h" // ƒAƒCƒeƒ€
+// ã‚¯ãƒ©ã‚¹
+#include "FieldActors/PickUpItem.h" // ã‚¢ã‚¤ãƒ†ãƒ 
 #include "Trap/TrapPlacementComponent.h"
 #include "GamePlayModeBase.h"
 #include "FieldActors/Goal.h"
@@ -22,7 +22,7 @@
 #include "FieldActors/CheckPoint.h"
 #include "UI/TrapPanelWidget.h"
 #include "Audio/AudioHelper.h"
-// ƒAƒjƒ[ƒVƒ‡ƒ“
+// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 #include"Animation/AnimSequence.h"
 
 using enum EAdventurerState;
@@ -30,31 +30,31 @@ using enum EAdventurerState;
 // Sets default values
 AAdventurerCharacter::AAdventurerCharacter()
 {
-	// ƒAƒjƒ[ƒVƒ‡ƒ“
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	GetMesh()->SetAnimationMode(EAnimationMode::AnimationSingleNode);
 
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-	// ƒLƒƒƒ‰ƒNƒ^[‚ÌˆÚ“®ŠÇ——p
+	// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®ç§»å‹•ç®¡ç†ç”¨
 	MoveSetting = GetCharacterMovement();
 
-	// ƒLƒƒƒ‰ƒNƒ^[‚ªƒJƒƒ‰‚ÌŒü‚«‚ğŒü‚©‚È‚¢‚æ‚¤‚É
+	// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãŒã‚«ãƒ¡ãƒ©ã®å‘ãã‚’å‘ã‹ãªã„ã‚ˆã†ã«
 	bUseControllerRotationYaw = true; 
 	MoveSetting->bOrientRotationToMovement = false;
 
-	// ƒJƒƒ‰ƒRƒ“ƒ|[ƒlƒ“ƒg’Ç‰Á
+	// ã‚«ãƒ¡ãƒ©ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆè¿½åŠ 
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(GetCapsuleComponent());
-	// ƒJƒƒ‰İ’è
-	FollowCamera->SetRelativeLocation(FVector(0.f, 0.f, 64.f)); //–Ú‚Ì‚‚³
+	// ã‚«ãƒ¡ãƒ©è¨­å®š
+	FollowCamera->SetRelativeLocation(FVector(0.f, 0.f, 64.f)); //ç›®ã®é«˜ã•
 	FollowCamera->bUsePawnControlRotation = true;
-	FollowCamera->FieldOfView = 120.f; // ‹–ìŠp
+	FollowCamera->FieldOfView = 120.f; // è¦–é‡è§’
 
-	// ©•ª‚Ì‘SgƒƒbƒVƒ…‚ÍƒJƒƒ‰‚É‰f‚³‚È‚¢
+	// è‡ªåˆ†ã®å…¨èº«ãƒ¡ãƒƒã‚·ãƒ¥ã¯ã‚«ãƒ¡ãƒ©ã«æ˜ ã•ãªã„
 	GetMesh()->SetOwnerNoSee(true);
 
-	// TrapPlacementƒRƒ“ƒ|[ƒlƒ“ƒg
+	// TrapPlacementã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	TrapPlacement = CreateDefaultSubobject<UTrapPlacementComponent>(TEXT("TrapPlacementComp"));
 }
 
@@ -63,17 +63,17 @@ void AAdventurerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// GamePlayModeæ“¾
+	// GamePlayModeå–å¾—
 	GamePlayMode = GetWorld()->GetAuthGameMode<AGamePlayModeBase>();
 
-	// Overlap‚ğ“o˜^
+	// Overlapã‚’ç™»éŒ²
 	GetCapsuleComponent()->OnComponentBeginOverlap.AddDynamic(
 		this, &AAdventurerCharacter::OnOverlapBegin);
 
-	// ‰ŠúˆÊ’u‚ğ•Û‘¶
+	// åˆæœŸä½ç½®ã‚’ä¿å­˜
 	SpawnTransform = StartTransform = GetActorTransform();
 
-	// ƒvƒŒƒCƒ„[EƒJƒƒ‰‚ÌƒXƒe[ƒ^ƒXİ’è
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ»ã‚«ãƒ¡ãƒ©ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹è¨­å®š
 	MoveSetting->AirControl = AirControllPower;
 }
 
@@ -82,12 +82,12 @@ void AAdventurerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	// €–S’†‚ÍƒAƒjƒ‚ğØ‚è‘Ö‚¦‚È‚¢
+	// æ­»äº¡ä¸­ã¯ã‚¢ãƒ‹ãƒ¡ã‚’åˆ‡ã‚Šæ›¿ãˆãªã„
 	if (AdventurerState == Inoperable)
 		return;
 
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	UAnimSequence* Next = IdleAnim;
 	if (MoveSetting->IsFalling())
 	{
@@ -98,7 +98,7 @@ void AAdventurerCharacter::Tick(float DeltaTime)
 		Next = WalkAnim;
 	}
 
-	// •Ï‚í‚Á‚½‚¾‚¯Ä¶‚µ‚È‚¨‚·(•‘ƒtƒŒ[ƒ€ŒÄ‚Ô‚ÆÅ‰‚Å~‚Ü‚é)
+	// å¤‰ã‚ã£ãŸæ™‚ã ã‘å†ç”Ÿã—ãªãŠã™(èˆãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã¶ã¨æœ€åˆã§æ­¢ã¾ã‚‹)
 	if (Next && Next != CurrentAnim)
 	{
 		CurrentAnim = Next;
@@ -114,35 +114,35 @@ void AAdventurerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	
 	if (auto* EIC = Cast<UEnhancedInputComponent>(PlayerInputComponent))
 	{
-		// ˆÚ“®
+		// ç§»å‹•
 		EIC->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AAdventurerCharacter::Move);
-		// ƒWƒƒƒ“ƒv
+		// ã‚¸ãƒ£ãƒ³ãƒ—
 		EIC->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
 		EIC->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
-		// ƒJƒƒ‰‘€ì
+		// ã‚«ãƒ¡ãƒ©æ“ä½œ
 		EIC->BindAction(LookAction, ETriggerEvent::Triggered, this, &AAdventurerCharacter::Look);
-		// ƒgƒ‰ƒbƒvİ’u
+		// ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®
 		EIC->BindAction(PlaceTrapAction, ETriggerEvent::Started, this, &AAdventurerCharacter::PlaceTrap);
-		// ƒgƒ‰ƒbƒv‰ñ“]
+		// ãƒˆãƒ©ãƒƒãƒ—å›è»¢
 		EIC->BindAction(TrapRotateAction, ETriggerEvent::Started, this, &AAdventurerCharacter::TrapRotate);
-		// ƒgƒ‰ƒbƒvƒXƒƒbƒgƒ`ƒFƒ“ƒW
+		// ãƒˆãƒ©ãƒƒãƒ—ã‚¹ãƒ­ãƒƒãƒˆãƒã‚§ãƒ³ã‚¸
 		EIC->BindAction(TrapSlotChangeAction, ETriggerEvent::Triggered, this, &AAdventurerCharacter::TrapSlotChange);
-		// TrapPhaseƒXƒLƒbƒv—p
+		// TrapPhaseã‚¹ã‚­ãƒƒãƒ—ç”¨
 		EIC->BindAction(PhaseSkipAction, ETriggerEvent::Started, this, &AAdventurerCharacter::PhaseSkip);
 
-		// ƒAƒCƒeƒ€
+		// ã‚¢ã‚¤ãƒ†ãƒ 
 		EIC->BindAction(UseAction, ETriggerEvent::Started, this, &AAdventurerCharacter::UseHeldItem);
 	}
 }
 
-//ƒRƒ“ƒgƒ[ƒ‰[Ú‘±ˆ—
+//ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼æ¥ç¶šæ™‚å‡¦ç†
 void AAdventurerCharacter::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 
 	if (APlayerController* PC = Cast<APlayerController>(NewController))
 	{
-		// ƒ[ƒJƒ‹ƒvƒŒƒCƒ„[‚ÌƒCƒ“ƒfƒbƒNƒX(0, 1, ...)‚ğæ“¾
+		// ãƒ­ãƒ¼ã‚«ãƒ«ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹(0, 1, ...)ã‚’å–å¾—
 		if (const ULocalPlayer* LP = PC->GetLocalPlayer())
 		{
 			PlayerIndex = LP->GetLocalPlayerIndex();
@@ -160,29 +160,29 @@ void AAdventurerCharacter::PossessedBy(AController* NewController)
 	SetupHUD();
 }
 
-//ƒvƒŒƒCƒ„[UI¶¬
+//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼UIç”Ÿæˆ
 void AAdventurerCharacter::SetupHUD()
 {
-	if (MainHUD || !MainHUDClass) { return; }   // “ñd¶¬‚ğ–h‚®
+	if (MainHUD || !MainHUDClass) { return; }   // äºŒé‡ç”Ÿæˆã‚’é˜²ã
 
 	APlayerController* PC = GetController<APlayerController>();
 
 	if (!PC || !PC->IsLocalController()) { return; }
 
-	//UI¶¬
+	//UIç”Ÿæˆ
 	MainHUD = CreateWidget<UMainHUDWidget>(PC, MainHUDClass);
 	if (!MainHUD) { return; }
 
-	MainHUD->AddToPlayerScreen();   // ‰æ–Ê•ªŠ„‚Å‚àA‚»‚ÌƒvƒŒƒCƒ„[‚Ì‰æ–Ê‚Éo‚é
+	MainHUD->AddToPlayerScreen();   // ç”»é¢åˆ†å‰²ã§ã‚‚ã€ãã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç”»é¢ã«å‡ºã‚‹
 
 	if (TrapPlacement)
 	{
-		///ƒgƒ‰ƒbƒvUI¶¬
+		///ãƒˆãƒ©ãƒƒãƒ—UIç”Ÿæˆ
 		TrapPresenter = NewObject<UTrapSelectorPresenter>(this);
 		TrapPresenter->Init(TrapPlacement, MainHUD->GetTrapPanel(), TrapPlaceCount);
 	}
 
-	//ƒgƒ‰ƒbƒvƒpƒlƒ‹æ“¾
+	//ãƒˆãƒ©ãƒƒãƒ—ãƒ‘ãƒãƒ«å–å¾—
 	TrapPanel = MainHUD->GetTrapPanel();
 }
 
@@ -194,14 +194,14 @@ void AAdventurerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	Super::EndPlay(EndPlayReason);
 }
 
-//ÚGˆ—
+//æ¥è§¦æ™‚å‡¦ç†
 void AAdventurerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
 	bool bFromSweep, const FHitResult& SweepResult)
 {
 	if (AdventurerState != PlayMode) { return; }
 
-	//ƒS[ƒ‹‚ÉG‚ê‚Ä‚¢‚é
+	//ã‚´ãƒ¼ãƒ«ã«è§¦ã‚Œã¦ã„ã‚‹æ™‚
 	if (AGoal* Goal = Cast<AGoal>(OtherActor))
 	{
 		if (Goal->IgnorePlayerIndex != PlayerIndex)
@@ -210,7 +210,7 @@ void AAdventurerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, A
 		}
 	}
 
-	//ƒ`ƒFƒbƒNƒ|ƒCƒ“ƒg‚ÉG‚ê‚Ä‚¢‚é
+	//ãƒã‚§ãƒƒã‚¯ãƒã‚¤ãƒ³ãƒˆã«è§¦ã‚Œã¦ã„ã‚‹æ™‚
 	if (ACheckPoint* CheckPoint = Cast<ACheckPoint>(OtherActor))
 	{
 		if (CheckPoint->PlayerCheck(PlayerIndex))
@@ -249,14 +249,14 @@ void AAdventurerCharacter::PlaceTrap()
 {
 	if (AdventurerState != TrapMode) { return; }
 
-	// İ’u”‚ÌãŒÀƒ`ƒFƒbƒN
+	// è¨­ç½®æ•°ã®ä¸Šé™ãƒã‚§ãƒƒã‚¯
 	if (0 >= TrapPlaceCount)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Max Trap"));
 		return;
 	}
 
-	// İ’u‚É¬Œ÷‚µ‚½‚Æ‚«‚¾‚¯ƒJƒEƒ“ƒg‚ğ‘‚â‚·
+	// è¨­ç½®ã«æˆåŠŸã—ãŸã¨ãã ã‘ã‚«ã‚¦ãƒ³ãƒˆã‚’å¢—ã‚„ã™
 	if (TrapPlacement && TrapPlacement->PlaceTrap())
 	{
 		--TrapPlaceCount;
@@ -277,13 +277,13 @@ void AAdventurerCharacter::TrapSlotChange(const FInputActionValue& Value)
 	if (AdventurerState != TrapMode)
 		return;
 
-	// ”’l‚ğæ“¾
+	// æ•°å€¤ã‚’å–å¾—
 	const float Axis = Value.Get<float>();
 
-	// +-”»’è
+	// +-åˆ¤å®š
 	const int32 Dir = (Axis > 0.f) ? 1 : -1;
 
-	// TrapPlacement‚ª‚ ‚Á‚½ê‡
+	// TrapPlacementãŒã‚ã£ãŸå ´åˆ
 	if (TrapPlacement)
 	{
 		Audio::PlaySE2D(this, AudioTags::SE_UI_SlotChange);
@@ -296,7 +296,7 @@ void AAdventurerCharacter::UseHeldItem()
 	if (HeldItem&&!bBuffActive)
 	{
 		HeldItem->Use();
-		HeldItem = nullptr;//ˆê‰ñ‚«‚è
+		HeldItem = nullptr;//ä¸€å›ãã‚Š
 	}
 }
 
@@ -313,24 +313,24 @@ void AAdventurerCharacter::PhaseSkip()
 	}
 }
 
-//ƒvƒŒƒCƒ„[ƒŠƒZƒbƒg—p
+//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒªã‚»ãƒƒãƒˆç”¨
 void AAdventurerCharacter::PlayerReset(EAdventurerState NewState)
 {
-	ChangeState(NewState); // ó‘Ô•ÏX
-	TrapPlaceCount = 5; // ƒgƒ‰ƒbƒvİ’u”ƒŠƒZƒbƒg
+	ChangeState(NewState); // çŠ¶æ…‹å¤‰æ›´
+	TrapPlaceCount = 5; // ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®æ•°ãƒªã‚»ãƒƒãƒˆ
 	SpawnTransform = StartTransform;
-	ResetMovementState(StartTransform); //‰ŠúˆÊ’u
+	ResetMovementState(StartTransform); //åˆæœŸä½ç½®
 	TrapPanel->PlaceCountRefresh(TrapPlaceCount);
 }
 
-//ƒvƒŒƒCƒ„[‚Ìó‘Ô•ÏX—p
+//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®çŠ¶æ…‹å¤‰æ›´ç”¨
 void AAdventurerCharacter::ChangeState(EAdventurerState NewState)
 {
-	//“¯‚¶‚¶‚á‚È‚¢ê‡
+	//åŒã˜ã˜ã‚ƒãªã„å ´åˆ
 	if (AdventurerState == NewState)
 		return;
 
-	//ó‘ÔXV
+	//çŠ¶æ…‹æ›´æ–°
 	AdventurerState = NewState;
 
 	if (AdventurerState == TrapMode && TrapPanel)
@@ -345,28 +345,28 @@ void AAdventurerCharacter::ChangeState(EAdventurerState NewState)
 
 }
 
-//ƒŠƒXƒ|[ƒ“
+//ãƒªã‚¹ãƒãƒ¼ãƒ³
 void AAdventurerCharacter::RespawnAtStart()
 {
-	ResetMovementState(SpawnTransform); //ƒ`ƒFƒbƒNƒ|ƒCƒ“ƒgˆÊ’u
+	ResetMovementState(SpawnTransform); //ãƒã‚§ãƒƒã‚¯ãƒã‚¤ãƒ³ãƒˆä½ç½®
 }
 
-//ƒvƒŒƒCƒ„[‚ÌˆÊ’uƒŠƒZƒbƒg—p
+//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ãƒªã‚»ãƒƒãƒˆç”¨
 void AAdventurerCharacter::ResetMovementState(const FTransform& NewTransform)
 {
-	//ƒvƒŒƒCƒ„[‚ğƒeƒŒƒ|[ƒg
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ãƒ†ãƒ¬ãƒãƒ¼ãƒˆ
 	TeleportTo(NewTransform.GetLocation(), NewTransform.Rotator());
 
 	if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
 	{
-		//‘¬“x‚ğƒ[ƒ‚É
+		//é€Ÿåº¦ã‚’ã‚¼ãƒ­ã«
 		MoveComp->StopMovementImmediately();
 
-		//“ü—Í‚É‚æ‚é‰Á‘¬“x‚ğƒNƒŠƒA
+		//å…¥åŠ›ã«ã‚ˆã‚‹åŠ é€Ÿåº¦ã‚’ã‚¯ãƒªã‚¢
 		MoveComp->ClearAccumulatedForces();
 		MoveComp->SetMovementMode(MOVE_Walking);
 	}
 
-	//“ü—Í—R—ˆ‚Ì‰Á‘¬“x‚ªc‚ç‚È‚¢‚æ‚¤‚É
+	//å…¥åŠ›ç”±æ¥ã®åŠ é€Ÿåº¦ãŒæ®‹ã‚‰ãªã„ã‚ˆã†ã«
 	ConsumeMovementInputVector();
 }

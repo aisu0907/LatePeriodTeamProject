@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -14,7 +14,7 @@ class AGamePlayStateBase;
 enum class EAdventurerState : uint8;
 enum class EGamePhase : uint8;
 
-//ƒvƒŒƒCƒ„[Index
+//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼Index
 UENUM(BlueprintType)
 enum class EPlayerIndex : uint8
 {
@@ -31,7 +31,7 @@ public:
 
 	AGamePlayModeBase();
 
-	//ƒgƒ‰ƒbƒvƒtƒF[ƒYI—¹—p
+	//ãƒˆãƒ©ãƒƒãƒ—ãƒ•ã‚§ãƒ¼ã‚ºçµ‚äº†ç”¨
 	void TrapPhaseEnd();
 
 	void BeginPlay() override; 
@@ -39,56 +39,56 @@ public:
 	// Called every frame
 	void Tick(float DeltaTime) override;
 
-	// ƒ‰ƒEƒ“ƒhŸ”s”»’è
+	// ãƒ©ã‚¦ãƒ³ãƒ‰å‹æ•—åˆ¤å®š
 	void RoundWin(AAdventurerCharacter* Player);
 
-	//ƒvƒŒƒCƒ„[ƒXƒ^[ƒgˆÊ’uİ’è—p
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¹ã‚¿ãƒ¼ãƒˆä½ç½®è¨­å®šç”¨
 	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
 
 private:
 
 	void Result();
 
-	//ƒ‰ƒEƒ“ƒhƒŠƒZƒbƒg—p
+	//ãƒ©ã‚¦ãƒ³ãƒ‰ãƒªã‚»ãƒƒãƒˆç”¨
 	void RoundReset(EAdventurerState NewState);
 
-	//ƒtƒF[ƒYƒZƒbƒg—p
+	//ãƒ•ã‚§ãƒ¼ã‚ºã‚»ãƒƒãƒˆç”¨
 	void ChangePhase(EGamePhase NewPhase);
 
-	//Zone‚Ì•\¦Ø‚è‘Ö‚¦—p
+	//Zoneã®è¡¨ç¤ºåˆ‡ã‚Šæ›¿ãˆç”¨
 	void SetZonesVisible(bool bVisible);
 
-	//Trap ƒtƒF[ƒY‚Ìc‚è•b”
+	//Trap ãƒ•ã‚§ãƒ¼ã‚ºã®æ®‹ã‚Šç§’æ•°
 	float GetTrapRemainingTime() const;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Phase")
 	float TrapPhaseTime = 60.f;
 
-	//•K—vŸ—˜”
+	//å¿…è¦å‹åˆ©æ•°
 	UPROPERTY( EditAnywhere, Category = "PlayerWin")
 	int32 VictoryConditions = 2;
 
 	UPROPERTY()
 	TObjectPtr<AGamePlayStateBase> GS;
 
-	//ƒgƒ‰ƒbƒvƒtƒF[ƒYƒ^ƒCƒ}[
+	//ãƒˆãƒ©ãƒƒãƒ—ãƒ•ã‚§ãƒ¼ã‚ºã‚¿ã‚¤ãƒãƒ¼
 	UPROPERTY()
 	FTimerHandle TrapPhaseTimerHandle;
 
-	//İ’uƒGƒŠƒAŠi”[—p
+	//è¨­ç½®ã‚¨ãƒªã‚¢æ ¼ç´ç”¨
 	UPROPERTY()
 	TArray<TObjectPtr<ATrapPlacementZone>> Zones;
 
-	// BGMƒf[ƒ^û”[—p
+	// BGMãƒ‡ãƒ¼ã‚¿åç´ç”¨
 	UPROPERTY(EditAnywhere, Category = "Audio")
 	TObjectPtr<UAudioDataAsset> BGMAudioData;
 	
-	// SEƒf[ƒ^û”[—p
+	// SEãƒ‡ãƒ¼ã‚¿åç´ç”¨
 	UPROPERTY(EditAnywhere, Category = "Audio")
 	TObjectPtr<UAudioDataAsset> SEAudioData;
 
 
-	//ƒƒOƒCƒ“‚µ‚½‡‚É0,1
+	//ãƒ­ã‚°ã‚¤ãƒ³ã—ãŸé †ã«0,1
 	UPROPERTY()
 	int32 NextPlayerIndex = 0;
 };

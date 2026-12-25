@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #include "GamePlayModeBase.h"
 #include "AdventurerCharacter.h"
@@ -13,7 +13,7 @@
 using enum EGamePhase;
 
 
-//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 AGamePlayModeBase::AGamePlayModeBase()
 {
     PrimaryActorTick.bCanEverTick = true;
@@ -25,17 +25,17 @@ void AGamePlayModeBase::BeginPlay()
 
     if (UGameplayStatics::GetPlayerController(this, 1) == nullptr)
     {
-        // ƒvƒŒƒCƒ„[2‚ğì¬
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼2ã‚’ä½œæˆ
         UGameplayStatics::CreatePlayer(this, 1, true);
     }
 
-    // ƒ[ƒ‹ƒh“à‚ÌTrapZone‚ğŠi”[‚·‚é
+    // ãƒ¯ãƒ¼ãƒ«ãƒ‰å†…ã®TrapZoneã‚’æ ¼ç´ã™ã‚‹
     for (TActorIterator<ATrapPlacementZone> It(GetWorld()); It; ++It)
     {
         Zones.Add(*It);
     }
 
-    // Audio‚ğƒ[ƒh
+    // Audioã‚’ãƒ­ãƒ¼ãƒ‰
     if (UAudioSubsystem* Audio = GetGameInstance()->GetSubsystem<UAudioSubsystem>())
     {
         Audio->RegisterAudioData(BGMAudioData);
@@ -50,79 +50,79 @@ void AGamePlayModeBase::BeginPlay()
         return;
     }
 
-    // ‰ŠúƒtƒF[ƒYİ’è
+    // åˆæœŸãƒ•ã‚§ãƒ¼ã‚ºè¨­å®š
     ChangePhase(Trap);
 }
 
 void AGamePlayModeBase::Tick(float DeltaTime)
 {
-    Super::Tick(DeltaTime);   // ’Ç‰Á
+    Super::Tick(DeltaTime);   // è¿½åŠ 
 
-    //ƒgƒ‰ƒbƒvƒtƒF[ƒY‚¶‚á‚È‚¢‚È‚ç
+    //ãƒˆãƒ©ãƒƒãƒ—ãƒ•ã‚§ãƒ¼ã‚ºã˜ã‚ƒãªã„ãªã‚‰
     if (!GS || GS->GetPhase() != Trap)
         return;
 
     //if (GEngine)
     //{
     //    GEngine->AddOnScreenDebugMessage(
-    //        1,                  // Key(“¯‚¶’l‚È‚çã‘‚«•\¦‚³‚ê‚é)
-    //        0.f,                // •\¦ŠÔ(–ˆƒtƒŒ[ƒ€XV‚·‚é‚Ì‚Å 0 ‚ÅOK)
+    //        1,                  // Key(åŒã˜å€¤ãªã‚‰ä¸Šæ›¸ãè¡¨ç¤ºã•ã‚Œã‚‹)
+    //        0.f,                // è¡¨ç¤ºæ™‚é–“(æ¯ãƒ•ãƒ¬ãƒ¼ãƒ æ›´æ–°ã™ã‚‹ã®ã§ 0 ã§OK)
     //        FColor::Yellow,
-    //        FString::Printf(TEXT("Trapc‚è: %.1f"), GetTrapRemainingTime()));
+    //        FString::Printf(TEXT("Trapæ®‹ã‚Š: %.1f"), GetTrapRemainingTime()));
     //}
 }
 
-//ƒvƒŒƒCƒ„[ƒXƒ^[ƒgˆÊ’uİ’è—p
+//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¹ã‚¿ãƒ¼ãƒˆä½ç½®è¨­å®šç”¨
 AActor* AGamePlayModeBase::ChoosePlayerStart_Implementation(AController* Player)
 {
-    // ƒvƒŒƒCƒ„[ID”»’è
+    // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼IDåˆ¤å®š
     const FName WantedTag = (NextPlayerIndex == 0) ? FName("1P") : FName("2P");
     ++NextPlayerIndex;
 
-    // PlayerStart‚ğ’T‚·
+    // PlayerStartã‚’æ¢ã™
     for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
     {
-        // ˆê’v‚·‚éƒ^ƒO‚ª‚ ‚éê‡
+        // ä¸€è‡´ã™ã‚‹ã‚¿ã‚°ãŒã‚ã‚‹å ´åˆ
         if (It->PlayerStartTag == WantedTag)
         {
             return *It;
         }
     }
 
-    // Œ©‚Â‚©‚ç‚È‚¯‚ê‚Î’Êí‚Ì‹““®‚ÉƒtƒH[ƒ‹ƒoƒbƒN
+    // è¦‹ã¤ã‹ã‚‰ãªã‘ã‚Œã°é€šå¸¸ã®æŒ™å‹•ã«ãƒ•ã‚©ãƒ¼ãƒ«ãƒãƒƒã‚¯
     return Super::ChoosePlayerStart_Implementation(Player);
 }
  
-// ƒtƒF[ƒYİ’è—p
+// ãƒ•ã‚§ãƒ¼ã‚ºè¨­å®šç”¨
 void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
 {
-    // ƒtƒF[ƒY•ÏX‚Éƒ^ƒCƒ}[‚ğƒŠƒZƒbƒg
+    // ãƒ•ã‚§ãƒ¼ã‚ºå¤‰æ›´æ™‚ã«ã‚¿ã‚¤ãƒãƒ¼ã‚’ãƒªã‚»ãƒƒãƒˆ
     GetWorldTimerManager().ClearTimer(TrapPhaseTimerHandle);
 
     if (!GS) { return; }
 
-    //ƒtƒF[ƒY•ÏX
+    //ãƒ•ã‚§ãƒ¼ã‚ºå¤‰æ›´
     GS->SetPhase(NewPhase);
     
-    //ŠeƒtƒF[ƒYˆ—
+    //å„ãƒ•ã‚§ãƒ¼ã‚ºå‡¦ç†
     switch (NewPhase)
     {
-    case Trap: //ƒgƒ‰ƒbƒvƒtƒF[ƒY
-        // BGM‚ğÄ¶
+    case Trap: //ãƒˆãƒ©ãƒƒãƒ—ãƒ•ã‚§ãƒ¼ã‚ºæ™‚
+        // BGMã‚’å†ç”Ÿ
         Audio::PlayBGM(this, AudioTags::BGM_TrapPhase);
 
-        SetZonesVisible(true); // İ’uƒGƒŠƒA•\¦
+        SetZonesVisible(true); // è¨­ç½®ã‚¨ãƒªã‚¢è¡¨ç¤º
 
-        // ƒ^ƒCƒ}[‹N“®
+        // ã‚¿ã‚¤ãƒãƒ¼èµ·å‹•
         GetWorldTimerManager().SetTimer(
             TrapPhaseTimerHandle, this, &AGamePlayModeBase::TrapPhaseEnd,
             TrapPhaseTime, false);
         break;
 
-    case Play: //ƒvƒŒƒCƒtƒF[ƒY
+    case Play: //ãƒ—ãƒ¬ã‚¤ãƒ•ã‚§ãƒ¼ã‚ºæ™‚
         Audio::PlayBGM(this, AudioTags::BGM_RunPhase);
 
-        SetZonesVisible(false); // İ’uƒGƒŠƒA”ñ•\¦
+        SetZonesVisible(false); // è¨­ç½®ã‚¨ãƒªã‚¢éè¡¨ç¤º
         break;
 
     default:
@@ -131,7 +131,7 @@ void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
     }
 }
 
-// ƒgƒ‰ƒbƒvİ’uƒ][ƒ“•\¦Ø‚è‘Ö‚¦
+// ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®ã‚¾ãƒ¼ãƒ³è¡¨ç¤ºåˆ‡ã‚Šæ›¿ãˆ
 void AGamePlayModeBase::SetZonesVisible(bool bVisible)
 {
     for (ATrapPlacementZone* Zone : Zones)
@@ -149,26 +149,26 @@ float AGamePlayModeBase::GetTrapRemainingTime() const
     return FMath::Max(0.f, GetWorldTimerManager().GetTimerRemaining(TrapPhaseTimerHandle));
 }
 
-// TrapƒtƒF[ƒYI—¹—p
+// Trapãƒ•ã‚§ãƒ¼ã‚ºçµ‚äº†æ™‚ç”¨
 void AGamePlayModeBase::TrapPhaseEnd()
 {
     ChangePhase(Play);
     RoundReset(EAdventurerState::PlayMode);
 }
 
-// ƒ‰ƒEƒ“ƒhŸ”s”»’è
+// ãƒ©ã‚¦ãƒ³ãƒ‰å‹æ•—åˆ¤å®š
 void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
 {
 
     if (!Player || !GS || GS->GetPhase() != Play) { return; }
 
-    // ƒvƒŒƒCƒ„[‚Ì”Ô†‚ğæ“¾
+    // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç•ªå·ã‚’å–å¾—
     const int32 Index = Player->GetPlayerIndex();
 
-    //ƒvƒŒƒCƒ„[Ÿ—˜”‰ÁZ
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å‹åˆ©æ•°åŠ ç®—
     GS->AddPlayerWin(Index);
 
-    // ƒvƒŒƒCƒ„[‚ÌŸ—˜”‚ªƒNƒŠƒA‰Â”\‚¾‚Á‚½‚ç
+    // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‹åˆ©æ•°ãŒã‚¯ãƒªã‚¢å¯èƒ½ã ã£ãŸã‚‰
     if (GS->GetPlayerWin(Index) >= VictoryConditions)
     {
         Result();
@@ -180,14 +180,14 @@ void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
     }
 }
 
-// ƒNƒŠƒAˆ—
+// ã‚¯ãƒªã‚¢å‡¦ç†
 void AGamePlayModeBase::Result()
 {
     Audio::StopBGM(this);
     UGameplayStatics::OpenLevel(this, FName(TEXT("/Game/Developer/BabaTakuma/title")));
 }
 
-// ƒ‰ƒEƒ“ƒhƒŠƒZƒbƒg—p
+// ãƒ©ã‚¦ãƒ³ãƒ‰ãƒªã‚»ãƒƒãƒˆç”¨
 void AGamePlayModeBase::RoundReset(EAdventurerState NewState)
 {
     UE_LOG(LogTemp, Warning, TEXT("RoundReset"));
@@ -202,7 +202,7 @@ void AGamePlayModeBase::RoundReset(EAdventurerState NewState)
 
         if (AAdventurerCharacter* Adventurer = Cast<AAdventurerCharacter>(PC->GetPawn()))
         {
-            // ƒvƒŒƒCƒ„[‚Ìî•ñƒŠƒZƒbƒg
+            // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æƒ…å ±ãƒªã‚»ãƒƒãƒˆ
             Adventurer->PlayerReset(NewState);
         }
     }

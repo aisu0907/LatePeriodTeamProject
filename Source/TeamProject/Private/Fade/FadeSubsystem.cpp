@@ -1,4 +1,4 @@
-//// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿//// Fill out your copyright notice in the Description page of Project Settings.
 //
 //
 //#include "Fade/FadeSubsystem.h"
@@ -11,7 +11,7 @@
 //
 //namespace
 //{
-//	// BP—pƒfƒŠƒQ[ƒg‚ğ C++—p FSimpleDelegate ‚É•ÏŠ·
+//	// BPç”¨ãƒ‡ãƒªã‚²ãƒ¼ãƒˆã‚’ C++ç”¨ FSimpleDelegate ã«å¤‰æ›
 //	FSimpleDelegate ToSimple(const FFadeFinishedDynamic& Dynamic)
 //	{
 //		if (!Dynamic.IsBound()) { return FSimpleDelegate(); }
@@ -19,7 +19,7 @@
 //	}
 //}
 //
-////Subsystemæ“¾—p
+////Subsystemå–å¾—ç”¨
 //UFadeSubsystem* UFadeSubsystem::Get(const UObject* WorldContext)
 //{
 //	UGameInstance* GI = UGameplayStatics::GetGameInstance(WorldContext);
@@ -52,7 +52,7 @@
 //	Super::Deinitialize();
 //}
 //
-////ƒEƒFƒWƒFƒbƒg¶¬
+////ã‚¦ã‚§ã‚¸ã‚§ãƒƒãƒˆç”Ÿæˆ
 //void UFadeSubsystem::EnsureWidget()
 //{
 //	if (FadeWidget.IsValid()) { return; }
@@ -64,13 +64,13 @@
 //	FadeWidget = SNew(SBorder)
 //		.BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
 //		.BorderBackgroundColor(FLinearColor(0, 0, 0, 0))
-//		.Visibility(EVisibility::HitTestInvisible); // “ü—Í‚Í‘f’Ê‚µ (‘JˆÚ’†‚É“ü—Í‚ğ~‚ß‚½‚¢‚È‚ç Visible)
+//		.Visibility(EVisibility::HitTestInvisible); // å…¥åŠ›ã¯ç´ é€šã— (é·ç§»ä¸­ã«å…¥åŠ›ã‚’æ­¢ã‚ãŸã„ãªã‚‰ Visible)
 //
-//	// ViewportClient ‘¤‚ÉÚ‚¹‚é‚Ì‚ÅAƒŒƒxƒ‹‘JˆÚ‚ğ‚Ü‚½‚¢‚Åc‚é
+//	// ViewportClient å´ã«è¼‰ã›ã‚‹ã®ã§ã€ãƒ¬ãƒ™ãƒ«é·ç§»ã‚’ã¾ãŸã„ã§æ®‹ã‚‹
 //	VC->AddViewportWidgetContent(FadeWidget.ToSharedRef(), FadeZOrder);
 //}
 //
-////”½‰fˆ—
+////åæ˜ å‡¦ç†
 //void UFadeSubsystem::ApplyAlpha()
 //{
 //	if (FadeWidget.IsValid())
@@ -79,7 +79,7 @@
 //	}
 //}
 //
-////‰æ–Ê‚Ì–¾“x‚ğw’è‚·‚é
+////ç”»é¢ã®æ˜åº¦ã‚’æŒ‡å®šã™ã‚‹
 //void UFadeSubsystem::SetFadeImmediate(float Alpha)
 //{
 //	EnsureWidget();
@@ -91,7 +91,7 @@
 //void UFadeSubsystem::FadeOut(float Duration, FSimpleDelegate OnFinished) { StartFade(1.f, Duration, MoveTemp(OnFinished)); }
 //void UFadeSubsystem::FadeIn(float Duration, FSimpleDelegate OnFinished) { StartFade(0.f, Duration, MoveTemp(OnFinished)); }
 //
-////ƒtƒF[ƒhŠJn
+////ãƒ•ã‚§ãƒ¼ãƒ‰é–‹å§‹
 //void UFadeSubsystem::StartFade(float To, float Duration, FSimpleDelegate OnFinished)
 //{
 //	EnsureWidget();
@@ -125,7 +125,7 @@
 //	if (T >= 1.f)
 //	{
 //		bFading = false;
-//		FSimpleDelegate Local = MoveTemp(Finished); // ƒR[ƒ‹ƒoƒbƒN“à‚ÅŸ‚ÌƒtƒF[ƒh‚ğŠJn‚µ‚Ä‚àˆÀ‘S‚É‚·‚é
+//		FSimpleDelegate Local = MoveTemp(Finished); // ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯å†…ã§æ¬¡ã®ãƒ•ã‚§ãƒ¼ãƒ‰ã‚’é–‹å§‹ã—ã¦ã‚‚å®‰å…¨ã«ã™ã‚‹
 //		Finished.Unbind();
 //		Local.ExecuteIfBound();
 //	}

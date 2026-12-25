@@ -1,4 +1,4 @@
-// SlotSelectorWidget.cpp
+ï»¿// SlotSelectorWidget.cpp
 #include "UI/Slot/SlotSelectorWidget.h"
 #include "UI/Slot/SlotWidget.h"
 #include "UI/Slot/SlotStyleAsset.h"
@@ -7,7 +7,7 @@ void USlotSelectorWidget::NativeConstruct()
 {
     Super::NativeConstruct();
 
-    //ƒXƒ^ƒCƒ‹Ý’è
+    //ã‚¹ã‚¿ã‚¤ãƒ«è¨­å®š
     PrevSlot->ApplyStyle(SlotStyle);
     CurrentSlot->ApplyStyle(SlotStyle);
     NextSlot->ApplyStyle(SlotStyle);
@@ -17,7 +17,7 @@ void USlotSelectorWidget::SetDisplay(const FSlotView& Prev,
     const FSlotView& Current,
     const FSlotView& Next)
 {
-    //•\Ž¦ƒf[ƒ^Ý’è
+    //è¡¨ç¤ºãƒ‡ãƒ¼ã‚¿è¨­å®š
     PrevSlot->SetSlotData(Prev);
     CurrentSlot->SetSlotData(Current);
     NextSlot->SetSlotData(Next);

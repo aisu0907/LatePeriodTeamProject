@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #include "FieldActors/CheckPoint.h"
 #include "Constans/Consts.h"
@@ -16,12 +16,12 @@ ACheckPoint::ACheckPoint()
 	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	SetRootComponent(Root);
 
-	//ƒƒbƒVƒ…ì¬
+	//ãƒ¡ãƒƒã‚·ãƒ¥ä½œæˆ
 	CheckPointMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BoxMesh"));
 	CheckPointMesh->SetupAttachment(Root);
 	CheckPointMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
-	//“–‚½‚è”»’èì¬
+	//å½“ãŸã‚Šåˆ¤å®šä½œæˆ
 	CheckPointCollision = CreateDefaultSubobject<UBoxComponent>(TEXT("GoalCollision"));
 	CheckPointCollision->SetupAttachment(Root);
 	CheckPointCollision->SetBoxExtent(FVector(100.f, 100.f, 100.f));

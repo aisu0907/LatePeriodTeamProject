@@ -1,23 +1,23 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 
 #include "GamePlayStateBase.h"
 #include "Constans/Consts.h"
 
-//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 AGamePlayStateBase::AGamePlayStateBase()
 {
 	PlayerWin.Init(0, Consts::MAX_PLAYER);
 }
 
-//Stateæ“¾—p
+//Stateå–å¾—ç”¨
 AGamePlayStateBase* AGamePlayStateBase::GetState(const UObject* WorldContext)
 {
 	const UWorld* World = GEngine ? GEngine->GetWorldFromContextObject(WorldContext, EGetWorldErrorMode::ReturnNull) : nullptr;
 	return World ? World->GetGameState<AGamePlayStateBase>() : nullptr;
 }
 
-//ƒtƒF[ƒY•ÏX—p
+//ãƒ•ã‚§ãƒ¼ã‚ºå¤‰æ›´ç”¨
 void AGamePlayStateBase::SetPhase(EGamePhase NewPhase)
 {
 	if (Phase == NewPhase)
@@ -26,13 +26,13 @@ void AGamePlayStateBase::SetPhase(EGamePhase NewPhase)
 	Phase = NewPhase;
 }
 
-//ƒvƒŒƒCƒ„[Ÿ—˜”æ“¾—p
+//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å‹åˆ©æ•°å–å¾—ç”¨
 int32 AGamePlayStateBase::GetPlayerWin(int32 PlayerIndex) const
 {
 	return PlayerWin.IsValidIndex(PlayerIndex) ? PlayerWin[PlayerIndex] : 0;
 }
 
-//ƒvƒŒƒCƒ„[Ÿ—˜”‰ÁZ—p
+//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å‹åˆ©æ•°åŠ ç®—ç”¨
 void AGamePlayStateBase::AddPlayerWin(int32 PlayerIndex)
 {
 	if (PlayerWin.IsValidIndex(PlayerIndex))
@@ -41,7 +41,7 @@ void AGamePlayStateBase::AddPlayerWin(int32 PlayerIndex)
 	}
 }
 
-//Ÿ—˜”ƒŠƒZƒbƒg—p
+//å‹åˆ©æ•°ãƒªã‚»ãƒƒãƒˆç”¨
 void AGamePlayStateBase::ResetPlayerWins()
 {
 	for (int32& Win : PlayerWin) { Win = 0; }
