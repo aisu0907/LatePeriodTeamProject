@@ -1,9 +1,9 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
 #include "CoreMinimal.h"
-#include "TrapBase.h"
+#include "Trap/TrapBase.h"
 #include "LandmineTrap.generated.h"
 
 class UNiagaraSystem;
@@ -22,36 +22,36 @@ public:
 protected:
 	virtual void ActivateTrap_Implementation(AActor* TriggeringActor) override;
 
-	//“¥‚ñ‚¾”»’è—p(¬‚³‚ß)
+	//è¸ã‚“ã åˆ¤å®šç”¨(å°ã•ã‚)
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<USphereComponent> TriggerSphere;
 
-	//”š”­‚Ì”ÍˆÍ(”¼Œa)
+	//çˆ†ç™ºã®ç¯„å›²(åŠå¾„)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap", meta = (ClampMin = "0.0"))
 	float ExplosionRadius = 300.f;
 
-	//”š”­‚Ìƒp[ƒeƒBƒNƒ‹(Cascade)
+	//çˆ†ç™ºã®ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«(Cascade)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap|Effect")
 	TObjectPtr<UParticleSystem> ExplosionEffect;
 
-	//ƒGƒtƒFƒNƒg‚Ì‘å‚«‚³’²®—p
+	//ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å¤§ãã•èª¿æ•´ç”¨
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap|Effect")
 	FVector ExplosionEffectScale = FVector(1.f);
 
-	//ƒmƒbƒNƒoƒbƒN‚Ì‹­‚³
+	//ãƒãƒƒã‚¯ãƒãƒƒã‚¯ã®å¼·ã•
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap|Knockback", meta = (ClampMin = "0.0"))
 	float KnockbackStrength = 1200.f;
 
-	//ã•ûŒü
+	//ä¸Šæ–¹å‘
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap|Knockback", meta = (ClampMin = "0.0"))
 	float KnockbackUpStrength = 500.f;
 
-	//”š”­‚Ì‰‰o—p(ƒGƒtƒFƒNƒgEƒTƒEƒ“ƒh‚È‚Ç‚ğBP‚ÅŒq‚®)
+	//çˆ†ç™ºã®æ¼”å‡ºç”¨(ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãƒ»ã‚µã‚¦ãƒ³ãƒ‰ãªã©ã‚’BPã§ç¹‹ã)
 	UFUNCTION(BlueprintImplementableEvent, Category = "Trap")
 	void OnExploded();
-	//”š”­Œã‚ÉƒtƒF[ƒY‚ğŒ©’£‚éƒ^ƒCƒ}[
+	//çˆ†ç™ºå¾Œã«ãƒ•ã‚§ãƒ¼ã‚ºã‚’è¦‹å¼µã‚‹ã‚¿ã‚¤ãƒãƒ¼
 	FTimerHandle RespawnWatchTimer;
-	//Play ƒtƒF[ƒY‚ªI‚í‚Á‚½‚ç’n—‹‚ğŒ³‚É–ß‚·
+	//Play ãƒ•ã‚§ãƒ¼ã‚ºãŒçµ‚ã‚ã£ãŸã‚‰åœ°é›·ã‚’å…ƒã«æˆ»ã™
 	void ResetLandMine();
 	void WatchForRespawn();
 

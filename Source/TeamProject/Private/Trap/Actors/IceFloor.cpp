@@ -1,7 +1,6 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
-
-#include "IceFloor.h"
+#include "Trap/Actors/IceFloor.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/Character.h"
@@ -42,7 +41,7 @@ void AIceFloor::BeginPlay()
 		TriggerVolume->OnComponentBeginOverlap.AddDynamic(this, &AIceFloor::OnIceBeginOverLap);
 		TriggerVolume->OnComponentEndOverlap.AddDynamic(this, &AIceFloor::OnIceEndOverlap);
 
-		//ŠJn“_‚Åæ‚Á‚Ä‚¢‚éƒLƒƒƒ‰‘Î‰
+		//é–‹å§‹æ™‚ç‚¹ã§ä¹—ã£ã¦ã„ã‚‹ã‚­ãƒ£ãƒ©å¯¾å¿œ
 		TArray<AActor*>OverlappingActors;
 		TriggerVolume->GetOverlappingActors(OverlappingActors, ACharacter::StaticClass());
 		for (AActor* Actor : OverlappingActors)
@@ -54,7 +53,7 @@ void AIceFloor::BeginPlay()
 		}
 	}
 
-	//“¯Šú
+	//åŒæœŸ
 	GetWorldTimerManager().SetTimer(SyncTimer, this, &AIceFloor::SyncIce, 0.1f, true);
 	SyncIce();
 }
@@ -62,7 +61,7 @@ void AIceFloor::BeginPlay()
 void AIceFloor::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	GetWorldTimerManager().ClearTimer(SyncTimer);
-	//”jŠü‚É•X‚ªc‚ç‚È‚¢‚æ‚¤‚É‘S•”‰ğœ
+	//ç ´æ£„æ™‚ã«æ°·ãŒæ®‹ã‚‰ãªã„ã‚ˆã†ã«å…¨éƒ¨è§£é™¤
 	TArray < TWeakObjectPtr<UCharacterMovementComponent>>Copy = AffectedMoves.Array();
 	
 		for (const TWeakObjectPtr<UCharacterMovementComponent>& move : Copy)
@@ -80,13 +79,13 @@ void AIceFloor::OnIceBeginOverLap(UPrimitiveComponent* OverlappedComp, AActor* O
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	ACharacter* Ch = Cast<ACharacter>(OtherActor);
-	//ƒJƒvƒZƒ‹‚¾‚¯Œ©‚ÄAƒƒbƒVƒ…‚Æ‚¤‚É‚æ‚é“ñdŒÄ‚Ño‚µ‚ğ–h‚®
+	//ã‚«ãƒ—ã‚»ãƒ«ã ã‘è¦‹ã¦ã€ãƒ¡ãƒƒã‚·ãƒ¥ã¨ã†ã«ã‚ˆã‚‹äºŒé‡å‘¼ã³å‡ºã—ã‚’é˜²ã
 	if (!Ch || OtherComp != Ch->GetCapsuleComponent())return;
 
 	UCharacterMovementComponent* Move = Ch->GetCharacterMovement();
-	Overlapping.Add(Move);          //æ‚Á‚Ä‚¢‚é‚±‚Æ‚ğ‹L˜^
+	Overlapping.Add(Move);          //ä¹—ã£ã¦ã„ã‚‹ã“ã¨ã‚’è¨˜éŒ²
 
-	if (IsIceActive())              //PlayƒtƒF[ƒY‚Ì‚Æ‚«‚¾‚¯ŠŠ‚ç‚¹‚é
+	if (IsIceActive())              //Playãƒ•ã‚§ãƒ¼ã‚ºã®ã¨ãã ã‘æ»‘ã‚‰ã›ã‚‹
 	{
 		ApplyIce(Move);
 	}
@@ -112,7 +111,7 @@ void AIceFloor::SyncIce()
 {
 	const bool bActive = IsIceActive();
 
-	//ƒRƒs[‚µ‚Ä‚©‚ç
+	//ã‚³ãƒ”ãƒ¼ã—ã¦ã‹ã‚‰
 	TArray<TWeakObjectPtr<UCharacterMovementComponent>>Copy = Overlapping.Array();
 	for (const TWeakObjectPtr<UCharacterMovementComponent>& Move : Copy)
 	{
@@ -134,7 +133,7 @@ void AIceFloor::ApplyIce(UCharacterMovementComponent* Move)
 	FIceState& State = GIceStates.FindOrAdd(Move);
 	if (State.Count == 0)
 	{
-		// Å‰‚Ì•X‚Ì‚Æ‚«‚¾‚¯Œ³‚Ì’l‚ğ•Û‘¶
+		// æœ€åˆã®æ°·ã®ã¨ãã ã‘å…ƒã®å€¤ã‚’ä¿å­˜
 		State.OrigFriction = Move->GroundFriction;
 		State.OrigBraking = Move->BrakingDecelerationWalking;
 		State.bOrigSeparate = Move->bUseSeparateBrakingFriction;
@@ -156,7 +155,7 @@ void AIceFloor::ReleaseIce(UCharacterMovementComponent* Move)
 
 	if (--State->Count <= 0)
 	{
-		// ÅŒã‚Ì•X‚©‚ç~‚è‚½‚çŒ³‚É–ß‚·
+		// æœ€å¾Œã®æ°·ã‹ã‚‰é™ã‚ŠãŸã‚‰å…ƒã«æˆ»ã™
 		Move->GroundFriction = State->OrigFriction;
 		Move->BrakingDecelerationWalking = State->OrigBraking;
 		Move->bUseSeparateBrakingFriction = State->bOrigSeparate;

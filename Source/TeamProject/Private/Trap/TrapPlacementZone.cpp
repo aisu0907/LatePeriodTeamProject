@@ -1,7 +1,7 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "TrapPlacementZone.h"
+#include "Trap/TrapPlacementZone.h"
 #include "Components/BoxComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 
@@ -11,7 +11,7 @@ ATrapPlacementZone::ATrapPlacementZone()
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-	//ƒIƒuƒWƒFƒNƒg¶¬
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç”Ÿæˆ
 	ZoneBox = CreateDefaultSubobject<UBoxComponent>(TEXT("ZoneBox"));
 	SetRootComponent(ZoneBox);
 	ZoneBox->SetBoxExtent(FVector(500.f, 500.f, 5.f));
@@ -20,14 +20,14 @@ ATrapPlacementZone::ATrapPlacementZone()
 	ZoneBox->SetCollisionResponseToAllChannels(ECR_Ignore);
 	ZoneBox->SetCollisionResponseToChannel(ECC_Placement, ECR_Block);
 
-	//‰Â‹‰»—pƒƒbƒVƒ…
+	//å¯è¦–åŒ–ç”¨ãƒ¡ãƒƒã‚·ãƒ¥
 	ZoneMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ZoneVisual"));
 	ZoneMesh->SetupAttachment(ZoneBox);
-	ZoneMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision); // ƒgƒŒ[ƒX‚É‰e‹¿‚³‚¹‚È‚¢
+	ZoneMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision); // ãƒˆãƒ¬ãƒ¼ã‚¹ã«å½±éŸ¿ã•ã›ãªã„
 	ZoneMesh->SetCastShadow(false);
-	ZoneMesh->SetVisibility(false); //”ñ•\¦
+	ZoneMesh->SetVisibility(false); //éè¡¨ç¤º
 	
-	//ƒƒbƒVƒ…‚ğİ’è
+	//ãƒ¡ãƒƒã‚·ãƒ¥ã‚’è¨­å®š
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(
 		TEXT("/Engine/BasicShapes/Cube.Cube"));
 	if (CubeMesh.Succeeded())
@@ -47,20 +47,20 @@ void ATrapPlacementZone::BeginPlay()
 
 	if (ZoneMaterial)
 	{
-		// “®“Iƒ}ƒeƒŠƒAƒ‹‚ğì‚Á‚Äƒ}ƒX”‚ğ“n‚·
+		// å‹•çš„ãƒãƒ†ãƒªã‚¢ãƒ«ã‚’ä½œã£ã¦ãƒã‚¹æ•°ã‚’æ¸¡ã™
 		ZoneMID = UMaterialInstanceDynamic::Create(ZoneMaterial, this);
 		ZoneMesh->SetMaterial(0, ZoneMID);
 
 		const float TilesX = (Extent.X * 2.f) / CellSize;
 		const float TilesY = (Extent.Y * 2.f) / CellSize;
 
-		// ‚Ü‚¸‚Í R=X, G=Y ‚Å‚·Bc‰¡‚ª‹t‚ÉŒ©‚¦‚½‚ç TilesY, TilesX ‚É“ü‚ê‘Ö‚¦‚é
+		// ã¾ãšã¯ R=X, G=Y ã§è©¦ã™ã€‚ç¸¦æ¨ªãŒé€†ã«è¦‹ãˆãŸã‚‰ TilesY, TilesX ã«å…¥ã‚Œæ›¿ãˆã‚‹
 		ZoneMID->SetVectorParameterValue(TEXT("TilesXY"),
 			FLinearColor(TilesX, TilesY, 0.f, 0.f));
 	}
 }
 
-//ƒƒbƒVƒ…•\¦‚ğİ’è
+//ãƒ¡ãƒƒã‚·ãƒ¥è¡¨ç¤ºã‚’è¨­å®š
 void ATrapPlacementZone::SetZoneVisible(bool bVisible)
 {
 	if (ZoneMesh)
@@ -69,25 +69,25 @@ void ATrapPlacementZone::SetZoneVisible(bool bVisible)
 	}
 }
 
-//ƒgƒ‰ƒbƒv‚ğƒ}ƒX‚Ì’†S‚É‹z’…
+//ãƒˆãƒ©ãƒƒãƒ—ã‚’ãƒã‚¹ã®ä¸­å¿ƒã«å¸ç€
 bool ATrapPlacementZone::TrySnap(const FVector& WorldPoint, FVector& OutLocation, FIntPoint& OutCell) const
 {
-	//ƒ[ƒ‹ƒhÀ•W‚©‚çƒ[ƒJƒ‹À•W‚É•ÏX
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã‹ã‚‰ãƒ­ãƒ¼ã‚«ãƒ«åº§æ¨™ã«å¤‰æ›´
 	const FTransform T = GetActorTransform();
 	const FVector Local = T.InverseTransformPositionNoScale(WorldPoint);
 
-	//1ƒ}ƒXŒvZ
+	//1ãƒã‚¹è¨ˆç®—
 	OutCell = FIntPoint(
 		FMath::FloorToInt(Local.X / CellSize),
 		FMath::FloorToInt(Local.Y / CellSize));
 
-	//ƒ}ƒX‚Ì’†S‚ğŒvZ
+	//ãƒã‚¹ã®ä¸­å¿ƒã‚’è¨ˆç®—
 	const FVector SnappedLocal(
 		(OutCell.X + 0.5f) * CellSize,
 		(OutCell.Y + 0.5f) * CellSize,
 		Local.Z);
 
-	//ƒ}ƒX“à”»’è
+	//ãƒã‚¹å†…åˆ¤å®š
 	const FVector Extent = ZoneBox->GetUnscaledBoxExtent();
 	const float Half = CellSize * 0.5f;
 	if (FMath::Abs(SnappedLocal.X) + Half > Extent.X ||
@@ -100,14 +100,14 @@ bool ATrapPlacementZone::TrySnap(const FVector& WorldPoint, FVector& OutLocation
 	return true;
 }
 
-//ƒgƒ‰ƒbƒv‚ªİ’u‚Å‚«‚é‚©
+//ãƒˆãƒ©ãƒƒãƒ—ãŒè¨­ç½®ã§ãã‚‹ã‹
 bool ATrapPlacementZone::IsCellFree(FIntPoint Cell) const
 {
 	const TWeakObjectPtr<AActor>* Found = Occupied.Find(Cell);
 	return !Found || !Found->IsValid();
 }
 
-//ƒgƒ‰ƒbƒvİ’u‰‰o
+//ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®æ¼”å‡º
 void ATrapPlacementZone::RegisterTrap(FIntPoint Cell, AActor* Trap)
 {
 	if (!Trap) { return; }

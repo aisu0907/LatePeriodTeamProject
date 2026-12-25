@@ -1,16 +1,16 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
 #include "CoreMinimal.h"
-#include "TrapBase.h"
+#include "Trap/TrapBase.h"
 #include "FireballLauncherTrap.generated.h"
 
 class USphereComponent;
 class UParticleSystem;
 class UParticleSystemComponent;
 
-//‰º‹‰
+//ä¸‹ç´š
 USTRUCT()
 struct  FFireBall
 {

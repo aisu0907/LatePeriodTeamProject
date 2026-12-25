@@ -1,20 +1,19 @@
-#include "BigBall.h"
+ï»¿#include "Trap/Actors/BigBall.h"
 #include "Components/SphereComponent.h"        
 #include "Components/StaticMeshComponent.h"
 #include "TimerManager.h"  
 #include "GamePlayStateBase.h"
 #include "AdventurerCharacter.h"
 
-
 ABigBall::ABigBall()
 {
  	
 	PrimaryActorTick.bCanEverTick = true;
 
-	//ƒgƒŠƒK[‚É‡‚í‚¹‚é
+	//ãƒˆãƒªã‚¬ãƒ¼ã«åˆã‚ã›ã‚‹
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
 
-	//ƒgƒ‰ƒbƒv–¼
+	//ãƒˆãƒ©ãƒƒãƒ—å
 	TrapName = FText::FromString(TEXT("Ball"));
 	
 	
@@ -60,16 +59,16 @@ void ABigBall::Tick(float DeltaTime)
 		StopBall();
 	}
 
-	//ƒgƒŠƒK[‚ğ’Ç]‚³‚¹‚é
+	//ãƒˆãƒªã‚¬ãƒ¼ã‚’è¿½å¾“ã•ã›ã‚‹
 	SyncTriggerBall();
 
-	//~‚Ü‚Á‚Ä‚¢‚éŠÔ‚Ìƒ`ƒFƒbƒN‚Í‚È‚µ
+	//æ­¢ã¾ã£ã¦ã„ã‚‹é–“ã®ãƒã‚§ãƒƒã‚¯ã¯ãªã—
 	if (!bBallActive) { return; }
 
 	const FVector Velocity = TrapMesh->GetPhysicsLinearVelocity();
 	const float Speed = Velocity.Size();
 
-	//‘¬“xãŒÀ
+	//é€Ÿåº¦ä¸Šé™
 	if (Speed > MaxSpeed)
 	{
 		TrapMesh->SetPhysicsLinearVelocity(Velocity.GetSafeNormal() * MaxSpeed);
@@ -89,10 +88,10 @@ void ABigBall::ActivateTrap_Implementation(AActor* TriggeringActor)
 {
 	if (!TriggeringActor) { return; }
 
-	// ƒV[ƒ‹ƒh‚ª‚ ‚ê‚ÎÁ”ï‚µ‚ÄI‚í‚è
+	// ã‚·ãƒ¼ãƒ«ãƒ‰ãŒã‚ã‚Œã°æ¶ˆè²»ã—ã¦çµ‚ã‚ã‚Š
 	if (TryGuard(TriggeringActor)) { return; }
 
-	//ƒŠƒXƒ|[ƒ“
+	//ãƒªã‚¹ãƒãƒ¼ãƒ³
 	if (AAdventurerCharacter* Player = Cast<AAdventurerCharacter>(TriggeringActor))
 	{
 		Player->RespawnAtStart();
@@ -102,7 +101,7 @@ void ABigBall::ActivateTrap_Implementation(AActor* TriggeringActor)
 	SendToCheckpoint(TriggeringActor);
 }
 
-//Play‚Ìê‡
+//Playã®å ´åˆ
 void ABigBall::StartBall()
 {
 	bBallActive = true;
@@ -114,7 +113,7 @@ void ABigBall::StartBall()
 	GetWorldTimerManager().SetTimer(RespawnTimer, this, &ABigBall::RespawnBall, RespawnTime, false);
 	
 }
-//playˆÈŠO
+//playä»¥å¤–
 void ABigBall::StopBall()
 {
 	bBallActive = false;
@@ -122,7 +121,7 @@ void ABigBall::StopBall()
 
 	GetWorldTimerManager().ClearTimer(RespawnTimer);
 
-	// •¨—‚ğƒIƒt‚É‚µ‚ÄA‰ŠúˆÊ’u‚É–ß‚·
+	// ç‰©ç†ã‚’ã‚ªãƒ•ã«ã—ã¦ã€åˆæœŸä½ç½®ã«æˆ»ã™
 	TrapMesh->SetSimulatePhysics(false);
 	TrapMesh->SetWorldLocationAndRotation(InitialLocation, InitialRotation,
 		false, nullptr, ETeleportType::TeleportPhysics);
@@ -132,22 +131,22 @@ void ABigBall::StopBall()
 
 void ABigBall::RespawnBall()
 {
-	//‘¬“x‚ğƒŠƒZƒbƒg‚µ‚Ä‚©‚ç–ß‚·
+	//é€Ÿåº¦ã‚’ãƒªã‚»ãƒƒãƒˆã—ã¦ã‹ã‚‰æˆ»ã™
 	TrapMesh->SetPhysicsLinearVelocity(FVector::ZeroVector);
 	TrapMesh->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
 	TrapMesh->SetWorldLocationAndRotation(InitialLocation, InitialRotation,
 		false, nullptr, ETeleportType::TeleportPhysics);
 
-	//–ß‚µ‚½‚Æ‚«‚É‡‚í‚¹‚é
+	//æˆ»ã—ãŸã¨ãã«åˆã‚ã›ã‚‹
 	SyncTriggerBall();
 
-	bArmed = false;//ÄƒXƒ^[ƒg‚Ì‚É¶¬’¼Œã‚Ì”»’è‚ÅÁ‚¦‚È‚¢‚æ‚¤‚É
+	bArmed = false;//å†ã‚¹ã‚¿ãƒ¼ãƒˆã®æ™‚ã«ç”Ÿæˆç›´å¾Œã®åˆ¤å®šã§æ¶ˆãˆãªã„ã‚ˆã†ã«
 
-	//ƒ^ƒCƒ}[ƒŠƒZƒbƒg
+	//ã‚¿ã‚¤ãƒãƒ¼ãƒªã‚»ãƒƒãƒˆ
 	GetWorldTimerManager().SetTimer(RespawnTimer, this, &ABigBall::RespawnBall,RespawnTime, false);
 }
 
-//ƒgƒŠƒK[‚ÌˆÊ’u‚ğ‡‚í‚¹‚é
+//ãƒˆãƒªã‚¬ãƒ¼ã®ä½ç½®ã‚’åˆã‚ã›ã‚‹
 void ABigBall::SyncTriggerBall()
 {
 	if (TriggerVolume)

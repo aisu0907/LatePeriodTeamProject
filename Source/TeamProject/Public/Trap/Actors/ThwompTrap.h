@@ -1,9 +1,9 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
 #include "CoreMinimal.h"
-#include "TrapBase.h"
+#include "Trap/TrapBase.h"
 #include "ThwompTrap.generated.h"
 
 class UBoxComponent;
@@ -31,10 +31,10 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Component")
 	TObjectPtr<UBoxComponent>HitBox;
 
-	UPROPERTY(EditAnywhere, Category = "Thwomp")float Interval = 4.f;//—‰º‚ÌŠÔŠu
-	UPROPERTY(EditAnywhere, Category = "Thwomp")bool bAutoFallDistance =true;//—‰º‚ÌŠÔŠu
-	UPROPERTY(EditAnywhere, Category = "Thwomp")float FallDistance = 400.f;//—‰º‹——£
-	UPROPERTY(EditAnywhere, Category = "Thwomp")float FallSpeed = 1500.f;//—‰º‘¬“x
+	UPROPERTY(EditAnywhere, Category = "Thwomp")float Interval = 4.f;//è½ä¸‹ã®é–“éš”
+	UPROPERTY(EditAnywhere, Category = "Thwomp")bool bAutoFallDistance =true;//è½ä¸‹ã®é–“éš”
+	UPROPERTY(EditAnywhere, Category = "Thwomp")float FallDistance = 400.f;//è½ä¸‹è·é›¢
+	UPROPERTY(EditAnywhere, Category = "Thwomp")float FallSpeed = 1500.f;//è½ä¸‹é€Ÿåº¦
 	UPROPERTY(EditAnywhere, Category = "Thwomp")float RiseSpeed = 200.f;//
 
 private:

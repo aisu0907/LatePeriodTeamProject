@@ -1,7 +1,7 @@
 // TrapSelectorPresenter.cpp
 #include "UI/TrapSelectorPresenter.h"
-#include "TrapPlacementComponent.h"
-#include "TrapBase.h"
+#include "Trap/TrapPlacementComponent.h"
+#include "Trap/TrapBase.h"
 #include "UI/ActorIconSubsystem.h"
 #include "UI/TrapPanelWidget.h"
 #include "Engine/TextureRenderTarget2D.h"

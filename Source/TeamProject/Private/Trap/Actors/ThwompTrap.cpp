@@ -1,7 +1,7 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ThwompTrap.h"
+#include "Trap/Actors/ThwompTrap.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/Pawn.h"
@@ -58,10 +58,10 @@ void AThwompTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 	AAdventurerCharacter* Player = Cast<AAdventurerCharacter>(TriggeringActor);
 	if (!Player) { return; }
 
-	// ƒV[ƒ‹ƒh‚ª‚ ‚ê‚Î–h‚®
+	// ã‚·ãƒ¼ãƒ«ãƒ‰ãŒã‚ã‚Œã°é˜²ã
 	if (TryGuard(Player)) { return; }
 
-	// ‚»‚ÌƒvƒŒƒCƒ„[Ž©g‚Ì‰ŠúˆÊ’u‚Ö–ß‚·
+	// ãã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è‡ªèº«ã®åˆæœŸä½ç½®ã¸æˆ»ã™
 	Player->RespawnAtStart();
 }
 
@@ -102,14 +102,14 @@ void AThwompTrap::Tick(float DeltaTime)
 	}
 	else
 	{
-		//ƒQ[ƒ€’†o‚È‚¢‚Æ‚«‚ÍƒJƒEƒ“ƒg‚µ‚È‚¢
+		//ã‚²ãƒ¼ãƒ ä¸­å‡ºãªã„ã¨ãã¯ã‚«ã‚¦ãƒ³ãƒˆã—ãªã„
 		if (TrapState == ETrapState::Disabled || !GS || GS->GetPhase() != EGamePhase::Play)
 		{
 			IdleTime = 0.f;
 			return;
 		}
 
-		//ƒJƒEƒ“ƒg‚ð‚µ‚Ä—Ž‚Æ‚·
+		//ã‚«ã‚¦ãƒ³ãƒˆã‚’ã—ã¦è½ã¨ã™
 		IdleTime += DeltaTime;
 		if (IdleTime >= Interval)
 		{

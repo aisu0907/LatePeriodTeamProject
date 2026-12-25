@@ -1,24 +1,23 @@
-
-#include "RotatingBridge.h"
+ï»¿#include "FieldActors/RotatingBridge.h"
 
 ARotatingBridge::ARotatingBridge()
 {
-    // Tick‚ğ—LŒø‰»
+    // Tickã‚’æœ‰åŠ¹åŒ–
     PrimaryActorTick.bCanEverTick = true;
 
-    // ‰ñ“]‚Ì’†S‚ğì¬
+    // å›è»¢ã®ä¸­å¿ƒã‚’ä½œæˆ
     PivotRoot = CreateDefaultSubobject<USceneComponent>(TEXT("PivotRoot"));
     RootComponent = PivotRoot;
 
-    // ã‘¤‚Ì‹´
+    // ä¸Šå´ã®æ©‹
     BridgeUpper = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BridgeUpper"));
     BridgeUpper->SetupAttachment(RootComponent);
 
-    // ‰º‘¤‚Ì‹´
+    // ä¸‹å´ã®æ©‹
     BridgeLower = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BridgeLower"));
     BridgeLower->SetupAttachment(RootComponent);
 
-    // ‹´‚ğ“®‚©‚¹‚é‚æ‚¤‚É‚·‚é
+    // æ©‹ã‚’å‹•ã‹ã›ã‚‹ã‚ˆã†ã«ã™ã‚‹
     BridgeUpper->SetMobility(EComponentMobility::Movable);
     BridgeLower->SetMobility(EComponentMobility::Movable);
 }
@@ -32,7 +31,7 @@ void ARotatingBridge::Tick(float DeltaTime)
 {
     Super::Tick(DeltaTime);
 
-    // Z²‚ğ’†S‚É‰ñ“]
+    // Zè»¸ã‚’ä¸­å¿ƒã«å›è»¢
     FRotator Rotation(0.0f, RotationSpeed * DeltaTime, 0.0f);
 
     AddActorLocalRotation(Rotation);

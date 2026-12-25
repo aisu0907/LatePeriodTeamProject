@@ -12,12 +12,12 @@
 #include "TimerManager.h"
 
 // クラス
-#include "PickUpItem.h" // アイテム
-#include "TrapPlacementComponent.h"
+#include "FieldActors/PickUpItem.h" // アイテム
+#include "Trap/TrapPlacementComponent.h"
 #include "GamePlayModeBase.h"
 #include "FieldActors/Goal.h"
 #include "UI/TrapSelectorPresenter.h"
-#include "TrapBase.h"
+#include "Trap/TrapBase.h"
 #include "UI/MainHUDWidget.h"
 #include "FieldActors/CheckPoint.h"
 #include "UI/TrapPanelWidget.h"

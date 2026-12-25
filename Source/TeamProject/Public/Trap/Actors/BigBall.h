@@ -1,9 +1,9 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
 #include "CoreMinimal.h"
-#include "TrapBase.h"
+#include "Trap/TrapBase.h"
 #include "BigBall.generated.h"
 
 UCLASS()
@@ -25,24 +25,24 @@ protected:
 	void RespawnBall();
 	void SyncTriggerBall();
 
-	//playƒtƒF[ƒY‚Ì
+	//playãƒ•ã‚§ãƒ¼ã‚ºã®æ™‚
 	void StartBall();
-	//trapƒtƒF[ƒY‚Ì
+	//trapãƒ•ã‚§ãƒ¼ã‚ºã®æ™‚
 	void StopBall();
 
-	//ƒŠƒXƒ|[ƒ“‚Ì•b”
+	//ãƒªã‚¹ãƒãƒ¼ãƒ³ã®ç§’æ•°
 	UPROPERTY(EditAnywhere, Category = "Ball")
 	float RespawnTime = 10.f;
 
-	//‘¬“xãŒÀ
+	//é€Ÿåº¦ä¸Šé™
 	UPROPERTY(EditAnywhere, Category = "Ball")
 	float MaxSpeed = 1500.f;
 
-	//Á‚¦‚é”»’è‚ğn‚ß‚é‘¬“x
+	//æ¶ˆãˆã‚‹åˆ¤å®šã‚’å§‹ã‚ã‚‹é€Ÿåº¦
 	UPROPERTY(EditAnywhere, Category = "Ball")
 	float ArmSpeed = 400.f;
 
-	//‰º‰ñ‚Á‚½‚Á‚çÁ‚·
+	//ä¸‹å›ã£ãŸã£ã‚‰æ¶ˆã™
 	UPROPERTY(EditAnywhere, Category = "Ball")
 	float DestroySpeed = 100.f;
 
@@ -52,6 +52,6 @@ protected:
 
 	bool bArmed = false;
 
-	//“]‚ª‚Á‚Ä‚¢‚é‚©
+	//è»¢ãŒã£ã¦ã„ã‚‹ã‹
 	bool bBallActive = false;
 };

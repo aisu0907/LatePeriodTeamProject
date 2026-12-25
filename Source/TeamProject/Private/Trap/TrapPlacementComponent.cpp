@@ -1,14 +1,14 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "TrapPlacementComponent.h"
-#include "TrapPlacementZone.h"
+#include "Trap/TrapPlacementComponent.h"
+#include "Trap/TrapPlacementZone.h"
+#include "Trap/TrapBase.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/Pawn.h"
 #include "Engine/World.h"
 #include "DrawDebugHelpers.h"
 #include "AdventurerCharacter.h"
-#include "TrapBase.h"
 
 // Sets default values
 UTrapPlacementComponent::UTrapPlacementComponent()
@@ -22,22 +22,22 @@ void UTrapPlacementComponent::BeginPlay()
 {
     Super::BeginPlay();
 
-    //eƒNƒ‰ƒX‚ÌAdventurer‚ğæ“¾
+    //è¦ªã‚¯ãƒ©ã‚¹ã®Adventurerã‚’å–å¾—
     PlayerChara = Cast<AAdventurerCharacter>(GetOwner());
 }
 
-//‘I‘ğƒgƒ‰ƒbƒv•ÏX—p
+//é¸æŠãƒˆãƒ©ãƒƒãƒ—å¤‰æ›´ç”¨
 void UTrapPlacementComponent::ChangeSelectTrapIndex(int32 Delta)
 {
     const int32 Num = TrapList.Num();
 
-    //ƒgƒ‰ƒbƒv‚ª1ŒÂ‚µ‚©“ü‚Á‚Ä‚È‚©‚Á‚½‚ç
+    //ãƒˆãƒ©ãƒƒãƒ—ãŒ1å€‹ã—ã‹å…¥ã£ã¦ãªã‹ã£ãŸã‚‰
     if (Num == 0) { return; }
 
     const int32 Next = ((SelectedIndex + Delta) % Num + Num) % Num;
     if (Next == SelectedIndex) { return; }
 
-    // ƒ‹[ƒv‚·‚é(•‰‚Ì’l‚Å‚à³‚µ‚­‰ñ‚é)
+    // ãƒ«ãƒ¼ãƒ—ã™ã‚‹(è² ã®å€¤ã§ã‚‚æ­£ã—ãå›ã‚‹)
     SelectedIndex = ((SelectedIndex + Delta) % Num + Num) % Num;
     OnSelectionChanged.Broadcast(SelectedIndex);
 }
@@ -58,44 +58,44 @@ void UTrapPlacementComponent::TickComponent(float DeltaTime, ELevelTick TickType
         return;
     }
 
-    //Œ©‚Ä‚¢‚éƒIƒuƒWƒFƒNƒgŠm”F
+    //è¦‹ã¦ã„ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç¢ºèª
     UpdateTarget();
 
-    // ‰¼ƒvƒŒƒrƒ…[(–{”Ô‚Å‚ÍƒS[ƒXƒgƒƒbƒVƒ…‚É’u‚«Š·‚¦‚é)
+    // ä»®ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼(æœ¬ç•ªã§ã¯ã‚´ãƒ¼ã‚¹ãƒˆãƒ¡ãƒƒã‚·ãƒ¥ã«ç½®ãæ›ãˆã‚‹)
     if (bHasValidTarget && TargetZone.IsValid())
     {
         const float Half = TargetZone->CellSize * 0.5f;
         const FVector Normal = TargetZone->GetActorUpVector();
 
-        //ƒvƒŒƒrƒ…[‚ğ•\¦
+        //ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ã‚’è¡¨ç¤º
         DrawDebugBox(GetWorld(), TargetLocation + Normal * Half,
             FVector(Half), TargetZone->GetActorQuat(), FColor::Green, false, 0.f);
     }
 }
 
-//‘I‘ğ‚µ‚Ä‚éƒ}ƒX”»’è—p
+//é¸æŠã—ã¦ã‚‹ãƒã‚¹åˆ¤å®šç”¨
 void UTrapPlacementComponent::UpdateTarget()
 {
     bHasValidTarget = false;
 
-    const APawn* Pawn = Cast<APawn>(GetOwner()); //ƒvƒŒƒCƒ„[‚ğæ“¾
-    const APlayerController* Controller = Pawn ? Cast<APlayerController>(Pawn->GetController()) : nullptr; //ƒRƒ“ƒgƒ[ƒ‰[‚ğæ“¾
+    const APawn* Pawn = Cast<APawn>(GetOwner()); //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å–å¾—
+    const APlayerController* Controller = Pawn ? Cast<APlayerController>(Pawn->GetController()) : nullptr; //ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã‚’å–å¾—
 
-    //ƒRƒ“ƒgƒ[ƒ‰[‚ğæ“¾‚Å‚«‚È‚¢ê‡
+    //ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã‚’å–å¾—ã§ããªã„å ´åˆ
     if (!Controller) { return; }
 
-    //ƒJƒƒ‰‚ÌˆÊ’u‚ÆŒü‚«‚ğæ“¾
+    //ã‚«ãƒ¡ãƒ©ã®ä½ç½®ã¨å‘ãã‚’å–å¾—
     FVector CamLoc; FRotator CamRot;
     Controller->GetPlayerViewPoint(CamLoc, CamRot);
 
-    //ƒgƒŒ[ƒXİ’è
+    //ãƒˆãƒ¬ãƒ¼ã‚¹è¨­å®š
     FHitResult Hit;
     FCollisionQueryParams Params(SCENE_QUERY_STAT(TrapPlacement), false, GetOwner());
     const FVector End = CamLoc + CamRot.Vector() * TraceDistance;
 
     //DrawDebugLine(GetWorld(), CamLoc, End, FColor::Red, false, 0.f, 0, 2.f);
 
-    //ƒgƒŒ[ƒXEECC_Placement‚É“–‚½‚ç‚È‚©‚Á‚½
+    //ãƒˆãƒ¬ãƒ¼ã‚¹ãƒ»ECC_Placementã«å½“ãŸã‚‰ãªã‹ã£ãŸ
     if (!GetWorld()->LineTraceSingleByChannel(Hit, CamLoc, End, ECC_Placement, Params))
     {
         //UE_LOG(LogTemp, Warning, TEXT("Trap: no hit"));
@@ -104,21 +104,21 @@ void UTrapPlacementComponent::UpdateTarget()
 
     ATrapPlacementZone* Zone = Cast<ATrapPlacementZone>(Hit.GetActor());
     
-    //“–‚½‚Á‚½ƒIƒuƒWƒFƒNƒg‚ªZone‚¶‚á‚È‚©‚Á‚½‚ç
+    //å½“ãŸã£ãŸã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒZoneã˜ã‚ƒãªã‹ã£ãŸã‚‰
     if (!Zone) { return; }
 
-    // ”Â‚Ì•\–Ê(ƒ[ƒJƒ‹Z+‘¤)‚©‚ç“–‚½‚Á‚½‚Æ‚«‚¾‚¯—LŒø(— –Ê‚Í’e‚­)
+    // æ¿ã®è¡¨é¢(ãƒ­ãƒ¼ã‚«ãƒ«Z+å´)ã‹ã‚‰å½“ãŸã£ãŸã¨ãã ã‘æœ‰åŠ¹(è£é¢ã¯å¼¾ã)
     if (FVector::DotProduct(Hit.ImpactNormal, Zone->GetActorUpVector()) < 0.5f)
     {
         return;
     }
 
-    // ‚±‚Ì–Ê‚É’u‚¯‚éƒgƒ‰ƒbƒv‚ª–¢İ’è‚È‚çƒvƒŒƒrƒ…[‚ào‚³‚È‚¢
+    // ã“ã®é¢ã«ç½®ã‘ã‚‹ãƒˆãƒ©ãƒƒãƒ—ãŒæœªè¨­å®šãªã‚‰ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ã‚‚å‡ºã•ãªã„
     const TSubclassOf<ATrapBase> SelectedClass = GetSelectedTrapClass();
     if (!SelectedClass) { return; }
 
 
-    //ƒXƒiƒbƒv‚Æ‹ó‚«Šm”F
+    //ã‚¹ãƒŠãƒƒãƒ—ã¨ç©ºãç¢ºèª
     FVector Snapped; FIntPoint Cell;
     if (Zone->TrySnap(Hit.ImpactPoint, Snapped, Cell)
         && Zone->IsCellFree(Cell) 
@@ -126,14 +126,14 @@ void UTrapPlacementComponent::UpdateTarget()
     {
         bHasValidTarget = true;
         
-        //ƒ^[ƒQƒbƒg‚Ìî•ñ‚ğæ“¾
+        //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®æƒ…å ±ã‚’å–å¾—
         TargetLocation = Snapped;
         TargetCell = Cell;
         TargetZone = Zone;
     }
 }
 
-//ƒgƒ‰ƒbƒvİ’u—p
+//ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®ç”¨
 bool UTrapPlacementComponent::PlaceTrap()
 {
     const TSubclassOf<ATrapBase> ClassToSpawn = GetSelectedTrapClass();
@@ -147,25 +147,25 @@ bool UTrapPlacementComponent::PlaceTrap()
     const FTransform SpawnTransform(TargetZone->GetActorQuat(), TargetLocation);
 
     ATrapBase* Trap = GetWorld()->SpawnActor<ATrapBase>(ClassToSpawn, SpawnTransform, Params);
-    //ƒgƒ‰ƒbƒvİ’uƒ`ƒFƒbƒN
+    //ãƒˆãƒ©ãƒƒãƒ—è¨­ç½®ãƒã‚§ãƒƒã‚¯
     if (!Trap) { return false; }
 
     TargetZone->RegisterTrap(TargetCell, Trap);
     return true;
 }
 
-//ƒAƒNƒ^[ÚG”»’è—p
+//ã‚¢ã‚¯ã‚¿ãƒ¼æ¥è§¦åˆ¤å®šç”¨
 bool UTrapPlacementComponent::IsCellBlocked(const ATrapPlacementZone* Zone, const FVector& CellLocation) const
 {
     const float Half = Zone->CellSize * 0.5f;
     const FVector Center = CellLocation + Zone->GetActorUpVector() * Half;
 
-    //‘«Œ³‚â”Â‚Æ‚ÌÚG‚¾‚¯‚Å’e‚©‚È‚¢‚æ‚¤A­‚µ¬‚³‚­‚·‚é
+    //è¶³å…ƒã‚„æ¿ã¨ã®æ¥è§¦ã ã‘ã§å¼¾ã‹ãªã„ã‚ˆã†ã€å°‘ã—å°ã•ãã™ã‚‹
     const FCollisionShape Box = FCollisionShape::MakeBox(FVector(Half * 0.9f));
 
     FCollisionQueryParams QParams(SCENE_QUERY_STAT(TrapOverlap), false);
 
-    //d‚È‚Á‚½‚ç’u‚¯‚È‚¢
+    //é‡ãªã£ãŸã‚‰ç½®ã‘ãªã„
     return GetWorld()->OverlapAnyTestByChannel(
         Center, Zone->GetActorQuat(), ECC_Pawn, Box, QParams);
 }

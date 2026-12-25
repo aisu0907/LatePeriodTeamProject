@@ -1,9 +1,9 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
 #include "CoreMinimal.h"
-#include "TrapBase.h"
+#include "Trap/TrapBase.h"
 #include "IceFloor.generated.h"
 
 class UCharacterMovementComponent;
@@ -22,7 +22,7 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason)override;
 
-	//Šî’ê‚Ì“¥‚ñ‚¾‚ç”­“®‚ğ–³Œø
+	//åŸºåº•ã®è¸ã‚“ã ã‚‰ç™ºå‹•ã‚’ç„¡åŠ¹
 	virtual bool CanTrigger(AActor* TriggeringActor)const override { return false; }
 
 	UFUNCTION()
@@ -37,29 +37,29 @@ protected:
 	void ApplyIce(UCharacterMovementComponent* Move);
 	void ReleaseIce(UCharacterMovementComponent* Move);
 
-	//playƒtƒF[ƒY’†
+	//playãƒ•ã‚§ãƒ¼ã‚ºä¸­
 	bool IsIceActive()const;
 
-	//ƒtƒF[ƒY‚É‡‚í‚¹‚Ä“K‰
+	//ãƒ•ã‚§ãƒ¼ã‚ºã«åˆã‚ã›ã¦é©å¿œ
 	void SyncIce();
 
 protected:
-	//•X‚Ì–€C
+	//æ°·ã®æ‘©æ“¦
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ice", meta = (ClapMin="0.0"))
 	float IceGroundFriction = 0.3f;
 
-	//•X‚ÌŒ¸‘¬
+	//æ°·ã®æ¸›é€Ÿ
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ice", meta = (ClapMin = "0.0"))
 	float IceBrakingDeceleration = 50.f;
 
 private:
-	//æ‚Á‚Ä‚¢‚éƒLƒƒƒ‰‚ğ‹L˜^
+	//ä¹—ã£ã¦ã„ã‚‹ã‚­ãƒ£ãƒ©ã‚’è¨˜éŒ²
 	TSet<TWeakObjectPtr<UCharacterMovementComponent>>Overlapping;
 
-	//ƒLƒƒƒ‰‚É’á–€C‚ğ“K—p
+	//ã‚­ãƒ£ãƒ©ã«ä½æ‘©æ“¦ã‚’é©ç”¨
 	TSet<TWeakObjectPtr<UCharacterMovementComponent>>AffectedMoves;
 
-	//“¯Šú‚Ìƒ^ƒCƒ}[
+	//åŒæœŸã®ã‚¿ã‚¤ãƒãƒ¼
 	FTimerHandle SyncTimer;
 
 };

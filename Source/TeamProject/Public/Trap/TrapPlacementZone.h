@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -13,7 +13,7 @@ class UMaterialInstanceDynamic;
 
 #define ECC_Placement ECC_GameTraceChannel1
 
-//ƒGƒŠƒA‚Ìí—Ş•ª‚¯
+//ã‚¨ãƒªã‚¢ã®ç¨®é¡åˆ†ã‘
 UENUM(BlueprintType)
 enum class EPlacementSurface : uint8
 {
@@ -30,36 +30,36 @@ public:
 	// Sets default values for this actor's properties
 	ATrapPlacementZone();
 
-	// ƒ][ƒ“‚Ì‰Â‹‰»‚Ì•\¦/”ñ•\¦‚ğØ‚è‘Ö‚¦‚é
+	// ã‚¾ãƒ¼ãƒ³ã®å¯è¦–åŒ–ã®è¡¨ç¤º/éè¡¨ç¤ºã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹
 	UFUNCTION(BlueprintCallable, Category = "Zone")
 	void SetZoneVisible(bool bVisible);
 
-	// ‰Â‹‰»—p‚Ìƒ}ƒeƒŠƒAƒ‹
+	// å¯è¦–åŒ–ç”¨ã®ãƒãƒ†ãƒªã‚¢ãƒ«
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Zone")
 	TObjectPtr<UMaterialInterface> ZoneMaterial;
 
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UBoxComponent> ZoneBox;
 
-	// °—p‚©•Ç—p‚©i’u‚¯‚éƒgƒ‰ƒbƒv‚Ìí—Ş‚ğŒˆ‚ß‚éj
+	// åºŠç”¨ã‹å£ç”¨ã‹ï¼ˆç½®ã‘ã‚‹ãƒˆãƒ©ãƒƒãƒ—ã®ç¨®é¡ã‚’æ±ºã‚ã‚‹ï¼‰
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Zone")
 	EPlacementSurface SurfaceType = EPlacementSurface::Floor;
 
-	// 1ƒ}ƒX‚Ì‘å‚«‚³(cm)
+	// 1ãƒã‚¹ã®å¤§ãã•(cm)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid")
 	float CellSize = 100.f;
 
-	// ƒ[ƒ‹ƒhÀ•W‚ğƒ}ƒX’†S‚É‹z’…Bƒ][ƒ“ŠO‚È‚ç false
+	// ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã‚’ãƒã‚¹ä¸­å¿ƒã«å¸ç€ã€‚ã‚¾ãƒ¼ãƒ³å¤–ãªã‚‰ false
 	bool TrySnap(const FVector& WorldPoint, FVector& OutLocation, FIntPoint& OutCell) const;
 
-	// ƒ}ƒX‚ª‹ó‚¢‚Ä‚¢‚é‚©iİ’uÏ‚İƒgƒ‰ƒbƒv‚ª”j‰ó‚³‚ê‚Ä‚¢‚ê‚Î‹ó‚«‚Æ‚µ‚Äˆµ‚¤j
+	// ãƒã‚¹ãŒç©ºã„ã¦ã„ã‚‹ã‹ï¼ˆè¨­ç½®æ¸ˆã¿ãƒˆãƒ©ãƒƒãƒ—ãŒç ´å£Šã•ã‚Œã¦ã„ã‚Œã°ç©ºãã¨ã—ã¦æ‰±ã†ï¼‰
 	bool IsCellFree(FIntPoint Cell) const;
 
-	// İ’u‚µ‚½ƒgƒ‰ƒbƒv‚ğƒ}ƒX‚É“o˜^ / ‰ğœ
+	// è¨­ç½®ã—ãŸãƒˆãƒ©ãƒƒãƒ—ã‚’ãƒã‚¹ã«ç™»éŒ² / è§£é™¤
 	void RegisterTrap(FIntPoint Cell, AActor* Trap);
 	void ReleaseCell(FIntPoint Cell);
 
-	// BP‘¤‚Å‰‰o‚ğ‘«‚·‚½‚ß‚ÌƒtƒbƒN(–{‘Ì‚ÍBP‚ÅÀ‘•BC++‚É‚Í‘‚©‚È‚¢)
+	// BPå´ã§æ¼”å‡ºã‚’è¶³ã™ãŸã‚ã®ãƒ•ãƒƒã‚¯(æœ¬ä½“ã¯BPã§å®Ÿè£…ã€‚C++ã«ã¯æ›¸ã‹ãªã„)
 	UFUNCTION(BlueprintImplementableEvent, Category = "Zone")
 	void OnCellOccupied(FIntPoint Cell, bool bOccupied);
 	
@@ -69,7 +69,7 @@ protected:
 
 private:
 
-	// ƒ][ƒ“ƒƒbƒVƒ…
+	// ã‚¾ãƒ¼ãƒ³ãƒ¡ãƒƒã‚·ãƒ¥
 	UPROPERTY(VisibleAnywhere, Category = "Zone")
 	TObjectPtr<UStaticMeshComponent> ZoneMesh;
 

@@ -1,7 +1,7 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "SpikeTrap.h"
+#include "Trap/Actors/SpikeTrap.h"
 #include "Components/BoxComponent.h"
 #include "AdventurerCharacter.h"
 
@@ -16,9 +16,9 @@ ASpikeTrap::ASpikeTrap()
 
 	TriggerBox = CreateDefaultSubobject<UBoxComponent>(TEXT("TriggerBox"));
 	TriggerBox->SetBoxExtent(FVector(100.f, 100.f, 50.f));
-	SetupTriggerVolume(TriggerBox);	//e‚ÌBeginPlay‚ÅOverla@‚ª“o˜^‚³‚ê‚é
+	SetupTriggerVolume(TriggerBox);	//è¦ªã®BeginPlayã§Overla@ãŒç™»éŒ²ã•ã‚Œã‚‹
 
-	ActivationDelay = 0.5f;//“¥‚ñ‚Å‚©‚ç0.5•bŒã‚É‚Æ‚°‚ªo‚é
+	ActivationDelay = 0.5f;//è¸ã‚“ã§ã‹ã‚‰0.5ç§’å¾Œã«ã¨ã’ãŒå‡ºã‚‹
 	CooldownTime = 3.f;
 
 	SpikesMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("SpikesMeshMesh"));
@@ -32,7 +32,7 @@ void ASpikeTrap::BeginPlay()
 {
 	Super::BeginPlay();
 
-	//ƒGƒfƒBƒ^[‚Å•Ï‚¦‚½lowedLocatoiom‚ğ”½‰f‚µ‚ÄA‰B‚ê‚½ƒIƒWƒ…ƒ^ƒC‚©‚çn‚ß‚é
+	//ã‚¨ãƒ‡ã‚£ã‚¿ãƒ¼ã§å¤‰ãˆãŸlowedLocatoiomã‚’åæ˜ ã—ã¦ã€éš ã‚ŒãŸã‚ªã‚¸ãƒ¥ã‚¿ã‚¤ã‹ã‚‰å§‹ã‚ã‚‹
 	TargetLocation = LoweredLocation;
 	SpikesMesh->SetRelativeLocation(LoweredLocation);
 }
@@ -45,7 +45,7 @@ void ASpikeTrap::Tick(float DeltaTime)
 	const FVector Next = FMath::VInterpConstantTo(Current, TargetLocation, DeltaTime, MoveSpeed);
 	SpikesMesh->SetRelativeLocation(Next);
 
-	//–Ú•W‚É‚Â‚¢‚½‚çTICK‚ğ~‚ß‚é
+	//ç›®æ¨™ã«ã¤ã„ãŸã‚‰TICKã‚’æ­¢ã‚ã‚‹
 	if (Next.Equals(TargetLocation, 0.1f))
 	{
 		SpikesMesh->SetRelativeLocation(TargetLocation);
@@ -65,7 +65,7 @@ void ASpikeTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 	OnSpikesRaised();
 
 
-	//—\”õ“®ì’ˆ‚É“¦‚°‚½ê‡‚Í“–‚½‚ç‚È‚¢‚æ‚¤‚ÉA”­“®“_‚Å”ÍˆÍ“à‚É‚¢‚éPawn‚Éƒ_ƒ[ƒW
+	//äºˆå‚™å‹•ä½œå®™ã«é€ƒã’ãŸå ´åˆã¯å½“ãŸã‚‰ãªã„ã‚ˆã†ã«ã€ç™ºå‹•æ™‚ç‚¹ã§ç¯„å›²å†…ã«ã„ã‚‹Pawnã«ãƒ€ãƒ¡ãƒ¼ã‚¸
 	TArray<AActor*>Overlapping;
 	TriggerBox->GetOverlappingActors(Overlapping, APawn::StaticClass());
 	for (AActor* Actor:Overlapping)

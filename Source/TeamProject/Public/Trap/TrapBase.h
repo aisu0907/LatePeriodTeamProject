@@ -1,10 +1,10 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "TrapPlacementZone.h" 
+#include "Trap/TrapPlacementZone.h" 
 #include "TrapBase.generated.h"
 
 class UShapeComponent;
@@ -12,7 +12,7 @@ class UStaticMeshComponent;
 class AGamePlayModeBase;
 class AGamePlayStateBase;
 
-//ƒiƒCƒAƒKƒ‰
+//ãƒŠã‚¤ã‚¢ã‚¬ãƒ©
 class UNiagaraSystem;
 
 UENUM(BlueprintType, meta = (Bitflags, UseEnumValuesAsMaskValuesInEditor = "true"))
@@ -23,7 +23,7 @@ enum class EPlaceableSurface : uint8
 	Wall = 1 << 1
 };
 
-//ƒgƒ‰ƒbƒv‚Ìó‘ÔŠÇ——p
+//ãƒˆãƒ©ãƒƒãƒ—ã®çŠ¶æ…‹ç®¡ç†ç”¨
 UENUM(BlueprintType)
 enum class ETrapState : uint8
 {
@@ -33,7 +33,7 @@ enum class ETrapState : uint8
 	Disabled
 };
 
-UCLASS(Abstract) //ƒGƒfƒBƒ^[ã‚Å‚Ìİ’u•s‰Â
+UCLASS(Abstract) //ã‚¨ãƒ‡ã‚£ã‚¿ãƒ¼ä¸Šã§ã®è¨­ç½®ä¸å¯
 class TEAMPROJECT_API ATrapBase : public AActor
 {
 	GENERATED_BODY()
@@ -46,14 +46,14 @@ public:
 	// TrapBase.h
 	UStaticMeshComponent* GetTrapMesh() const { return TrapMesh; }
 
-	//ŠO•”‚©‚ç‚Ìƒgƒ‰ƒbƒv‚Ìó‘ÔQÆ
+	//å¤–éƒ¨ã‹ã‚‰ã®ãƒˆãƒ©ãƒƒãƒ—ã®çŠ¶æ…‹å‚ç…§
 	UFUNCTION(BlueprintPure, Category = "Trap")
 	ETrapState GetTrapState() const { return TrapState; }
 
 	UFUNCTION(BlueprintPure, Category = "Trap")
 	FText GetTrapName() const { return TrapName; }
 
-	//ŠO•”‚©‚ç‚Ìƒgƒ‰ƒbƒvON/OFFØ‚è‘Ö‚¦
+	//å¤–éƒ¨ã‹ã‚‰ã®ãƒˆãƒ©ãƒƒãƒ—ON/OFFåˆ‡ã‚Šæ›¿ãˆ
 	UFUNCTION(BlueprintCallable, Category = "Trap")
 	void SetTrapEnabled(bool bEnabled);
 
@@ -61,28 +61,28 @@ public:
 		meta = (Bitmask, BitmaskEnum = "/Script/TeamProject.EPlaceableSurface"))
 	int32 PlaceableSurfaces = static_cast<int32>(EPlaceableSurface::Floor); 
 
-	//ƒgƒ‰ƒbƒv‚Ìİ’u‚Ìí—Ş”»’è—p
+	//ãƒˆãƒ©ãƒƒãƒ—ã®è¨­ç½®ã®ç¨®é¡åˆ¤å®šç”¨
 	bool CanPlaceOn(EPlacementSurface Surface) const
 	{
-		//—§‚Á‚Ä‚¢ƒrƒbƒg‚Ì”‚Åƒgƒ‰ƒbƒv‚Ìí—Ş‚ğ”»’è‚·‚é
+		//ç«‹ã£ã¦ã„ãƒ“ãƒƒãƒˆã®æ•°ã§ãƒˆãƒ©ãƒƒãƒ—ã®ç¨®é¡ã‚’åˆ¤å®šã™ã‚‹
 		const int32 Bit = (Surface == EPlacementSurface::Floor)
 			? static_cast<int32>(EPlaceableSurface::Floor)
 			: static_cast<int32>(EPlaceableSurface::Wall);
 		return (PlaceableSurfaces & Bit) != 0;
 	}
 
-	//ƒV[ƒ‹ƒhŒø‰Ê(’Ç‰Á)
-	static FName AddTrapGuard(AActor* Actor);		//‚Â‚¯‚½ƒK[ƒh‚Ìƒ^ƒO‚ğ•Ô‚·
-	static bool ConsumeTrapGuard(AActor* Actor);	//ƒK[ƒh‚ª‚ ‚é‚Æˆê‚Â‚ğÁ”ï‚·‚éBtrue‚ğ•Ô‚·
+	//ã‚·ãƒ¼ãƒ«ãƒ‰åŠ¹æœ(è¿½åŠ )
+	static FName AddTrapGuard(AActor* Actor);		//ã¤ã‘ãŸã‚¬ãƒ¼ãƒ‰ã®ã‚¿ã‚°ã‚’è¿”ã™
+	static bool ConsumeTrapGuard(AActor* Actor);	//ã‚¬ãƒ¼ãƒ‰ãŒã‚ã‚‹ã¨ä¸€ã¤ã‚’æ¶ˆè²»ã™ã‚‹ã€‚trueã‚’è¿”ã™
 
 	UFUNCTION(BlueprintCallable, Category = "Trap")
 	bool TryGuard(AActor* Victim);
 
-	// ƒK[ƒh‚É¬Œ÷‚µ‚½‚Æ‚«‚ÉŒÄ‚Î‚ê‚é(ƒuƒ‹[ƒvƒŠƒ“ƒg‚Å‰¹‚â‰‰o‚ğì‚ê‚é)
+	// ã‚¬ãƒ¼ãƒ‰ã«æˆåŠŸã—ãŸã¨ãã«å‘¼ã°ã‚Œã‚‹(ãƒ–ãƒ«ãƒ¼ãƒ—ãƒªãƒ³ãƒˆã§éŸ³ã‚„æ¼”å‡ºã‚’ä½œã‚Œã‚‹)
 	UFUNCTION(BlueprintImplementableEvent, Category = "Trap")
 	void OnGuarded(AActor* Victim);
 
-	// ƒK[ƒh¬Œ÷‚ÉA”íŠQÒ‚ÌˆÊ’u‚Éo‚·ƒGƒtƒFƒNƒg(”CˆÓ)
+	// ã‚¬ãƒ¼ãƒ‰æˆåŠŸæ™‚ã«ã€è¢«å®³è€…ã®ä½ç½®ã«å‡ºã™ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(ä»»æ„)
 	UPROPERTY(EditAnywhere, Category = "Trap|Guard")
 	UNiagaraSystem* GuardEffect = nullptr;
 
@@ -91,27 +91,27 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	//‘å‚Ü‚©‚ÈğŒ•ªŠò
+	//å¤§ã¾ã‹ãªæ¡ä»¶åˆ†å²
 	virtual bool CanTrigger(AActor* TriggeringActor) const;
 
-	//ƒgƒ‰ƒbƒv‚Å‘Šè‚É‹N‚±‚·ˆ—
+	//ãƒˆãƒ©ãƒƒãƒ—ã§ç›¸æ‰‹ã«èµ·ã“ã™å‡¦ç†
 	UFUNCTION(BlueprintNativeEvent, Category = "Trap")
 	void ActivateTrap(AActor* TriggeringActor);
 	virtual void ActivateTrap_Implementation(AActor* TriggeringActor);
 
-	//ƒgƒ‰ƒbƒv‚Ìó‘Ô‚ğƒŠƒZƒbƒg‚·‚é—p
+	//ãƒˆãƒ©ãƒƒãƒ—ã®çŠ¶æ…‹ã‚’ãƒªã‚»ãƒƒãƒˆã™ã‚‹ç”¨
 	UFUNCTION(BlueprintNativeEvent, Category = "Trap")
 	void ResetTrap();
 
 	virtual void ResetTrap_Implementation();
 
-	//ƒvƒŒƒCƒ„[ƒ`ƒFƒbƒNƒ|ƒCƒ“ƒg“]‘——p
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒã‚§ãƒƒã‚¯ãƒã‚¤ãƒ³ãƒˆè»¢é€ç”¨
 	void SendToCheckpoint(AActor* Victim);
 
-	//ƒIƒuƒWƒFƒNƒgƒRƒŠƒWƒ‡ƒ“İ’è
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚³ãƒªã‚¸ãƒ§ãƒ³è¨­å®š
 	void SetupTriggerVolume(UShapeComponent* Shape);
 
-	//Õ“Ë”»’è
+	//è¡çªåˆ¤å®š
 	UFUNCTION()
 	void OnTriggerBeginOverlap(
 		UPrimitiveComponent* OverlappedComp, 
@@ -121,7 +121,7 @@ protected:
 		bool bFromSweep, 
 		const FHitResult& SweepResult);
 
-	//ƒgƒ‰ƒbƒv‚Ì“®‚«
+	//ãƒˆãƒ©ãƒƒãƒ—ã®å‹•ã
 	void TriggerTrap(AActor* TriggeringActor);
 	//
 	void ExecuteActivation(TWeakObjectPtr<AActor> WeakActor);
@@ -130,40 +130,40 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<USceneComponent> Root;
 
-	//ƒƒbƒVƒ…
+	//ãƒ¡ãƒƒã‚·ãƒ¥
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UStaticMeshComponent> TrapMesh;
 
-	//ƒRƒŠƒWƒ‡ƒ“
+	//ã‚³ãƒªã‚¸ãƒ§ãƒ³
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UShapeComponent> TriggerVolume;
 
-	//ˆê“x‚«‚è‚Ìƒgƒ‰ƒbƒv—p true‚Å‚à‚¤”­“®‚µ‚È‚¢
+	//ä¸€åº¦ãã‚Šã®ãƒˆãƒ©ãƒƒãƒ—ç”¨ trueã§ã‚‚ã†ç™ºå‹•ã—ãªã„
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap")
 	FText TrapName = FText::FromString(TEXT("Unnamed"));
 
 
-	//—\’›‰‰o—p
+	//äºˆå…†æ¼”å‡ºç”¨
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap", meta = (ClampMin = "0.0"))
 	float ActivationDelay = 0.f;
 
-	//ƒgƒ‰ƒbƒv‚ÌƒN[ƒ‹ƒ^ƒCƒ€
+	//ãƒˆãƒ©ãƒƒãƒ—ã®ã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap", meta = (ClampMin = "0.0"))
 	float CooldownTime = 3.f;
 
-	//ˆê“x‚«‚è‚Ìƒgƒ‰ƒbƒv—p true‚Å‚à‚¤”­“®‚µ‚È‚¢
+	//ä¸€åº¦ãã‚Šã®ãƒˆãƒ©ãƒƒãƒ—ç”¨ trueã§ã‚‚ã†ç™ºå‹•ã—ãªã„
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trap")
 	bool bOneShot = false;
 
-	//ƒgƒ‰ƒbƒv‚Ìó‘Ô•Û‘¶—p
+	//ãƒˆãƒ©ãƒƒãƒ—ã®çŠ¶æ…‹ä¿å­˜ç”¨
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Trap")
 	ETrapState TrapState = ETrapState::Idle;
 
-	//ƒQ[ƒ€ƒXƒe[ƒg
+	//ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ãƒˆ
 	UPROPERTY()
 	TObjectPtr<AGamePlayStateBase> GS;
 
-	//ƒ^ƒCƒ}[ŠÇ——p
+	//ã‚¿ã‚¤ãƒãƒ¼ç®¡ç†ç”¨
 	FTimerHandle ActivationTimer;
 	FTimerHandle CooldownTimer;
 };

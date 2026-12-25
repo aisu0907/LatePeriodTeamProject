@@ -1,9 +1,9 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
 #include "CoreMinimal.h"
-#include "TrapBase.h"
+#include "Trap/TrapBase.h"
 #include "SpikeTrap.generated.h"
 
 class UBoxComponent;
@@ -29,31 +29,31 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UBoxComponent> TriggerBox;
 
-	// —^‚¦‚éƒ_ƒ[ƒW
+	// ä¸ãˆã‚‹ãƒ€ãƒ¡ãƒ¼ã‚¸
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap")
 	float Damage = 20.f;
 
-	// ƒgƒQ‚ªo‚é‰‰o(Timeline‚È‚Ç‚Å“®‚©‚·—p)
+	// ãƒˆã‚²ãŒå‡ºã‚‹æ¼”å‡º(Timelineãªã©ã§å‹•ã‹ã™ç”¨)
 	UFUNCTION(BlueprintImplementableEvent, Category = "Trap")
 	void OnSpikesRaised();
 
-	// ƒgƒQ‚ª–ß‚é‰‰o
+	// ãƒˆã‚²ãŒæˆ»ã‚‹æ¼”å‡º
 	UFUNCTION(BlueprintImplementableEvent, Category = "Trap")
 	void OnSpikesLowered();
 	
-	//j‚ÌƒƒbƒVƒ…
+	//é‡ã®ãƒ¡ãƒƒã‚·ãƒ¥
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UStaticMeshComponent>SpikesMesh;
 
-	//j‚ª‰B‚ê‚Ä‚¢‚éˆÊ’u
+	//é‡ãŒéš ã‚Œã¦ã„ã‚‹ä½ç½®
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spike")
 	FVector LoweredLocation = FVector(0.f, 0.f, -100.f);
 
-	//j‚ªo‚Ä‚¢‚éˆÊ’u
+	//é‡ãŒå‡ºã¦ã„ã‚‹ä½ç½®
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spike")
 	FVector ReisedLocation = FVector(0.f, 0.f, 0.f);
 	
-	// j‚ª“®‚­‘¬‚³(cm/•b)
+	// é‡ãŒå‹•ãé€Ÿã•(cm/ç§’)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spike")
 	float MoveSpeed = 400.f;
 

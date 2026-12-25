@@ -1,7 +1,7 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "PickUpItem.h"
+#include "FieldActors/PickUpItem.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/Character.h"
@@ -18,24 +18,24 @@
 #include "Kismet/GameplayStatics.h"
 #include "Particles/ParticleSystem.h"
 #include "Particles/ParticleSystemComponent.h"
-#include"Camera/CameraComponent.h"
+#include "Camera/CameraComponent.h"
 
 #include "Audio/AudioHelper.h"
 
-#include "TrapBase.h"
+#include "Trap/TrapBase.h"
 
 #include "GamePlayStateBase.h"
 
 namespace
 {
-	//‚Á•‰Èˆãˆ«‰»‚Ìd•¡‚µ‚½‚Æ‚«‚æ‚¤
+	//ã£æ­¯ç§‘åŒ»æ‚ªåŒ–ã®é‡è¤‡ã—ãŸã¨ãã‚ˆã†
 	TMap<TWeakObjectPtr<UCameraComponent>, uint32>GVisionOwner;
 	uint32 GVisionNextId = 1;
-	//ƒXƒP[ƒ‹‚É0²‚ª‚ ‚Á‚½‚ç‡‚í‚¹‚é
+	//ã‚¹ã‚±ãƒ¼ãƒ«ã«0è»¸ãŒã‚ã£ãŸã‚‰åˆã‚ã›ã‚‹
 	FVector FixZeroScale(FVector S)
 	{
 		const float MaxAxis = FMath::Max3(FMath::Abs(S.X), FMath::Abs(S.Y), FMath::Abs(S.Z));
-		const float Fill = FMath::IsNearlyZero(MaxAxis) ? 1.f : MaxAxis;   // ‘S•” 0 ‚È‚ç 1
+		const float Fill = FMath::IsNearlyZero(MaxAxis) ? 1.f : MaxAxis;   // å…¨éƒ¨ 0 ãªã‚‰ 1
 		if (FMath::IsNearlyZero(S.X)) { S.X = Fill; }
 		if (FMath::IsNearlyZero(S.Y)) { S.Y = Fill; }
 		if (FMath::IsNearlyZero(S.Z)) { S.Z = Fill; }
@@ -70,7 +70,7 @@ void APickUpItem::BeginPlay()
 	InitialTransform = GetActorTransform();
 }
 
-//ƒtƒF[ƒY•Ï‰»‚ğŒ©’£‚é
+//ãƒ•ã‚§ãƒ¼ã‚ºå¤‰åŒ–ã‚’è¦‹å¼µã‚‹
 void APickUpItem::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
@@ -80,7 +80,7 @@ void APickUpItem::Tick(float DeltaTime)
 
 	const EGamePhase Now = State->GetPhase();
 
-	// Å‰‚Ì1‰ñ:Œ»İ‚ÌƒtƒF[ƒY‚ğ”½‰f‚·‚é‚¾‚¯
+	// æœ€åˆã®1å›:ç¾åœ¨ã®ãƒ•ã‚§ãƒ¼ã‚ºã‚’åæ˜ ã™ã‚‹ã ã‘
 	if (!bPhaseInitialized)
 	{
 		bPhaseInitialized = true;
@@ -91,7 +91,7 @@ void APickUpItem::Tick(float DeltaTime)
 
 	if (Now == LastPhase) return;
 
-	// Play‚ªI‚í‚Á‚½ ¨ •œŠˆ
+	// PlayãŒçµ‚ã‚ã£ãŸ â†’ å¾©æ´»
 	if (LastPhase == EGamePhase::Play && Now == EGamePhase::Result)
 	{
 		RespawnItem();
@@ -102,12 +102,12 @@ void APickUpItem::Tick(float DeltaTime)
 }
 void APickUpItem::ApplyPhase(EGamePhase NewPhase)
 {
-	// ’N‚©‚ª‚Á‚Ä‚¢‚é/g—pÏ‚İ‚Ì‚à‚Ì‚ÍG‚ç‚È‚¢
+	// èª°ã‹ãŒæŒã£ã¦ã„ã‚‹/ä½¿ç”¨æ¸ˆã¿ã®ã‚‚ã®ã¯è§¦ã‚‰ãªã„
 	if (bConsumed || GetAttachParentActor()) return;
 
 	if (NewPhase == EGamePhase::Play)
 	{
-		// —LŒø‰»‚µ‚½“_‚ÅA‚·‚Å‚Éd‚È‚Á‚Ä‚¢‚éƒLƒƒƒ‰‚É‚àƒI[ƒo[ƒ‰ƒbƒv‚ª”­‰Î‚·‚é
+		// æœ‰åŠ¹åŒ–ã—ãŸæ™‚ç‚¹ã§ã€ã™ã§ã«é‡ãªã£ã¦ã„ã‚‹ã‚­ãƒ£ãƒ©ã«ã‚‚ã‚ªãƒ¼ãƒãƒ¼ãƒ©ãƒƒãƒ—ãŒç™ºç«ã™ã‚‹
 		Sphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	}
 	else
@@ -118,7 +118,7 @@ void APickUpItem::ApplyPhase(EGamePhase NewPhase)
 
 void APickUpItem::RespawnItem()
 {
-	// ‚½‚ê‚½‚Ü‚Ü–¢g—p‚¾‚Á‚½ê‡‚ÍA‚¿å‚Ì HeldItem ‚ğ‹ó‚É‚·‚é
+	// æŒãŸã‚ŒãŸã¾ã¾æœªä½¿ç”¨ã ã£ãŸå ´åˆã¯ã€æŒã¡ä¸»ã® HeldItem ã‚’ç©ºã«ã™ã‚‹
 	if (AAdventurerCharacter* Holder = Cast<AAdventurerCharacter>(GetAttachParentActor()))
 	{
 		if (Holder->HeldItem == this)
@@ -131,7 +131,7 @@ void APickUpItem::RespawnItem()
 	SetActorTransform(InitialTransform);
 	SetActorHiddenInGame(false);
 	bConsumed = false;
-	// “–‚½‚è”»’è‚ÍA’¼Œã‚Ì ApplyPhase(Result) ‚ÅƒIƒt‚É‚È‚èAŸ‚ÌPlay‚ÅƒIƒ“‚É‚È‚é
+	// å½“ãŸã‚Šåˆ¤å®šã¯ã€ç›´å¾Œã® ApplyPhase(Result) ã§ã‚ªãƒ•ã«ãªã‚Šã€æ¬¡ã®Playã§ã‚ªãƒ³ã«ãªã‚‹
 }
 void APickUpItem::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
@@ -139,7 +139,7 @@ void APickUpItem::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* Ot
 {
 	if (bConsumed) return;
 
-	// PlayƒtƒF[ƒYˆÈŠO‚ÍE‚¦‚È‚¢(”O‚Ì‚½‚ß‚ÌƒK[ƒh)
+	// Playãƒ•ã‚§ãƒ¼ã‚ºä»¥å¤–ã¯æ‹¾ãˆãªã„(å¿µã®ãŸã‚ã®ã‚¬ãƒ¼ãƒ‰)
 	if (AGamePlayStateBase* State = AGamePlayStateBase::GetState(this))
 	{
 		if (State->GetPhase() != EGamePhase::Play) return;
@@ -170,7 +170,7 @@ void APickUpItem::Use()
 		const FVector Loc = Ch->GetActorLocation() + EffectOffset;
 		const FRotator Rot = Ch->GetActorRotation() + EffectRotation;
 
-		// g‚Á‚½uŠÔ‚Ì’P”­ƒGƒtƒFƒNƒg(Niagara)
+		// ä½¿ã£ãŸç¬é–“ã®å˜ç™ºã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(Niagara)
 		if (UseEffect)
 		{
 			UNiagaraComponent* UseNC = UNiagaraFunctionLibrary::SpawnSystemAtLocation(
@@ -187,14 +187,14 @@ void APickUpItem::Use()
 			}
 		}
 
-		// g‚Á‚½uŠÔ‚Ì’P”­ƒGƒtƒFƒNƒg(Cascade)
+		// ä½¿ã£ãŸç¬é–“ã®å˜ç™ºã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(Cascade)
 		if (UseParticle)
 		{
 			UGameplayStatics::SpawnEmitterAtLocation(
 				GetWorld(), UseParticle, Loc, Rot, EffectScale, true);
 		}
 
-		//‘Šè‚É‚©‚¯‚éŒø‰Ê‚Ì‚½‚ß‚ÉA©•ªˆÈŠO‚ÌƒvƒŒƒCƒ„[‚ğæ‚ÉW‚ß‚é
+		//ç›¸æ‰‹ã«ã‹ã‘ã‚‹åŠ¹æœã®ãŸã‚ã«ã€è‡ªåˆ†ä»¥å¤–ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å…ˆã«é›†ã‚ã‚‹
 		TArray<AAdventurerCharacter*>Opponent;
 		{
 			TArray<AActor*>All;
@@ -209,7 +209,7 @@ void APickUpItem::Use()
 			}
 		}
 
-		//ƒ‰ƒ“ƒ_ƒ€‚ÉƒAƒCƒeƒ€Œø‰Ê‚ğŒˆ‚ß‚é
+		//ãƒ©ãƒ³ãƒ€ãƒ ã«ã‚¢ã‚¤ãƒ†ãƒ åŠ¹æœã‚’æ±ºã‚ã‚‹
 		TArray<int32>Selected;
 		if (bRandomPick)
 		{
@@ -219,11 +219,11 @@ void APickUpItem::Use()
 			const int32 Count = FMath::Min(RandomPickCount, Pool.Num());
 			for(int32 n=0;n<Count;++n)
 			{
-				//d‚İ‚Ì‡Œv
+				//é‡ã¿ã®åˆè¨ˆ
 				float Total = 0.f;
 				for (int32 Idx : Pool) { Total += FMath::Max(Effects[Idx].Weight, 0.f); }
 
-				//’Š‘I(‘S•”‚Ìd‚İ‚ª0‚È‚çA‹Ï“™‚É‘I‚Ô)
+				//æŠ½é¸(å…¨éƒ¨ã®é‡ã¿ãŒ0ãªã‚‰ã€å‡ç­‰ã«é¸ã¶)
 				int32 PickPos = Pool.Num() - 1;
 				if (Total > 0.f)
 				{
@@ -240,7 +240,7 @@ void APickUpItem::Use()
 				}
 
 				Selected.Add(Pool[PickPos]);
-				Pool.RemoveAt(PickPos);//“¯‚¶Œø‰Ê‚Í‘I‚Î‚È‚¢
+				Pool.RemoveAt(PickPos);//åŒã˜åŠ¹æœã¯é¸ã°ãªã„
 			}
 		}
 		else
@@ -248,7 +248,7 @@ void APickUpItem::Use()
 			for (int32 i = 0; i < Effects.Num(); ++i) { Selected.Add(i); }
 		}
 
-		//Œø‰ÊƒŠƒXƒg‚ğ‘S•”“K—p
+		//åŠ¹æœãƒªã‚¹ãƒˆã‚’å…¨éƒ¨é©ç”¨
 		float MaxDuration = 0.1f;
 		for (int32 Idx:Selected)
 		{
@@ -259,7 +259,7 @@ void APickUpItem::Use()
 				ApplyEntry(Ch, E);
 				MaxDuration = FMath::Max(MaxDuration, E.Duration);
 			
-				//Œø‰Ê‰¹
+				//åŠ¹æœéŸ³
 				Audio::PlaySEAtLocation(this, AudioTags::SE_Item_Buff, Ch->GetActorLocation());
 			
 			}
@@ -269,13 +269,13 @@ void APickUpItem::Use()
 				{
 					ApplyEntry(Opp, E);
 
-					//Œø‰Ê‰¹
+					//åŠ¹æœéŸ³
 					Audio::PlaySEAtLocation(this, AudioTags::SE_Item_Debuff, Ch->GetActorLocation());
 				}
 			}
 		}
 
-		// ƒoƒt’†‚Éo‚µ‘±‚¯‚éƒGƒtƒFƒNƒg(Niagara)
+		// ãƒãƒ•ä¸­ã«å‡ºã—ç¶šã‘ã‚‹ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(Niagara)
 		TWeakObjectPtr<UNiagaraComponent> BuffNC;
 		if (PickupEffect)
 		{
@@ -285,7 +285,7 @@ void APickUpItem::Use()
 				EAttachLocation::KeepRelativeOffset, true, ENCPoolMethod::None);
 		}
 
-		// ƒoƒt’†‚Éo‚µ‘±‚¯‚éƒGƒtƒFƒNƒg(Cascade)
+		// ãƒãƒ•ä¸­ã«å‡ºã—ç¶šã‘ã‚‹ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(Cascade)
 		TWeakObjectPtr<UParticleSystemComponent> BuffPSC;
 		if (BuffParticle)
 		{
@@ -295,7 +295,7 @@ void APickUpItem::Use()
 				EAttachLocation::KeepRelativeOffset, false);
 		}
 
-		//ƒoƒtI—¹‚Ìˆ—
+		//ãƒãƒ•çµ‚äº†æ™‚ã®å‡¦ç†
 		FTimerHandle Handle;
 		Ch->GetWorldTimerManager().SetTimer(Handle,
 			FTimerDelegate::CreateWeakLambda(Ch, [Ch, BuffNC, BuffPSC]()
@@ -322,7 +322,7 @@ void APickUpItem::Use()
 	Destroy();
 }
 
-	//Œø‰Ê1Œ•ª‚Ì“K‰
+	//åŠ¹æœ1ä»¶åˆ†ã®é©å¿œ
 void APickUpItem::ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntry& E)
 {
 	if (!Target)return;
@@ -333,7 +333,7 @@ void APickUpItem::ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntr
 	const float Mult = (E.Type == EItemEffectType::Slow)
 		? FMath::Clamp(E.Multiplier, 0.01f, 1.f)
 		: FMath::Max(E.Multiplier, 0.01f);
-	const EItemEffectType Type = E.Type;					//‰º‚©‚çã‚ÉˆÚ“®
+	const EItemEffectType Type = E.Type;					//ä¸‹ã‹ã‚‰ä¸Šã«ç§»å‹•
 	const float Duration = FMath::Max(E.Duration, 0.1f);
 
 	FName GuardTag = NAME_None;
@@ -354,17 +354,17 @@ void APickUpItem::ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntr
 		FPostProcessSettings& S = Cam->PostProcessSettings;
 
 		S.bOverride_VignetteIntensity = true;
-		S.VignetteIntensity = FMath::Lerp(0.4f, 2.0f, I);//ü•Ó‚ğˆÃ‚­
+		S.VignetteIntensity = FMath::Lerp(0.4f, 2.0f, I);//å‘¨è¾ºã‚’æš—ã
 
 		S.bOverride_ColorSaturation = true;
 		S.ColorSaturation = FVector4(1.f, 1.f, 1.f, 1.f) * FMath::Lerp(1.f, 0.3f, I);
 
 		S.bOverride_SceneFringeIntensity = true;
-		S.SceneFringeIntensity = FMath::Lerp(0.f, 4.f, I);//F‚Ì‚É‚¶‚İ
+		S.SceneFringeIntensity = FMath::Lerp(0.f, 4.f, I);//è‰²ã®ã«ã˜ã¿
 
 		Cam->PostProcessBlendWeight = 0.f;
 
-		// ‚±‚ÌƒJƒƒ‰‚ÉÅŒã‚É‚©‚¯‚½Œø‰Ê‚Æ‚µ‚Ä‹L˜^(d‚È‚Á‚½‚çV‚µ‚¢•û‚ª—Dæ)
+		// ã“ã®ã‚«ãƒ¡ãƒ©ã«æœ€å¾Œã«ã‹ã‘ãŸåŠ¹æœã¨ã—ã¦è¨˜éŒ²(é‡ãªã£ãŸã‚‰æ–°ã—ã„æ–¹ãŒå„ªå…ˆ)
 		TWeakObjectPtr<UCameraComponent> WeakCam = Cam;
 		const uint32 MyId = GVisionNextId++;
 		GVisionOwner.Add(WeakCam, MyId);
@@ -374,7 +374,7 @@ void APickUpItem::ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntr
 		const float FadeOut = FMath::Max(E.FadeOut, 0.f);
 		TSharedPtr<FTimerHandle> FadeHandle = MakeShared<FTimerHandle>();
 
-		// ƒtƒF[ƒhƒCƒ“ ¨ ˆÛ ¨ ƒtƒF[ƒhƒAƒEƒg
+		// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³ â†’ ç¶­æŒ â†’ ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆ
 		FTimerDelegate FadeDelegate = FTimerDelegate::CreateWeakLambda(Target,
 			[Target, WeakCam, MyId, StartTime, FadeIn, FadeOut, Duration, FadeHandle]()
 			{
@@ -382,7 +382,7 @@ void APickUpItem::ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntr
 				UWorld* W = Target->GetWorld();
 				const uint32* Owner = GVisionOwner.Find(WeakCam);
 
-				// ƒJƒƒ‰‚ª–³‚¢/V‚µ‚¢Œø‰Ê‚Éˆø‚«Œp‚ª‚ê‚½ ¨ ‚±‚ÌŒø‰Ê‚Í‰½‚à‚¹‚¸I—¹
+				// ã‚«ãƒ¡ãƒ©ãŒç„¡ã„/æ–°ã—ã„åŠ¹æœã«å¼•ãç¶™ãŒã‚ŒãŸ â†’ ã“ã®åŠ¹æœã¯ä½•ã‚‚ã›ãšçµ‚äº†
 				if (!C || !W || !Owner || *Owner != MyId)
 				{
 					Target->GetWorldTimerManager().ClearTimer(*FadeHandle);
@@ -391,9 +391,9 @@ void APickUpItem::ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntr
 
 				const float T = W->GetTimeSeconds() - StartTime;
 
-				const float In = (FadeIn > 0.f) ? T / FadeIn : 1.f;                      // 0¨1
+				const float In = (FadeIn > 0.f) ? T / FadeIn : 1.f;                      // 0â†’1
 				const float Out = (T <= Duration) ? 1.f
-					: (FadeOut > 0.f) ? 1.f - (T - Duration) / FadeOut : 0.f;  // 1¨0
+					: (FadeOut > 0.f) ? 1.f - (T - Duration) / FadeOut : 0.f;  // 1â†’0
 
 				const float Weight = FMath::Clamp(FMath::Min(In, Out), 0.f, 1.f);
 				C->PostProcessBlendWeight = FMath::SmoothStep(0.f, 1.f, Weight);
@@ -410,7 +410,7 @@ void APickUpItem::ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntr
 		break;
 	}
 	}
-	//‚±‚ÌŒø‰Ê‚ÌŠÔ‚¾‚¯o‚µ‘±‚¯‚éƒGƒtƒFƒNƒg
+	//ã“ã®åŠ¹æœã®é–“ã ã‘å‡ºã—ç¶šã‘ã‚‹ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 	TWeakObjectPtr<UNiagaraComponent> LoopNC;
 	if (E.LoopEffect)
 	{
@@ -448,7 +448,7 @@ void APickUpItem::ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntr
 					}
 				}
 		
-				//ŠÔØ‚ê‚É‚È‚Á‚½ƒK[ƒh‚ğŠO‚·
+				//æ™‚é–“åˆ‡ã‚Œã«ãªã£ãŸã‚¬ãƒ¼ãƒ‰ã‚’å¤–ã™
 				if (Type == EItemEffectType::TrapGuard)
 				{
 					Target->Tags.RemoveSingle(GuardTag);

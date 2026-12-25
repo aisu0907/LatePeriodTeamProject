@@ -1,7 +1,7 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "LandmineTrap.h"
+#include "Trap/Actors/LandmineTrap.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -12,16 +12,17 @@
 
 #include "GamePlayStateBase.h"
 #include "TimerManager.h"
+
 // Sets default values
 ALandmineTrap::ALandmineTrap()
 {
 	TriggerSphere = CreateDefaultSubobject<USphereComponent>(TEXT("TriggerSphere"));
 	TriggerSphere->SetSphereRadius(60.f);
-	SetupTriggerVolume(TriggerSphere);	//e‚ÌBeginPlay‚ÅOverlap‚ª“o˜^‚³‚ê‚é
+	SetupTriggerVolume(TriggerSphere);	//è¦ªã®BeginPlayã§OverlapãŒç™»éŒ²ã•ã‚Œã‚‹
 
-	ActivationDelay = 0.4f;	//“¥‚ñ‚Å‚©‚ç0.4•bŒã‚É”š”­
+	ActivationDelay = 0.4f;	//è¸ã‚“ã§ã‹ã‚‰0.4ç§’å¾Œã«çˆ†ç™º
 	CooldownTime = 1.f;
-	bOneShot = true;		//ˆê“x”š”­‚µ‚½‚çA‚à‚¤”­“®‚µ‚È‚¢
+	bOneShot = true;		//ä¸€åº¦çˆ†ç™ºã—ãŸã‚‰ã€ã‚‚ã†ç™ºå‹•ã—ãªã„
 }
 
 
@@ -41,15 +42,15 @@ void ALandmineTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 
 	Audio::PlaySEAtLocation(this, AudioTags::SE_Trap_Landmine,GetActorLocation());
 
-	//‰‰o‚Æ’n—‹–{‘Ì‚ğÁ‚·
+	//æ¼”å‡ºã¨åœ°é›·æœ¬ä½“ã‚’æ¶ˆã™
 	OnExploded();
 	TrapMesh->SetVisibility(false);
 
-	//ƒtƒF[ƒY‚ª Play ‚©‚ç•Ï‚í‚Á‚½‚ç•œŠˆ‚³‚¹‚é(0.2•b‚²‚Æ‚ÉŠm”F)
+	//ãƒ•ã‚§ãƒ¼ã‚ºãŒ Play ã‹ã‚‰å¤‰ã‚ã£ãŸã‚‰å¾©æ´»ã•ã›ã‚‹(0.2ç§’ã”ã¨ã«ç¢ºèª)
 	GetWorldTimerManager().SetTimer(
 		RespawnWatchTimer, this, &ALandmineTrap::WatchForRespawn, 0.2f, true);
 
-	//”š”­”ÍˆÍ“à‚ÌƒvƒŒƒCƒ„[‚ğ‰ŠúˆÊ’u‚Ö–ß‚·
+	//çˆ†ç™ºç¯„å›²å†…ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’åˆæœŸä½ç½®ã¸æˆ»ã™
 	TArray<AActor*> Players;
 	UGameplayStatics::GetAllActorsOfClass(this, AAdventurerCharacter::StaticClass(), Players);
 
@@ -59,19 +60,19 @@ void ALandmineTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 		if (!Player)
 			continue;
 
-		//”ÍˆÍŠO‚È‚ç–³‹
+		//ç¯„å›²å¤–ãªã‚‰ç„¡è¦–
 		if (FVector::Dist(Player->GetActorLocation(), GetActorLocation()) > ExplosionRadius)
 			continue;
-		//ƒK[ƒh
+		//ã‚¬ãƒ¼ãƒ‰
 		if (TryGuard(Player))
 			continue;
 
-		//ƒmƒbƒNƒoƒbƒN
+		//ãƒãƒƒã‚¯ãƒãƒƒã‚¯
 		FVector Dir = Player->GetActorLocation() - GetActorLocation();
 		Dir.Z = 0.f;
 		Dir = Dir.GetSafeNormal();
 
-		//•ûŒü‚ªo‚È‚¢ê‡‚ÍŒü‚«‚ğ‹t‚Ö”ò‚Î‚·
+		//æ–¹å‘ãŒå‡ºãªã„å ´åˆã¯å‘ãã‚’é€†ã¸é£›ã°ã™
 		if (Dir.IsNearlyZero())
 		{
 			Dir = -Player->GetActorForwardVector();
@@ -87,7 +88,7 @@ void ALandmineTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 
 void ALandmineTrap::WatchForRespawn()
 {
-	//ƒQ[ƒ€ƒ‚[ƒh‚Å‚È‚¢‚Æ‚«‚ÉA‚Ü‚½‚ÍƒQ[ƒ€ƒ‚[ƒh’†‚È‚ç•œŠˆ‚µ‚È‚¢
+	//ã‚²ãƒ¼ãƒ ãƒ¢ãƒ¼ãƒ‰ã§ãªã„ã¨ãã«ã€ã¾ãŸã¯ã‚²ãƒ¼ãƒ ãƒ¢ãƒ¼ãƒ‰ä¸­ãªã‚‰å¾©æ´»ã—ãªã„
 	if (!GS || GS->GetPhase() == EGamePhase::Play)
 		return;
 
@@ -96,9 +97,9 @@ void ALandmineTrap::WatchForRespawn()
 }
 void ALandmineTrap::ResetLandMine()
 {
-	//ƒ^ƒCƒ}[’â~
+	//ã‚¿ã‚¤ãƒãƒ¼åœæ­¢
 	SetTrapEnabled(true);
 
-	//Œ©‚½–Ú‚ğ•œŠˆ
+	//è¦‹ãŸç›®ã‚’å¾©æ´»
 	TrapMesh->SetVisibility(true);
 }

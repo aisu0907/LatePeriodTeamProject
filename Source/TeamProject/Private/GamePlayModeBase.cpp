@@ -5,7 +5,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerStart.h"
-#include "TrapPlacementZone.h"
+#include "Trap/TrapPlacementZone.h"
 #include "Audio/AudioHelper.h"
 #include "GamePlayStateBase.h"
 #include "Constans/Consts.h"

@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -29,21 +29,21 @@ public:
 	FActorComponentTickFunction* ThisTickFunction) override;
 
 
-	//‘I‘ğ’†‚ÌƒCƒ“ƒfƒbƒNƒX‚ğ•ÏX
+	//é¸æŠä¸­ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’å¤‰æ›´
 	UFUNCTION(BlueprintCallable, Category = "Trap")
 	void ChangeSelectTrapIndex(int32 Delta);
 
-	// “ü—ÍƒAƒNƒVƒ‡ƒ“‚©‚çŒÄ‚Ô
+	// å…¥åŠ›ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‹ã‚‰å‘¼ã¶
 	UFUNCTION(BlueprintCallable, Category = "Trap")
 	bool PlaceTrap();
 
-	// ƒgƒ‰ƒbƒvƒŠƒXƒgæ“¾—p
+	// ãƒˆãƒ©ãƒƒãƒ—ãƒªã‚¹ãƒˆå–å¾—ç”¨
 	const TArray<TSubclassOf<ATrapBase>>& GetTrapList() const{ return TrapList; }
 
-	//‘I‘ğ’†”Ô†æ“¾—p
+	//é¸æŠä¸­ç•ªå·å–å¾—ç”¨
 	int32 GetSelectedIndex() const { return SelectedIndex; }
 
-	// ‹üƒgƒŒ[ƒX‚Ì’·‚³(cm)
+	// è¦–ç·šãƒˆãƒ¬ãƒ¼ã‚¹ã®é•·ã•(cm)
 	UPROPERTY(EditAnywhere, Category = "Trap")
 	float TraceDistance = 1500.f;
 
@@ -55,18 +55,18 @@ private:
 
 	void UpdateTarget();
 
-	// İ’uo—ˆ‚éƒgƒ‰ƒbƒv‚ğ“ü‚ê‚é—p
+	// è¨­ç½®å‡ºæ¥ã‚‹ãƒˆãƒ©ãƒƒãƒ—ã‚’å…¥ã‚Œã‚‹ç”¨
 	UPROPERTY(EditAnywhere, Category = "Trap")
 	TArray<TSubclassOf<ATrapBase>> TrapList;
 
 	UPROPERTY()
 	TObjectPtr<AAdventurerCharacter> PlayerChara;
 
-	// ƒvƒŒƒrƒ…[—p‚Ì”¼“§–¾ƒ}ƒeƒŠƒAƒ‹(M_TrapPreview ‚ğw’è)
+	// ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ç”¨ã®åŠé€æ˜ãƒãƒ†ãƒªã‚¢ãƒ«(M_TrapPreview ã‚’æŒ‡å®š)
 	UPROPERTY(EditAnywhere, Category = "TrapModel")
 	TObjectPtr<UMaterialInterface> PreviewMaterial;
 
-	// ‘I‘ğ‚µ‚½ƒgƒ‰ƒbƒvæ‚èo‚µ—p
+	// é¸æŠã—ãŸãƒˆãƒ©ãƒƒãƒ—å–ã‚Šå‡ºã—ç”¨
 	TSubclassOf<ATrapBase> GetSelectedTrapClass() const;
 
 	bool IsCellBlocked(const ATrapPlacementZone* Zone, const FVector& CellLocation) const;
@@ -74,17 +74,17 @@ private:
 	bool bHasValidTarget = false;
 
 
-	// ‘I‘ğ‚µ‚Ä‚éƒgƒ‰ƒbƒv‚Ì”Ô†
+	// é¸æŠã—ã¦ã‚‹ãƒˆãƒ©ãƒƒãƒ—ã®ç•ªå·
 	UPROPERTY(VisibleAnywhere, Category = "Trap")
 	int32 SelectedIndex = 0;
 
-	//İ’uˆÊ’u
+	//è¨­ç½®ä½ç½®
 	FVector TargetLocation = FVector::ZeroVector;
 
-	//İ’uƒ}ƒX
+	//è¨­ç½®ãƒã‚¹
 	FIntPoint TargetCell = FIntPoint::ZeroValue;
 
-	//İ’uƒGƒŠƒA
+	//è¨­ç½®ã‚¨ãƒªã‚¢
 	TWeakObjectPtr<ATrapPlacementZone> TargetZone;
 	
 };

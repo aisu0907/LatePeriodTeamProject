@@ -1,4 +1,4 @@
-
+ï»¿
 #pragma once
 
 #include "CoreMinimal.h"
@@ -19,19 +19,19 @@ protected:
 public:
     virtual void Tick(float DeltaTime) override;
 
-    // ‰ñ“]‚Ì’†S
+    // å›è»¢ã®ä¸­å¿ƒ
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
     USceneComponent* PivotRoot;
 
-    // ã‘¤‚Ì‹´
+    // ä¸Šå´ã®æ©‹
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
     UStaticMeshComponent* BridgeUpper;
 
-    // ‰º‘¤‚Ì‹´
+    // ä¸‹å´ã®æ©‹
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
     UStaticMeshComponent* BridgeLower;
 
-    // ‰ñ“]‘¬“xi“x/•bj
+    // å›è»¢é€Ÿåº¦ï¼ˆåº¦/ç§’ï¼‰
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Rotation")
     float RotationSpeed = 30.0f;
 };

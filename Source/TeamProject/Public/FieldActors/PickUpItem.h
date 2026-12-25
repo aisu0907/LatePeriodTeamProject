@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -10,10 +10,10 @@ class USphereComponent;
 class UStaticMeshComponent;
 class UNiagaraSystem;
 
-//ƒJƒXƒP[ƒh‚à“Ç‚İ‚ß‚é‚æ‚¤‚É
+//ã‚«ã‚¹ã‚±ãƒ¼ãƒ‰ã‚‚èª­ã¿è¾¼ã‚ã‚‹ã‚ˆã†ã«
 class UParticleSystem;
 
-//ƒfƒoƒt
+//ãƒ‡ãƒãƒ•
 class ACharacter;
 class AAdventurerCharacter;
 
@@ -35,40 +35,40 @@ struct  FItemEffectEntry
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	EItemEffectType Type = EItemEffectType::MoveSpeed;
 
-	// 1–¢–=ƒfƒoƒtA1‚æ‚è‘å‚«‚¢=ƒoƒt(‹ŠEˆ«‰»‚Å‚Íg‚í‚È‚¢)
+	// 1æœªæº€=ãƒ‡ãƒãƒ•ã€1ã‚ˆã‚Šå¤§ãã„=ãƒãƒ•(è¦–ç•Œæ‚ªåŒ–ã§ã¯ä½¿ã‚ãªã„)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite,
 		meta = (ClampMin = "0.01",
 			EditCondition = "Type == EItemEffectType::MoveSpeed ||Type == EItemEffectType::JumpPower||Type==EItemEffectType::Slow", 
 			EditConditionHides))
 	float Multiplier = 0.5f;
 
-	// ‹ŠEˆ«‰»‚Ì‹­‚³(0=‚Ù‚Ú•Ï‰»‚È‚µA3=Å‘å)
+	// è¦–ç•Œæ‚ªåŒ–ã®å¼·ã•(0=ã»ã¼å¤‰åŒ–ãªã—ã€3=æœ€å¤§)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite,
 		meta = (ClampMin = "0.0", ClampMax = "1.0", EditCondition = "Type == EItemEffectType::Vision", EditConditionHides))
 	float Intensity = 0.7f;
 
-	// ‹ŠEˆ«‰»‚ª‚©‚©‚é‚Ü‚Å‚Ì•b”(0=‘¦À)
+	// è¦–ç•Œæ‚ªåŒ–ãŒã‹ã‹ã‚‹ã¾ã§ã®ç§’æ•°(0=å³åº§)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite,
 		meta = (ClampMin = "0.0", EditCondition = "Type == EItemEffectType::Vision", EditConditionHides))
 	float FadeIn = 0.5f;
 
-	// ‹ŠEˆ«‰»‚ªÁ‚¦‚é‚Ü‚Å‚Ì•b”(0=‘¦À)BDuration ‚ªI‚í‚Á‚Ä‚©‚çA‚±‚Ì•b”‚©‚¯‚Ä–ß‚é
+	// è¦–ç•Œæ‚ªåŒ–ãŒæ¶ˆãˆã‚‹ã¾ã§ã®ç§’æ•°(0=å³åº§)ã€‚Duration ãŒçµ‚ã‚ã£ã¦ã‹ã‚‰ã€ã“ã®ç§’æ•°ã‹ã‘ã¦æˆ»ã‚‹
 	UPROPERTY(EditAnywhere, BlueprintReadWrite,
 		meta = (ClampMin = "0.0", EditCondition = "Type == EItemEffectType::Vision", EditConditionHides))
 	float FadeOut = 1.0f;
 	
-	//ƒ‰ƒ“ƒ_ƒ€‘I‘ğ‚Ì‚Ì‘I‚Î‚ê‚â‚·‚³
+	//ãƒ©ãƒ³ãƒ€ãƒ é¸æŠã®æ™‚ã®é¸ã°ã‚Œã‚„ã™ã•
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (ClampMin = "0.0"))float Weight = 1.f;
 	
-	// Œø‰ÊŠÔ(•b)
+	// åŠ¹æœæ™‚é–“(ç§’)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (ClampMin = "0.1"))
 	float Duration = 5.f;
 
-	// ‚±‚ÌŒø‰Ê‚ÌŠÔ‚¾‚¯o‚µ‘±‚¯‚éƒGƒtƒFƒNƒg(”CˆÓ)
+	// ã“ã®åŠ¹æœã®é–“ã ã‘å‡ºã—ç¶šã‘ã‚‹ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(ä»»æ„)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UNiagaraSystem* LoopEffect = nullptr;
 
-	// ƒ‹[ƒvƒGƒtƒFƒNƒgê—p‚Ì’²®(ƒAƒCƒeƒ€‹¤’Ê‚Ì Effect İ’è‚Æ‚Í•Ê)
+	// ãƒ«ãƒ¼ãƒ—ã‚¨ãƒ•ã‚§ã‚¯ãƒˆå°‚ç”¨ã®èª¿æ•´(ã‚¢ã‚¤ãƒ†ãƒ å…±é€šã® Effect è¨­å®šã¨ã¯åˆ¥)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LoopEffect")
 	FVector LoopOffset = FVector::ZeroVector;
 
@@ -77,7 +77,7 @@ struct  FItemEffectEntry
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LoopEffect")
 	FVector LoopScale = FVector(1.f);
-	//ƒfƒoƒt‚©‚Ç‚¤‚©
+	//ãƒ‡ãƒãƒ•ã‹ã©ã†ã‹
 	bool ISDebuff()const
 	{
 		switch (Type)
@@ -88,7 +88,7 @@ struct  FItemEffectEntry
 		case EItemEffectType::MoveSpeed:
 		case EItemEffectType::JumpPower:
 			return Multiplier < 1.f;
-		default://ƒV[ƒ‹ƒh‚Æ‚©
+		default://ã‚·ãƒ¼ãƒ«ãƒ‰ã¨ã‹
 			return false;
 		}
 	}
@@ -122,19 +122,19 @@ protected:
 		UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
 		bool bFromSweep, const FHitResult& SweepResult);
 	
-	// ƒoƒt’†‚Éo‚µ‘±‚¯‚éƒGƒtƒFƒNƒg
+	// ãƒãƒ•ä¸­ã«å‡ºã—ç¶šã‘ã‚‹ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 	UPROPERTY(EditAnywhere, Category = "Effect", meta = (DisplayName = "Buff"))
 	UNiagaraSystem* PickupEffect = nullptr;
 
-	// g‚Á‚½uŠÔ‚É1‰ñ‚¾‚¯o‚·ƒGƒtƒFƒNƒg
+	// ä½¿ã£ãŸç¬é–“ã«1å›ã ã‘å‡ºã™ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 	UPROPERTY(EditAnywhere, Category = "Effect", meta = (DisplayName = "Use"))
 	UNiagaraSystem* UseEffect = nullptr;
 
-	//ƒJƒXƒP[ƒh”Å
+	//ã‚«ã‚¹ã‚±ãƒ¼ãƒ‰ç‰ˆ
 	UPROPERTY(EditAnywhere, Category = "Effect", meta = (DisplayName = "USECascade"))
 	UParticleSystem* UseParticle = nullptr;
 
-	// (g—p’†)
+	// (ä½¿ç”¨ä¸­)
 	UPROPERTY(EditAnywhere, Category = "Effect", meta = (DisplayName = "BUFFCascade"))
 	UParticleSystem* BuffParticle = nullptr;
 
@@ -147,29 +147,29 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Effect")
 	FVector EffectOffset = FVector::ZeroVector;
 
-	//Œø‰ÊƒŠƒXƒg
+	//åŠ¹æœãƒªã‚¹ãƒˆ
 	UPROPERTY(EditAnywhere, Category = "Effects")
 	TArray<FItemEffectEntry>Effects;
 
-	//On‚É‚·‚é‚ÆAg‚Á‚½‚ÆŒ¦ˆäƒ‰ƒ“ƒ_ƒ€‚É‘Io‚·‚é
+	//Onã«ã™ã‚‹ã¨ã€ä½¿ã£ãŸã¨çµ¹äº•ãƒ©ãƒ³ãƒ€ãƒ ã«é¸å‡ºã™ã‚‹
 	UPROPERTY(EditAnywhere, Category = "Effect|Random")
 	bool bRandomPick = false;
 
-	//ƒ‰ƒ“ƒ_ƒ€‚É‘I‚ÔŒÂ”
+	//ãƒ©ãƒ³ãƒ€ãƒ ã«é¸ã¶å€‹æ•°
 	UPROPERTY(EditAnywhere, Category = "Effect|Random",
 		meta = (ClampMin = "1",EditCondition = "bRandomPick"))
 	int32 RandomPickCount = 1;
 
 	void ApplyEntry(AAdventurerCharacter* Target, const FItemEffectEntry& Entry);
 
-	//ƒtƒF[ƒY‚É‰‚¶‚Ä”»’è‚ğON OFF
+	//ãƒ•ã‚§ãƒ¼ã‚ºã«å¿œã˜ã¦åˆ¤å®šã‚’ON OFF
 	void ApplyPhase(EGamePhase NewPhase);
 
-	//‰ŠúˆÊ’u‚É–ß‚·
+	//åˆæœŸä½ç½®ã«æˆ»ã™
 	void RespawnItem();
 
-	FTransform InitialTransform;// •œŠˆˆÊ’u
-	bool bConsumed = false;// g—pÏ‚İ‚©
-	bool bPhaseInitialized = false;// Å‰‚ÌƒtƒF[ƒY”½‰f‚ªÏ‚ñ‚¾‚©
-	EGamePhase LastPhase = EGamePhase::Trap;// ‘OƒtƒŒ[ƒ€‚ÌƒtƒF[ƒY
+	FTransform InitialTransform;// å¾©æ´»ä½ç½®
+	bool bConsumed = false;// ä½¿ç”¨æ¸ˆã¿ã‹
+	bool bPhaseInitialized = false;// æœ€åˆã®ãƒ•ã‚§ãƒ¼ã‚ºåæ˜ ãŒæ¸ˆã‚“ã ã‹
+	EGamePhase LastPhase = EGamePhase::Trap;// å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒ•ã‚§ãƒ¼ã‚º
 };
