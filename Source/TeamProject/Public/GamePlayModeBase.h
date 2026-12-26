@@ -10,6 +10,7 @@ class AAdventurerCharacter;
 class ATrapPlacementZone;
 class UAudioDataAsset;
 class AGamePlayStateBase;
+class UShareWidget;
 enum class EAdventurerState : uint8;
 enum class EGamePhase : uint8;
 
@@ -88,4 +89,11 @@ private:
 	//ログインした順に0,1
 	UPROPERTY()
 	int32 NextPlayerIndex = 0;
+
+	//共有UI用
+	UPROPERTY(EditDefaultsOnly, Category = "UI")
+	TSubclassOf<UShareWidget> ShareWidgetClass;
+
+	UPROPERTY()
+	TObjectPtr<UShareWidget> ShareWidget;
 };

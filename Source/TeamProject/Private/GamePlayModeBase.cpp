@@ -9,6 +9,7 @@
 #include "Audio/AudioHelper.h"
 #include "GamePlayStateBase.h"
 #include "Constans/Consts.h"
+#include "UI/ShareWidget.h"
 
 using enum EGamePhase;
 
@@ -33,6 +34,15 @@ void AGamePlayModeBase::BeginPlay()
     for (TActorIterator<ATrapPlacementZone> It(GetWorld()); It; ++It)
     {
         Zones.Add(*It);
+    }
+
+    if (ShareWidgetClass)
+    {
+        ShareWidget = CreateWidget<UShareWidget>(GetWorld(), ShareWidgetClass);
+        if (ShareWidget)
+        {
+            ShareWidget->AddToViewport(); // 画面分割全体に1つだけ表示
+        }
     }
 
     // Audioをロード
