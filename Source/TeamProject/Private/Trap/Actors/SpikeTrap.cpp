@@ -70,9 +70,10 @@ void ASpikeTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 	TriggerBox->GetOverlappingActors(Overlapping, APawn::StaticClass());
 	for (AActor* Actor:Overlapping)
 	{
+		Audio::PlaySEAtLocation(this, AudioTags::SE_Trap_Spike, GetActorLocation());
+
 		if (AAdventurerCharacter* Player=Cast<AAdventurerCharacter>(Actor))
 		{
-			Audio::PlaySEAtLocation(this, AudioTags::SE_Trap_Spike, GetActorLocation());
 
 			if (TryGuard(Player))
 				continue;
