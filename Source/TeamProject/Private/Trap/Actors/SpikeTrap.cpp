@@ -65,13 +65,15 @@ void ASpikeTrap::ActivateTrap_Implementation(AActor* TriggeringActor)
 	OnSpikesRaised();
 
 
-	//予備動作宙に逃げた場合は当たらないように、発動時点で範囲内にいるPawnにダメージ
+	//予備動作中に逃げた場合は当たらないように、発動時点で範囲内にいるPawnにダメージ
 	TArray<AActor*>Overlapping;
+
 	TriggerBox->GetOverlappingActors(Overlapping, APawn::StaticClass());
+	
+	Audio::PlaySEAtLocation(this, AudioTags::SE_Trap_Spike, GetActorLocation());
+
 	for (AActor* Actor:Overlapping)
 	{
-		Audio::PlaySEAtLocation(this, AudioTags::SE_Trap_Spike, GetActorLocation());
-
 		if (AAdventurerCharacter* Player=Cast<AAdventurerCharacter>(Actor))
 		{
 
