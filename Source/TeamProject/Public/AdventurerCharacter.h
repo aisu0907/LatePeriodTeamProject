@@ -59,7 +59,7 @@ public:
     // バフ効果があるか
     bool bBuffActive = false;
 
-    // アニメーション
+    //アニメーション
     UPROPERTY(EditAnywhere, Category = "Animation")
     TObjectPtr<UAnimSequence> IdleAnim;
 
@@ -69,17 +69,20 @@ public:
     UPROPERTY(EditAnywhere, Category = "Animation")
     TObjectPtr<UAnimSequence> JumpAnim;
 
-    // トラップに当たったらリスポーン
+    //トラップに当たったらリスポーン
     UFUNCTION(BlueprintCallable, Category = "Player")
     void RespawnAtStart();
 
-    // プレイヤーの位置リセット用
+    //プレイヤーの位置リセット用
     UFUNCTION(BlueprintCallable, Category = "Player")
     void PlayerReset(EAdventurerState NewState);
 
-    // プレイヤーの状態変更用
+    //プレイヤーの状態変更用
     UFUNCTION(BlueprintCallable, Category = "Player")
     void ChangeState(EAdventurerState NewState);
+
+    //トラップ設置可能確認用
+    bool CanPlaceMore() const { return TrapPlaceCount > 0; }
 
 protected:
 	// Called when the game starts or when spawned
