@@ -127,10 +127,12 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     Capture->ShowOnlyActors.Reset();
     Capture->ShowOnlyActors.Add(Preview);
     
+#if WITH_EDITOR
     if (GShaderCompilingManager)
     {
         GShaderCompilingManager->FinishAllCompilation(); //マテリアルコンパイル完了まで待機
     }
+#endif
     Capture->CaptureScene();
 
     FlushRenderingCommands();

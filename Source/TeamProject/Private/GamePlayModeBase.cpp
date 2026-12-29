@@ -41,7 +41,7 @@ void AGamePlayModeBase::BeginPlay()
         ShareWidget = CreateWidget<UShareWidget>(GetWorld(), ShareWidgetClass);
         if (ShareWidget)
         {
-            ShareWidget->AddToViewport(); // 画面分割全体に1つだけ表示
+            ShareWidget->AddToViewport();
         }
     }
 
@@ -178,7 +178,7 @@ void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
 void AGamePlayModeBase::Result()
 {
     Audio::StopBGM(this);
-    UGameplayStatics::OpenLevel(this, FName(TEXT("/Game/Developer/BabaTakuma/title")));
+    UGameplayStatics::OpenLevelBySoftObjectPtr(this, TitleLevel);
 }
 
 // ラウンドリセット用

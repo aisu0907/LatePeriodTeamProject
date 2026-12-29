@@ -96,4 +96,7 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UShareWidget> ShareWidget;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Level")
+	TSoftObjectPtr<UWorld> TitleLevel;
 };
