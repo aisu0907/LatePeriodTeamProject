@@ -23,7 +23,7 @@ void UTrapPlacementComponent::BeginPlay()
     Super::BeginPlay();
 
     //親クラスのAdventurerを取得
-    PlayerChara = Cast<AAdventurerCharacter>(GetOwner());
+    Player = Cast<AAdventurerCharacter>(GetOwner());
 }
 
 //選択トラップ変更用
@@ -53,24 +53,18 @@ void UTrapPlacementComponent::TickComponent(float DeltaTime, ELevelTick TickType
 {
     Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
-    if (!PlayerChara || PlayerChara->GetAdventurerState() != EAdventurerState::TrapMode)
-    {
-        return;
+    if (!Player || Player->GetAdventurerState() != EAdventurerState::TrapMode ||
+        !Player->CanPlaceMore())
+    { 
+        bHasValidTarget = false;
+        DestroyPreview(); 
+        return;        
     }
-
+     
     //見ているオブジェクト確認
     UpdateTarget();
-
-    // 仮プレビュー(本番ではゴーストメッシュに置き換える)
-    if (bHasValidTarget && TargetZone.IsValid())
-    {
-        const float Half = TargetZone->CellSize * 0.5f;
-        const FVector Normal = TargetZone->GetActorUpVector();
-
-        //プレビューを表示
-        DrawDebugBox(GetWorld(), TargetLocation + Normal * Half,
-            FVector(Half), TargetZone->GetActorQuat(), FColor::Green, false, 0.f);
-    }
+    //プレビュー更新
+    UpdatePreview();
 }
 
 //選択してるマス判定用
@@ -133,6 +127,70 @@ void UTrapPlacementComponent::UpdateTarget()
     }
 }
 
+//プレビュー表示
+void UTrapPlacementComponent::UpdatePreview()
+{
+    const TSubclassOf<ATrapBase> SelectedClass = GetSelectedTrapClass();
+
+    //トラップが変わったら再生成
+    if (PreviewTrap && PreviewTrap->GetClass() != SelectedClass.Get())
+    {
+        DestroyPreview();
+    }
+
+    //プレビューが未生成の場合
+    if (!PreviewTrap && SelectedClass)
+    {
+        //アクター生成
+        PreviewTrap = GetWorld()->SpawnActorDeferred<ATrapBase>(
+            SelectedClass, FTransform::Identity, GetOwner(), nullptr,
+            ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+        
+        if (!PreviewTrap) { return; }
+
+        //動作を停止
+        PreviewTrap->SetActorEnableCollision(false);
+        PreviewTrap->FinishSpawning(FTransform::Identity);
+        PreviewTrap->SetActorTickEnabled(false);
+
+        TInlineComponentArray<UPrimitiveComponent*> Primitives(PreviewTrap);
+        for (UPrimitiveComponent* Prim : Primitives)
+        {
+            Prim->SetOnlyOwnerSee(true); //相手の画面には映さない
+            Prim->SetCastShadow(false);
+
+            //マテリアル変更
+            UMeshComponent* Mesh = Cast<UMeshComponent>(Prim);
+            if (Mesh && PreviewMaterial)
+            {
+                for (int32 i = 0; i < Mesh->GetNumMaterials(); ++i)
+                {
+                    Mesh->SetMaterial(i, PreviewMaterial);
+                }
+            }
+        }
+    }
+
+    if (!PreviewTrap) { return; }
+
+    const bool bShow = bHasValidTarget && TargetZone.IsValid();
+    PreviewTrap->SetActorHiddenInGame(!bShow);
+    if (bShow)
+    {
+        PreviewTrap->SetActorLocationAndRotation(TargetLocation, TargetZone->GetActorQuat());
+    }
+}
+
+//プレビュー非表示
+void UTrapPlacementComponent::DestroyPreview()
+{
+    if (PreviewTrap)
+    {
+        PreviewTrap->Destroy();
+        PreviewTrap = nullptr;
+    }
+}
+
 //トラップ設置用
 bool UTrapPlacementComponent::PlaceTrap()
 {
@@ -160,7 +218,7 @@ bool UTrapPlacementComponent::IsCellBlocked(const ATrapPlacementZone* Zone, cons
     const float Half = Zone->CellSize * 0.5f;
     const FVector Center = CellLocation + Zone->GetActorUpVector() * Half;
 
-    //足元や板との接触だけで弾かないよう、少し小さくする
+    //足元や板との接触だけで弾かないよう大きさ調整
     const FCollisionShape Box = FCollisionShape::MakeBox(FVector(Half * 0.9f));
 
     FCollisionQueryParams QParams(SCENE_QUERY_STAT(TrapOverlap), false);
@@ -168,4 +226,10 @@ bool UTrapPlacementComponent::IsCellBlocked(const ATrapPlacementZone* Zone, cons
     //重なったら置けない
     return GetWorld()->OverlapAnyTestByChannel(
         Center, Zone->GetActorQuat(), ECC_Pawn, Box, QParams);
+}
+
+void UTrapPlacementComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+    DestroyPreview();
+    Super::EndPlay(EndPlayReason);
 }

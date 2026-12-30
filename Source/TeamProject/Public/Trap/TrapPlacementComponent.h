@@ -51,32 +51,40 @@ protected:
 
 	virtual void BeginPlay() override;
 
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+
 private:
 
 	void UpdateTarget();
 
-	// 設置出来るトラップを入れる用
-	UPROPERTY(EditAnywhere, Category = "Trap")
-	TArray<TSubclassOf<ATrapBase>> TrapList;
-
-	UPROPERTY()
-	TObjectPtr<AAdventurerCharacter> PlayerChara;
-
-	// プレビュー用の半透明マテリアル(M_TrapPreview を指定)
-	UPROPERTY(EditAnywhere, Category = "TrapModel")
-	TObjectPtr<UMaterialInterface> PreviewMaterial;
-
-	// 選択したトラップ取り出し用
-	TSubclassOf<ATrapBase> GetSelectedTrapClass() const;
-
 	bool IsCellBlocked(const ATrapPlacementZone* Zone, const FVector& CellLocation) const;
+
+	//プレビュー表示
+	void UpdatePreview();
+
+	//プレビュー非表示
+	void DestroyPreview();
 
 	bool bHasValidTarget = false;
 
 
-	// 選択してるトラップの番号
+	//選択したトラップ取り出し用
+	TSubclassOf<ATrapBase> GetSelectedTrapClass() const;
+
+	//設置出来るトラップを入れる用
+	UPROPERTY(EditAnywhere, Category = "Trap")
+	TArray<TSubclassOf<ATrapBase>> TrapList;
+
+	//プレビュー用の半透明マテリアル(M_TrapPreview を指定)
+	UPROPERTY(EditAnywhere, Category = "TrapModel")
+	TObjectPtr<UMaterialInterface> PreviewMaterial;
+
+	//選択してるトラップの番号
 	UPROPERTY(VisibleAnywhere, Category = "Trap")
 	int32 SelectedIndex = 0;
+
+	//
+	TObjectPtr<AAdventurerCharacter> Player;
 
 	//設置位置
 	FVector TargetLocation = FVector::ZeroVector;
@@ -87,4 +95,8 @@ private:
 	//設置エリア
 	TWeakObjectPtr<ATrapPlacementZone> TargetZone;
 	
+	//プレビュー用アクター
+	UPROPERTY(Transient)
+	TObjectPtr<ATrapBase> PreviewTrap;
+
 };
