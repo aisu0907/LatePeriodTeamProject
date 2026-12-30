@@ -131,10 +131,7 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     FlushRenderingCommands();
     SetLights(false);
 
-    Capture->CaptureScene();
-
-    FlushRenderingCommands();
-
+    Capture->TextureTarget = nullptr;   // 追加：後から上書きされないようにする
     Capture->ShowOnlyActors.Reset();
     Preview->Destroy();
     Cache.Add(ActorClass, RT);
