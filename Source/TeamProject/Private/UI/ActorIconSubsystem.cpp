@@ -41,29 +41,14 @@ void UActorIconSubsystem::EnsureCapture()
     Capture->ShowFlags.SetCloud(false);
 
     // 撮影用ライト
-    FActorSpawnParameters LightParams;
-    LightParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+    // 撮影で影とAOを使わない
+    Capture->ShowFlags.SetDynamicShadows(false);
+    Capture->ShowFlags.SetContactShadows(false);
+    Capture->ShowFlags.SetAmbientOcclusion(false);
+    Capture->ShowFlags.SetDistanceFieldAO(false);
 
-    CaptureLight = W->SpawnActor<ADirectionalLight>(
-        FVector(0, 0, 100000), FRotator(-45.f, 45.f, 0.f), LightParams);
-
-    if (CaptureLight)
-    {
-        if (UDirectionalLightComponent* LightComp =
-            Cast<UDirectionalLightComponent>(CaptureLight->GetLightComponent()))
-        {
-            LightComp->SetIntensity(5.f);
-
-            LightComp->ForwardShadingPriority = 0;
-
-            // ゲーム世界に影響させない: チャンネル0を外し、チャンネル1だけにする
-            LightComp->LightingChannels.bChannel0 = false;
-            LightComp->LightingChannels.bChannel1 = true;
-            LightComp->LightingChannels.bChannel2 = false;
-
-            LightComp->MarkRenderStateDirty();
-        }
-    }
+    CaptureLight = SpawnIconLight(FRotator(-45.f, 45.f, 0.f), 5.f); // メイン
+    CaptureFillLight = SpawnIconLight(FRotator(-20.f, -30.f, 0.f), 2.f); // 補助光
 }
 
 UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorClass)
@@ -108,7 +93,6 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
     }
     else
     {
-        // メッシュが1つも無いアクターは従来の方法にフォールバック
         Preview->GetActorBounds(false, Origin, Extent);
     }
 
@@ -133,6 +117,20 @@ UTextureRenderTarget2D* UActorIconSubsystem::GetIcon(TSubclassOf<AActor> ActorCl
         GShaderCompilingManager->FinishAllCompilation(); //マテリアルコンパイル完了まで待機
     }
 #endif
+
+    auto SetLights = [this](bool bOn)
+        {
+            for (ADirectionalLight* L : { CaptureLight.Get(), CaptureFillLight.Get() })
+            {
+                if (L) L->GetLightComponent()->SetVisibility(bOn);
+            }
+        };
+
+    SetLights(true);
+    Capture->CaptureScene();
+    FlushRenderingCommands();
+    SetLights(false);
+
     Capture->CaptureScene();
 
     FlushRenderingCommands();
@@ -148,8 +146,31 @@ void UActorIconSubsystem::Deinitialize()
 {
     if (CaptureLight) { CaptureLight->Destroy();  CaptureLight = nullptr; }
     if (CaptureHolder) { CaptureHolder->Destroy(); CaptureHolder = nullptr; }
+    if (CaptureFillLight) { CaptureFillLight->Destroy(); CaptureFillLight = nullptr; }
     Capture = nullptr;
     Cache.Empty();
 
     Super::Deinitialize();
+}
+
+//ライト生成
+ADirectionalLight* UActorIconSubsystem::SpawnIconLight(const FRotator& Rotation, float Intensity)
+{
+    //ライト生成
+    ADirectionalLight* Light = GetWorld()->SpawnActor<ADirectionalLight>(
+        FVector(0, 0, 100000), Rotation);
+    if (!Light) return nullptr;
+
+    if (auto* Comp = Cast<UDirectionalLightComponent>(Light->GetLightComponent()))
+    {
+        Comp->SetMobility(EComponentMobility::Movable);
+        Comp->SetIntensity(Intensity);
+        Comp->SetCastShadows(false);
+        Comp->SetAtmosphereSunLight(false); // 空の色に影響させない
+        Comp->LightingChannels.bChannel0 = false;
+        Comp->LightingChannels.bChannel1 = true;
+        Comp->SetVisibility(false);         // 撮影時だけ点ける
+        Comp->MarkRenderStateDirty();
+    }
+    return Light;
 }

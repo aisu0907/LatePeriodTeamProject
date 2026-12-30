@@ -21,6 +21,11 @@ private:
     //カメラ生成用関数
     void EnsureCapture();
 
+    virtual void Deinitialize() override;
+    
+    //ライト生成
+    ADirectionalLight* SpawnIconLight(const FRotator& Rotation, float Intensity);
+
     //撮影済みアイコン
     UPROPERTY() TMap<TSubclassOf<AActor>, TObjectPtr<UTextureRenderTarget2D>> Cache;
     
@@ -34,5 +39,7 @@ private:
     UPROPERTY()
     TObjectPtr<ADirectionalLight> CaptureLight;
 
-    virtual void Deinitialize() override;
+    //正面ライト
+    UPROPERTY()
+    TObjectPtr<ADirectionalLight> CaptureFillLight;
 };
