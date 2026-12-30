@@ -5,14 +5,15 @@
 #include "Components/TextBlock.h"
 #include "GamePlayModeBase.h"
 #include "GamePlayStateBase.h"
+#include "Constans/Consts.h"
 
 void UShareWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
 
 	//GameMode・GameState取得
-	const AGamePlayModeBase* GM = GetWorld()->GetAuthGameMode<AGamePlayModeBase>();
-	const AGamePlayStateBase* GS = AGamePlayStateBase::GetState(this);
+	GM = GetWorld()->GetAuthGameMode<AGamePlayModeBase>();
+	GS = AGamePlayStateBase::GetState(this);
 
 	if (!GM || !GS || !PhaseTimerText) return;
 
@@ -29,6 +30,30 @@ void UShareWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 	}
 
 	UpdatePhaseText(Phase);
+}
+
+void UShareWidget::UpdateWinCount(int32 PlayerIndex)
+{
+	if (!GS) return;
+
+	int32 wincount = GS->GetPlayerWin(PlayerIndex);
+
+	switch (PlayerIndex)
+	{
+	case Consts::PLAYER_1:
+		if(wincount >= 0)
+
+		
+		break;
+
+	case Consts::PLAYER_2:
+		if (wincount >= 0)
+
+		break;
+
+	default:
+		break;
+	}
 }
 
 //タイム表示

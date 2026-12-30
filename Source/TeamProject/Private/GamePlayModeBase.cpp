@@ -136,6 +136,7 @@ void AGamePlayModeBase::SetZonesVisible(bool bVisible)
 
 }
 
+//トラップフェーズの残り秒数取得用
 float AGamePlayModeBase::GetTrapRemainingTime() const
 {
     return FMath::Max(0.f, GetWorldTimerManager().GetTimerRemaining(TrapPhaseTimerHandle));

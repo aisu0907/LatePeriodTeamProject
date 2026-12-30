@@ -8,6 +8,8 @@
 #include "ShareWidget.generated.h"
 
 class UTextBlock;
+class AGamePlayStateBase;
+class AGamePlayModeBase;
 enum class EGamePhase : uint8;
 
 
@@ -18,6 +20,9 @@ class TEAMPROJECT_API UShareWidget : public UUserWidget
 	GENERATED_BODY()
 	
 public:
+
+	//勝利数表示
+	void UpdateWinCount(int32 PlayerIndex);
 
 protected:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
@@ -30,6 +35,12 @@ private:
 
 	//タイム表示
 	void SetPhaseTimerText(int32 NewTime);
+
+	UPROPERTY()
+	TObjectPtr<AGamePlayModeBase> GM; //ゲームモード
+
+	UPROPERTY()
+	TObjectPtr<AGamePlayStateBase> GS; //ゲームステート
 
 	//フェーズタイマー
 	UPROPERTY(meta = (BindWidgetOptional))

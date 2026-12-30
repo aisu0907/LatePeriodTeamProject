@@ -34,7 +34,7 @@ public:
 	//トラップフェーズ終了用
 	void TrapPhaseEnd();
 
-	//トラップフェーズの残り秒数
+	//トラップフェーズの残り秒数取得用
 	float GetTrapRemainingTime() const;
 
 	//ラウンド勝敗判定

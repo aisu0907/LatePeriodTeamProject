@@ -8,6 +8,7 @@
 #include "Components/DirectionalLightComponent.h"
 #include "ShaderCompiler.h" 
 
+
 void UActorIconSubsystem::EnsureCapture()
 {
     //キャッシュにあったら
