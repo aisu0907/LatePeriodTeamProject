@@ -113,16 +113,16 @@ private:
     void Look(const FInputActionValue& Value);
 
     // トラップ設置操作
-    UFUNCTION()
     void PlaceTrap();
 
     // トラップ回転操作
-    UFUNCTION()
     void TrapRotate();
 
     // トラップスロット操作
-    UFUNCTION()
     void TrapSlotChange(const FInputActionValue& Value);
+
+    //一時停止
+    void Pause();
 
     UFUNCTION()
     void Cancel();
@@ -194,6 +194,13 @@ private:
     UPROPERTY(EditAnywhere, Category = "Input")
     UInputAction* TrapSlotChangeAction;
 
+    //キャラクターリセット
+    UPROPERTY(EditAnywhere, Category = "Input")
+    UInputAction* ResetAction;
+
+    //一時停止
+    UPROPERTY(EditAnywhere, Category = "Input")
+    UInputAction* PauseAction;
 
     //トラップフェーズスキップ
     UPROPERTY(EditAnywhere, Category = "Input")
@@ -240,6 +247,9 @@ private:
 
     
 #pragma endregion CharacterSetting
+
+    UPROPERTY(EditDefaultsOnly, Category = "Level")
+    TSoftObjectPtr<UWorld> TitleLevel;
 
     UPROPERTY(EditDefaultsOnly, Category = "UI")
     TSubclassOf<UMainHUDWidget> MainHUDClass;

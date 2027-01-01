@@ -10,16 +10,17 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "TimerManager.h"
+#include "Kismet/GameplayStatics.h"
 
 // クラス
-#include "FieldActors/PickUpItem.h" // アイテム
-#include "Trap/TrapPlacementComponent.h"
 #include "GamePlayModeBase.h"
-#include "FieldActors/Goal.h"
-#include "UI/TrapSelectorPresenter.h"
+#include "Trap/TrapPlacementComponent.h"
 #include "Trap/TrapBase.h"
-#include "UI/MainHUDWidget.h"
+#include "FieldActors/PickUpItem.h" // アイテム
+#include "FieldActors/Goal.h"
 #include "FieldActors/CheckPoint.h"
+#include "UI/TrapSelectorPresenter.h"
+#include "UI/MainHUDWidget.h"
 #include "UI/TrapPanelWidget.h"
 #include "Audio/AudioHelper.h"
 // アニメーション
@@ -129,7 +130,8 @@ void AAdventurerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 		EIC->BindAction(TrapSlotChangeAction, ETriggerEvent::Triggered, this, &AAdventurerCharacter::TrapSlotChange);
 		// TrapPhaseスキップ用
 		EIC->BindAction(PhaseSkipAction, ETriggerEvent::Started, this, &AAdventurerCharacter::PhaseSkip);
-
+		//一時停止用
+		EIC->BindAction(PauseAction, ETriggerEvent::Started, this, &AAdventurerCharacter::Pause);
 		// アイテム
 		EIC->BindAction(UseAction, ETriggerEvent::Started, this, &AAdventurerCharacter::UseHeldItem);
 	}
@@ -313,6 +315,10 @@ void AAdventurerCharacter::PhaseSkip()
 	}
 }
 
+void AAdventurerCharacter::Pause()
+{
+	UGameplayStatics::OpenLevelBySoftObjectPtr(this, TitleLevel);
+}
 //プレイヤーリセット用
 void AAdventurerCharacter::PlayerReset(EAdventurerState NewState)
 {
@@ -341,8 +347,6 @@ void AAdventurerCharacter::ChangeState(EAdventurerState NewState)
 	{
 		TrapPanel->SetPanelVisible(false);
 	}
-
-
 }
 
 //リスポーン
@@ -377,4 +381,4 @@ void AAdventurerCharacter::ResetMovementState(const FTransform& NewTransform)
 
 	//入力由来の加速度が残らないように
 	ConsumeMovementInputVector();
-}
+} 
