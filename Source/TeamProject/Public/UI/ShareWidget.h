@@ -8,8 +8,8 @@
 #include "ShareWidget.generated.h"
 
 class UTextBlock;
-class AGamePlayStateBase;
-class AGamePlayModeBase;
+class UImage;
+class UHorizontalBox;
 enum class EGamePhase : uint8;
 
 
@@ -20,15 +20,23 @@ class TEAMPROJECT_API UShareWidget : public UUserWidget
 	GENERATED_BODY()
 	
 public:
+	UShareWidget(const FObjectInitializer& ObjectInitializer);
 
-	//勝利数表示
-	void UpdateWinCount(int32 PlayerIndex);
+	//得点表示マーク作成設定用
+	void InitWinMarks(int32 MaxWin);
+
+	//勝利数更新
+	void UpdateWinCount(int32 PlayerIndex, int32 WinCount);
 
 protected:
+
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 
 
 private:
+
+	//得点表示マーク作成用
+	void CreateMarks(UHorizontalBox* Box, TArray<TObjectPtr<UImage>>& OutMarks, int32 Num);
 
 	//現在フェーズ表示 
 	void UpdatePhaseText(EGamePhase Phase);
@@ -36,11 +44,8 @@ private:
 	//タイム表示
 	void SetPhaseTimerText(int32 NewTime);
 
-	UPROPERTY()
-	TObjectPtr<AGamePlayModeBase> GM; //ゲームモード
-
-	UPROPERTY()
-	TObjectPtr<AGamePlayStateBase> GS; //ゲームステート
+	//勝利数表示
+	void WinCountSet(const TArray<TObjectPtr<UImage>>& Marks, const FLinearColor& WinColor, int32 WinCount);
 
 	//フェーズタイマー
 	UPROPERTY(meta = (BindWidgetOptional))
@@ -60,8 +65,39 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "UI|Color")
 	FLinearColor TrapPhaseColor = FLinearColor::Yellow;
 
+	//1P得点表示エリア
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UHorizontalBox> Player1WinBox;
+
+	//2P得点表示エリア
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UHorizontalBox> Player2WinBox;
+
 	//ランフェーズテキストカラー
 	UPROPERTY(EditDefaultsOnly, Category = "UI|Color")
 	FLinearColor PlayPhaseColor = FLinearColor::Green;
 
+	//得点マークの見た目
+	UPROPERTY(EditDefaultsOnly, Category = "UI|Win")
+	FSlateBrush WinMarkBrush;
+
+	//無得点時の色
+	UPROPERTY(EditDefaultsOnly, Category = "UI|Win")
+	FLinearColor EmptyColor = FLinearColor(0.1f, 0.1f, 0.1f, 0.8f);
+
+	//1Pの色
+	UPROPERTY(EditDefaultsOnly, Category = "UI|Win")
+	FLinearColor Player1Color = FLinearColor::Red;
+
+	//2Pの色
+	UPROPERTY(EditDefaultsOnly, Category = "UI|Win")
+	FLinearColor Player2Color = FLinearColor::Blue;
+
+	//1P得点
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UImage>> Player1Marks;
+
+	//2P得点
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UImage>> Player2Marks;
 };

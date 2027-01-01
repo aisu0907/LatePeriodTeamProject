@@ -24,6 +24,9 @@ void AGamePlayModeBase::BeginPlay()
 {
     Super::BeginPlay();
 
+    //State取得
+    GS = AGamePlayStateBase::GetState(this);
+
     if (UGameplayStatics::GetPlayerController(this, 1) == nullptr)
     {
         // プレイヤー2を作成
@@ -36,12 +39,14 @@ void AGamePlayModeBase::BeginPlay()
         Zones.Add(*It);
     }
 
+    //共有ウェジェット生成
     if (ShareWidgetClass)
     {
         ShareWidget = CreateWidget<UShareWidget>(GetWorld(), ShareWidgetClass);
         if (ShareWidget)
         {
             ShareWidget->AddToViewport();
+            ShareWidget->InitWinMarks(VictoryConditions);
         }
     }
 
@@ -52,43 +57,41 @@ void AGamePlayModeBase::BeginPlay()
         Audio->RegisterAudioData(SEAudioData);
     }
     
-    GS = AGamePlayStateBase::GetState(this);
-
     if (!GS)
     {
         UE_LOG(LogTemp, Error, TEXT("BeginPlay: GS is null"));
         return;
     }
 
-    // 初期フェーズ設定
+    //初期フェーズ設定
     ChangePhase(Trap);
 }
 
 //プレイヤースタート位置設定用
 AActor* AGamePlayModeBase::ChoosePlayerStart_Implementation(AController* Player)
 {
-    // プレイヤーID判定
+    //プレイヤーID判定
     const FName WantedTag = (NextPlayerIndex == 0) ? FName("1P") : FName("2P");
     ++NextPlayerIndex;
 
-    // PlayerStartを探す
+    //PlayerStartを探す
     for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
     {
-        // 一致するタグがある場合
+        //一致するタグがある場合
         if (It->PlayerStartTag == WantedTag)
         {
             return *It;
         }
     }
 
-    // 見つからなければ通常の挙動にフォールバック
+    //見つからなければ通常の挙動にフォールバック
     return Super::ChoosePlayerStart_Implementation(Player);
 }
  
-// フェーズ設定用
+//フェーズ設定用
 void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
 {
-    // フェーズ変更時にタイマーをリセット
+    //フェーズ変更時にタイマーをリセット
     GetWorldTimerManager().ClearTimer(TrapPhaseTimerHandle);
 
     if (!GS) { return; }
@@ -100,12 +103,12 @@ void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
     switch (NewPhase)
     {
     case Trap: //トラップフェーズ時
-        // BGMを再生
+        //BGMを再生
         Audio::PlayBGM(this, AudioTags::BGM_TrapPhase);
 
-        SetZonesVisible(true); // 設置エリア表示
+        SetZonesVisible(true); //設置エリア表示
 
-        // タイマー起動
+        //フェーズタイマー起動
         GetWorldTimerManager().SetTimer(
             TrapPhaseTimerHandle, this, &AGamePlayModeBase::TrapPhaseEnd,
             TrapPhaseTime, false);
@@ -114,22 +117,23 @@ void AGamePlayModeBase::ChangePhase(EGamePhase NewPhase)
     case Play: //プレイフェーズ時
         Audio::PlayBGM(this, AudioTags::BGM_RunPhase);
 
-        SetZonesVisible(false); // 設置エリア非表示
+        SetZonesVisible(false); //設置エリア非表示
         break;
 
     default:
-        SetZonesVisible(false);
+        SetZonesVisible(false); //設置エリア非表示
         break;
     }
 }
 
-// トラップ設置ゾーン表示切り替え
+//トラップ設置ゾーン表示切り替え
 void AGamePlayModeBase::SetZonesVisible(bool bVisible)
 {
     for (ATrapPlacementZone* Zone : Zones)
     {
         if (Zone)
         {
+            // true(表示)・false(非表示)
             Zone->SetZoneVisible(bVisible);
         }
     }
@@ -142,7 +146,7 @@ float AGamePlayModeBase::GetTrapRemainingTime() const
     return FMath::Max(0.f, GetWorldTimerManager().GetTimerRemaining(TrapPhaseTimerHandle));
 }
 
-// Trapフェーズ終了時用
+//Trapフェーズ終了時用
 void AGamePlayModeBase::TrapPhaseEnd()
 {
     if (!GS || GS->GetPhase() != Trap) { return; }
@@ -151,7 +155,7 @@ void AGamePlayModeBase::TrapPhaseEnd()
     RoundReset(EAdventurerState::PlayMode);
 }
 
-// ラウンド勝敗判定
+//ラウンド勝敗判定
 void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
 {
 
@@ -163,6 +167,12 @@ void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
     //プレイヤー勝利数加算
     GS->AddPlayerWin(Index);
 
+    //UI更新
+    if (ShareWidget)
+    {
+        ShareWidget->UpdateWinCount(Index, GS->GetPlayerWin(Index));
+    }
+
     // プレイヤーの勝利数がクリア可能だったら
     if (GS->GetPlayerWin(Index) >= VictoryConditions)
     {
@@ -170,6 +180,7 @@ void AGamePlayModeBase::RoundWin(AAdventurerCharacter* Player)
     }
     else
     {
+        //トラップフェーズに移行
         ChangePhase(EGamePhase::Trap);
         RoundReset(EAdventurerState::TrapMode);
     }

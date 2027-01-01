@@ -49,7 +49,7 @@ AAdventurerCharacter::AAdventurerCharacter()
 	// カメラ設定
 	FollowCamera->SetRelativeLocation(FVector(0.f, 0.f, 64.f)); //目の高さ
 	FollowCamera->bUsePawnControlRotation = true;
-	FollowCamera->FieldOfView = 120.f; // 視野角
+	FollowCamera->FieldOfView = 100.f; // 視野角
 
 	// 自分の全身メッシュはカメラに映さない
 	GetMesh()->SetOwnerNoSee(true);
