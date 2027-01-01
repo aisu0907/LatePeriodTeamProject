@@ -354,8 +354,16 @@ void AAdventurerCharacter::RespawnAtStart()
 //プレイヤーの位置リセット用
 void AAdventurerCharacter::ResetMovementState(const FTransform& NewTransform)
 {
-	//プレイヤーをテレポート
-	TeleportTo(NewTransform.GetLocation(), NewTransform.Rotator());
+	const FRotator NewRotation = NewTransform.Rotator();
+
+	//体は左右の向き(Yaw)だけ反映
+	TeleportTo(NewTransform.GetLocation(), FRotator(0.f, NewRotation.Yaw, 0.f));
+
+	//視点の向きを指定
+	if (AController* MyController = GetController())
+	{
+		MyController->SetControlRotation(FRotator(NewRotation.Pitch, NewRotation.Yaw, 0.f));
+	}
 
 	if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
 	{
